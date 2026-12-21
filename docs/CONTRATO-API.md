@@ -54,6 +54,7 @@
 | `get_theory_index` | — | `TheorySummary[]` | Temas con teoría (orden del temario). Vacío si no hay datos. |
 | `get_extra_index` | `module_id` | `ExtraModule` | Índice de un módulo de teoría extra, fuera del temario TAI (`"ingles-tecnico"`): capítulos, banco de práctica instalado y su número de preguntas. `not_found` si no existe (`CONTRATO-DATOS.md` §9). |
 | `get_extra_chapter` | `module_id, chapter_id` | `ExtraChapter` | Markdown completo de un capítulo, con su número, el total y los ids del anterior y el siguiente. `not_found` si no existe. |
+| `pick_avatar_image` | — | bytes (respuesta binaria) | Solo escritorio: abre el selector de ficheros **nativo** para la imagen de perfil (PNG, JPEG, WebP, GIF, BMP o AVIF, hasta 30 MB) y devuelve sus bytes; vacío si se cancela. La interfaz la recorta y recodifica sin metadatos. En el navegador se usa `<input type="file">`. |
 | `get_theory` | `topic_id` | `TheoryTopic` | Markdown completo de un tema. `not_found` si no existe. `priority` (en ambos comandos): prioridad de estudio del tema si existe `meta/prioridad-temas.json` (`CONTRATO-DATOS.md` §8), si no `null`. |
 
 ## Semántica del generador de exámenes (`start_exam`)

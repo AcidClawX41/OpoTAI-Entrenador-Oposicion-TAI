@@ -4,6 +4,8 @@ import { useId, useRef, useState, type ClipboardEvent } from "react";
 import { Check, ImagePlus, Trash2 } from "lucide-react";
 import { ACCEPTED_IMAGE_TYPES, AvatarImageError, checkSourceFile, isImageAvatar } from "@/lib/avatarImage";
 import { cn } from "@/lib/cn";
+import { pickAvatarFileNative } from "@/lib/avatarPicker";
+import { isTauri } from "@/lib/platform";
 import { PROFILE_COLORS, PROFILE_EMOJIS } from "@/lib/color";
 import { initials } from "@/lib/text";
 import { TextInput } from "@/components/ui/controls";
@@ -45,6 +47,17 @@ export function ProfileForm({ value, onChange, error, autoFocus, onSubmit }: Pro
     } catch (e) {
       setUploadError(e instanceof AvatarImageError ? e.message : "No se ha podido leer la imagen.");
     }
+  };
+
+  /** Botón «Subir imagen»: diálogo nativo en la app de escritorio, `<input type="file">` en el navegador. */
+  const openPicker = () => {
+    if (!isTauri()) {
+      fileRef.current?.click();
+      return;
+    }
+    pickAvatarFileNative()
+      .then((file) => pick(file))
+      .catch((e: unknown) => setUploadError(e instanceof Error ? e.message : "No se ha podido abrir la imagen."));
   };
 
   const onPaste = (event: ClipboardEvent<HTMLFormElement>) => {
@@ -124,7 +137,7 @@ export function ProfileForm({ value, onChange, error, autoFocus, onSubmit }: Pro
             aria-pressed={image}
             aria-label={image ? "Cambiar la imagen propia" : "Subir una imagen desde el equipo"}
             title="Subir imagen (también puedes pegarla con Ctrl+V)"
-            onClick={() => fileRef.current?.click()}
+            onClick={openPicker}
             className={cn(
               "relative grid aspect-square place-items-center overflow-hidden rounded-lg border text-fg-muted transition-colors",
               image ? "border-accent bg-accent-soft text-accent-text" : "border-dashed border-border-strong bg-surface-2 hover:border-accent hover:text-accent-text",

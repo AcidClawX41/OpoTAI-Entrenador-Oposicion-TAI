@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Eric Valls Gramunt
 import { afterEach, describe, expect, it, vi } from "vitest";
+
+const invokeMock = vi.hoisted(() => vi.fn());
+vi.mock("@tauri-apps/api/core", () => ({ invoke: invokeMock }));
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { useState } from "react";
@@ -96,5 +99,46 @@ describe("Ajustes · Privacidad y datos", () => {
     fireEvent.click(within(dialog).getByRole("button", { name: /borrar definitivamente/i }));
     await waitFor(() => expect(invoker).toHaveBeenCalledWith("delete_profile", { profile_id: "p1" }));
     expect(await screen.findByText("Perfiles")).toBeInTheDocument();
+  });
+});
+
+describe("subir imagen de perfil en la app de escritorio", () => {
+  afterEach(() => {
+    delete window.__TAURI_INTERNALS__;
+    invokeMock.mockReset();
+  });
+
+  function Form() {
+    const [draft, setDraft] = useState<ProfileDraft>({ name: "Eric", color: "#7c3aed", avatar: null });
+    return <ProfileForm value={draft} onChange={setDraft} />;
+  }
+
+  it("abre el diálogo nativo (pick_avatar_image) en lugar del <input type=file> del WebView", async () => {
+    window.__TAURI_INTERNALS__ = {};
+    invokeMock.mockResolvedValue(new ArrayBuffer(0));
+    const { container } = render(<Form />);
+    const input = container.querySelector<HTMLInputElement>('input[type="file"]')!;
+    const inputClick = vi.spyOn(input, "click");
+    fireEvent.click(screen.getByRole("button", { name: "Subir una imagen desde el equipo" }));
+    await waitFor(() => expect(invokeMock).toHaveBeenCalledWith("pick_avatar_image"));
+    expect(inputClick).not.toHaveBeenCalled();
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("si el fichero elegido no es una imagen, lo dice", async () => {
+    window.__TAURI_INTERNALS__ = {};
+    invokeMock.mockResolvedValue(new TextEncoder().encode("no soy una imagen").buffer);
+    render(<Form />);
+    fireEvent.click(screen.getByRole("button", { name: "Subir una imagen desde el equipo" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(/no es una imagen/);
+  });
+
+  it("en el navegador sigue usando el <input type=file>", () => {
+    const { container } = render(<Form />);
+    const input = container.querySelector<HTMLInputElement>('input[type="file"]')!;
+    const inputClick = vi.spyOn(input, "click").mockImplementation(() => {});
+    fireEvent.click(screen.getByRole("button", { name: "Subir una imagen desde el equipo" }));
+    expect(inputClick).toHaveBeenCalledOnce();
+    expect(invokeMock).not.toHaveBeenCalled();
   });
 });

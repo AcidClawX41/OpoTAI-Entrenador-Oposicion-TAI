@@ -318,6 +318,50 @@ async fn simulate_destinations(
     .await
 }
 
+// ───────────────────────────── Imagen de perfil ─────────────────────────────
+
+/// Tamaño máximo del fichero de imagen que se puede elegir como avatar (igual que en la interfaz).
+const MAX_AVATAR_SOURCE_BYTES: u64 = 30 * 1024 * 1024;
+
+/// Extensiones que ofrece el selector de imagen de perfil (raster; nunca SVG).
+const AVATAR_EXTENSIONS: &[&str] = &["png", "jpg", "jpeg", "jfif", "webp", "gif", "bmp", "avif"];
+
+/// Abre el selector de ficheros **nativo** del sistema para elegir la imagen de perfil y
+/// devuelve sus bytes (vacío si se cancela). En Windows, el `<input type="file">` del WebView
+/// no abre el selector dentro de la app instalada; el diálogo nativo sí, en todos los sistemas.
+/// La interfaz la decodifica, la recorta y la recodifica sin metadatos como antes.
+#[tauri::command]
+async fn pick_avatar_image(window: tauri::WebviewWindow) -> Result<tauri::ipc::Response, String> {
+    use tauri_plugin_dialog::DialogExt;
+    let picked = window
+        .dialog()
+        .file()
+        .set_parent(&window)
+        .set_title("Elige tu imagen de perfil")
+        .add_filter("Imágenes", AVATAR_EXTENSIONS)
+        .blocking_pick_file();
+    let Some(picked) = picked else {
+        return Ok(tauri::ipc::Response::new(Vec::new()));
+    };
+    let path = picked
+        .into_path()
+        .map_err(|err| format!("No se ha podido abrir la imagen: {err}"))?;
+    let read = move || -> Result<Vec<u8>, String> {
+        let size = std::fs::metadata(&path)
+            .map_err(|_| "No se ha podido leer el fichero.".to_string())?
+            .len();
+        if size > MAX_AVATAR_SOURCE_BYTES {
+            return Err("La imagen ocupa más de 30 MB. Elige otra más ligera.".into());
+        }
+        std::fs::read(&path).map_err(|_| "No se ha podido leer el fichero.".to_string())
+    };
+    let bytes = tauri::async_runtime::spawn_blocking(read)
+        .await
+        .map_err(|err| format!("No se ha podido leer el fichero: {err}"))??;
+    log::info!("imagen de perfil elegida ({} KB)", bytes.len() / 1024);
+    Ok(tauri::ipc::Response::new(bytes))
+}
+
 // ───────────────────────────── Arranque ─────────────────────────────
 
 /// Abre la base de datos del usuario; si falla, usa una en memoria para que la app arranque
@@ -373,6 +417,7 @@ pub fn run() {
     let result = tauri::Builder::default()
         .plugin(log_plugin)
         .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_dialog::init())
         .setup(|app| {
             let started = std::time::Instant::now();
             let catalog = Catalog::from_files(embedded_files());
@@ -432,6 +477,7 @@ pub fn run() {
             get_review_summary,
             calculate_grade,
             simulate_destinations,
+            pick_avatar_image,
         ])
         .run(tauri::generate_context!());
     if let Err(err) = result {

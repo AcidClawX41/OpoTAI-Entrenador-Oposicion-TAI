@@ -68,6 +68,15 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
   ([`docs/calidad/auditoria-antivirus-v1.0.1.md`](docs/calidad/auditoria-antivirus-v1.0.1.md)):
   los avisos de la 1.0.1 son falsos positivos; se explica por qué.
 
+### Corregido
+- **Imagen de perfil en la app instalada**: en Windows, el botón «Subir imagen» no abría el
+  selector de ficheros. Ahora usa el diálogo nativo del sistema (`pick_avatar_image`, plugin
+  oficial `tauri-plugin-dialog`) en las tres plataformas; en el navegador sigue el `<input>`.
+- **Atajos de navegador dentro de la app**: F5 / Ctrl+R recargaban la interfaz (también en mitad
+  de un examen), Ctrl+P abría la impresión de la página y el clic derecho mostraba el menú del
+  navegador («Atrás», «Actualizar»…). En la app de escritorio se desactivan; el menú de copiar y
+  pegar sigue en los campos de texto y sobre el texto seleccionado.
+
 ### Cambiado
 - **Modo oscuro revisado** con capturas de todas las pantallas nuevas en tema oscuro y claro y
   contraste AA: estados de acertada y fallada, «Opción por opción» y APTO con texto de 7-10:1;
