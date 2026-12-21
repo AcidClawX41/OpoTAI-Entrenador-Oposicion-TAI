@@ -11,6 +11,7 @@ import { Markdown } from "@/components/ui/Markdown";
 import { ZoomableImage } from "@/components/ui/ImageLightbox";
 import { Tooltip } from "@/components/ui/overlays";
 import { Explanation } from "./Explanation";
+import { ExperimentalBadge } from "./ExperimentalBadge";
 import { OptionList } from "./OptionList";
 
 interface QuestionCardProps {
@@ -65,6 +66,7 @@ export function QuestionCard({
               </Tooltip>
             ) : null}
             {question.is_reserve ? <Badge tone="warning">Reserva</Badge> : null}
+            {question.experimental ? <ExperimentalBadge /> : null}
           </div>
           <p className="mt-1 text-xs text-fg-subtle">{question.source_label}</p>
         </div>

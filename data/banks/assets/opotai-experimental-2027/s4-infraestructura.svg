@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 620" width="880" height="620" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Infraestructura de entrenamiento e inferencia del proyecto CLASIFICA</title>
+  <desc id="descripcion">Clúster de entrenamiento de 4 nodos con 8 GPU cada uno (80 GB de memoria HBM por GPU) unidos por una red InfiniBand NDR de 400 Gb/s con RDMA. Almacenamiento: sistema de ficheros paralelo Lustre de 500 TB en flash y almacenamiento de objetos compatible S3 (MinIO) de 2 PB para conjuntos de datos y versiones del modelo, en una red de datos Ethernet de 100 GbE. Clúster de inferencia Kubernetes de 3 nodos con 2 GPU cada uno detrás de un balanceador, al que llaman el registro electrónico y la sede desde la DMZ. Red de gestión fuera de banda de 1 GbE (BMC con IPMI y Redfish). Monitorización con Prometheus, Alertmanager y Grafana. Copias de seguridad 3-2-1: copia diaria en disco en el CPD, copia semanal en cinta LTO-9 custodiada fuera y réplica en el CPD de respaldo.</desc>
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#64748b"/></marker>
+  </defs>
+  <rect x="1" y="1" width="878" height="618" rx="14" fill="#ffffff" stroke="#d1d5db" stroke-width="1.5"/>
+  <g font-family="Inter, system-ui, sans-serif" font-size="14" fill="#1f2937">
+    <text x="440" y="32" font-size="17" text-anchor="middle" fill="#1f2937" font-weight="700">CLASIFICA · infraestructura de IA</text>
+    <rect x="20" y="50" width="420" height="210" rx="12" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="36" y="74" font-size="15" text-anchor="start" fill="#7c3aed" font-weight="700">Clúster de entrenamiento</text>
+    <rect x="36" y="88" width="90" height="74" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="81.0" y="111.5" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="600">nodo 1</text>
+    <text x="81.0" y="129.6" font-size="13" text-anchor="middle" fill="#475569">8 × GPU</text>
+    <text x="81.0" y="147.6" font-size="13" text-anchor="middle" fill="#475569">80 GB HBM</text>
+    <rect x="136" y="88" width="90" height="74" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="181.0" y="111.5" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="600">nodo 2</text>
+    <text x="181.0" y="129.6" font-size="13" text-anchor="middle" fill="#475569">8 × GPU</text>
+    <text x="181.0" y="147.6" font-size="13" text-anchor="middle" fill="#475569">80 GB HBM</text>
+    <rect x="236" y="88" width="90" height="74" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="281.0" y="111.5" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="600">nodo 3</text>
+    <text x="281.0" y="129.6" font-size="13" text-anchor="middle" fill="#475569">8 × GPU</text>
+    <text x="281.0" y="147.6" font-size="13" text-anchor="middle" fill="#475569">80 GB HBM</text>
+    <rect x="336" y="88" width="90" height="74" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="381.0" y="111.5" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="600">nodo 4</text>
+    <text x="381.0" y="129.6" font-size="13" text-anchor="middle" fill="#475569">8 × GPU</text>
+    <text x="381.0" y="147.6" font-size="13" text-anchor="middle" fill="#475569">80 GB HBM</text>
+    <rect x="36" y="186" width="390" height="56" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>
+    <text x="231.0" y="209.6" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="600">Conmutador InfiniBand NDR · 400 Gb/s</text>
+    <text x="231.0" y="227.6" font-size="13" text-anchor="middle" fill="#475569">RDMA entre GPU (entrenamiento distribuido)</text>
+    <path d="M81 162L81 186" fill="none" stroke="#64748b" stroke-width="1.6"/>
+    <path d="M181 162L181 186" fill="none" stroke="#64748b" stroke-width="1.6"/>
+    <path d="M281 162L281 186" fill="none" stroke="#64748b" stroke-width="1.6"/>
+    <path d="M381 162L381 186" fill="none" stroke="#64748b" stroke-width="1.6"/>
+    <rect x="460" y="50" width="400" height="210" rx="12" fill="#f8fafc" stroke="#e11d48" stroke-width="1.5"/>
+    <text x="476" y="74" font-size="15" text-anchor="start" fill="#e11d48" font-weight="700">Almacenamiento</text>
+    <rect x="476" y="88" width="180" height="80" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+    <text x="566.0" y="114.5" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="600">Lustre (paralelo)</text>
+    <text x="566.0" y="132.6" font-size="13" text-anchor="middle" fill="#475569">500 TB flash</text>
+    <text x="566.0" y="150.6" font-size="13" text-anchor="middle" fill="#475569">datos de trabajo</text>
+    <rect x="666" y="88" width="180" height="80" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+    <text x="756.0" y="114.5" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="600">Objetos S3 (MinIO)</text>
+    <text x="756.0" y="132.6" font-size="13" text-anchor="middle" fill="#475569">2 PB</text>
+    <text x="756.0" y="150.6" font-size="13" text-anchor="middle" fill="#475569">datasets y modelos</text>
+    <rect x="476" y="186" width="370" height="56" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="661.0" y="209.6" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="600">Red de datos Ethernet 100 GbE</text>
+    <text x="661.0" y="227.6" font-size="13" text-anchor="middle" fill="#475569">MTU 9000 (tramas jumbo)</text>
+    <path d="M440 214L472 214" fill="none" stroke="#64748b" stroke-width="2"/>
+    <rect x="20" y="280" width="420" height="180" rx="12" fill="#f8fafc" stroke="#059669" stroke-width="1.5"/>
+    <text x="36" y="304" font-size="15" text-anchor="start" fill="#059669" font-weight="700">Clúster de inferencia · Kubernetes</text>
+    <rect x="36" y="318" width="120" height="62" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+    <text x="96.0" y="344.6" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="600">nodo k8s 1</text>
+    <text x="96.0" y="362.6" font-size="13" text-anchor="middle" fill="#475569">2 × GPU</text>
+    <rect x="168" y="318" width="120" height="62" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+    <text x="228.0" y="344.6" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="600">nodo k8s 2</text>
+    <text x="228.0" y="362.6" font-size="13" text-anchor="middle" fill="#475569">2 × GPU</text>
+    <rect x="300" y="318" width="120" height="62" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+    <text x="360.0" y="344.6" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="600">nodo k8s 3</text>
+    <text x="360.0" y="362.6" font-size="13" text-anchor="middle" fill="#475569">2 × GPU</text>
+    <rect x="36" y="396" width="252" height="48" rx="8" fill="#cffafe" stroke="#0891b2" stroke-width="1.5"/>
+    <text x="162.0" y="415.6" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="600">Balanceador · HTTPS 443</text>
+    <text x="162.0" y="433.6" font-size="13" text-anchor="middle" fill="#475569">API /clasificar</text>
+    <rect x="300" y="396" width="124" height="48" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="362.0" y="415.6" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="600">DMZ</text>
+    <text x="362.0" y="433.6" font-size="13" text-anchor="middle" fill="#475569">registro · sede</text>
+    <path d="M296 420L290 420" fill="none" stroke="#64748b" stroke-width="1.6"/>
+    <path d="M230 260L230 280" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#flecha)"/>
+    <text x="242" y="275" font-size="13" text-anchor="start" fill="#475569">modelo aprobado</text>
+    <rect x="460" y="280" width="400" height="180" rx="12" fill="#f8fafc" stroke="#d97706" stroke-width="1.5"/>
+    <text x="476" y="304" font-size="15" text-anchor="start" fill="#d97706" font-weight="700">Monitorización y explotación</text>
+    <rect x="476" y="318" width="110" height="62" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="531.0" y="344.6" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="600">Prometheus</text>
+    <text x="531.0" y="362.6" font-size="13" text-anchor="middle" fill="#475569">métricas</text>
+    <rect x="606" y="318" width="110" height="62" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="661.0" y="344.6" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="600">Alertmanager</text>
+    <text x="661.0" y="362.6" font-size="13" text-anchor="middle" fill="#475569">avisos</text>
+    <rect x="736" y="318" width="110" height="62" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="791.0" y="344.6" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="600">Grafana</text>
+    <text x="791.0" y="362.6" font-size="13" text-anchor="middle" fill="#475569">paneles</text>
+    <path d="M586 349L602 349" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#flecha)"/>
+    <path d="M716 349L732 349" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#flecha)"/>
+    <rect x="476" y="396" width="370" height="48" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="661.0" y="415.6" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="600">Exportadores: nodos, GPU (DCGM), Kubernetes, API</text>
+    <text x="661.0" y="433.6" font-size="13" text-anchor="middle" fill="#475569">consulta cada 15 s (modelo pull)</text>
+    <rect x="20" y="478" width="420" height="70" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="230.0" y="508.6" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="600">Red de gestión fuera de banda · 1 GbE</text>
+    <text x="230.0" y="526.5" font-size="13" text-anchor="middle" fill="#475569">BMC de cada servidor (IPMI · Redfish)</text>
+    <rect x="460" y="478" width="400" height="70" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+    <text x="660.0" y="499.6" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="600">Copias 3-2-1</text>
+    <text x="660.0" y="517.5" font-size="13" text-anchor="middle" fill="#475569">disco diario en el CPD · cinta LTO-9 semanal</text>
+    <text x="660.0" y="535.5" font-size="13" text-anchor="middle" fill="#475569">custodiada fuera · réplica en el CPD de respaldo</text>
+    <text x="440" y="576" font-size="13" text-anchor="middle" fill="#475569">Los datos de entrenamiento son documentos del registro con datos personales (seudonimizados)</text>
+    <text x="440" y="600" font-size="13" text-anchor="middle" fill="#475569">Sistema de categoría MEDIA en el ENS</text>
+  </g>
+</svg>

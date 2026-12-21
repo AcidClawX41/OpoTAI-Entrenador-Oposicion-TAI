@@ -1,6 +1,6 @@
-# IV.3 · Servidores de correo electrónico y sus protocolos. Contenedores y microservicios
+# IV.3 · Servidores de correo electrónico y sus protocolos. Contenedores y microservicios. Cloud computing
 
-El tema une dos servicios que un administrador de sistemas de la Administración gestiona a diario. Por un lado, el **correo electrónico**: su arquitectura (agentes de usuario, de envío, de transferencia y de entrega), sus **protocolos** (SMTP, POP3, IMAP y sus variantes seguras), los **registros DNS** que lo hacen funcionar y lo protegen (MX, SPF, DKIM, DMARC) y la **administración de servidores** como Postfix, Dovecot o Exchange. Por otro, la **administración de contenedores** (Docker, Podman, imágenes OCI), su **orquestación con Kubernetes** y la **arquitectura de microservicios** que suelen alojar. En el examen se pregunta por los puertos seguros del correo, POP3 frente a IMAP, el papel de cada protocolo, registros DNS, órdenes `docker`, componentes y objetos de Kubernetes y ventajas de los microservicios.
+El tema une dos servicios que un administrador de sistemas de la Administración gestiona a diario. Por un lado, el **correo electrónico**: su arquitectura (agentes de usuario, de envío, de transferencia y de entrega), sus **protocolos** (SMTP, POP3, IMAP y sus variantes seguras), los **registros DNS** que lo hacen funcionar y lo protegen (MX, SPF, DKIM, DMARC) y la **administración de servidores** como Postfix, Dovecot o Exchange. Por otro, la **administración de contenedores** (Docker, Podman, imágenes OCI), su **orquestación con Kubernetes** y la **arquitectura de microservicios** que suelen alojar. Desde el programa de 2026 incluye además el **cloud computing**: modelos de servicio (IaaS, PaaS y SaaS) y de despliegue (nubes privadas, públicas, comunitarias e híbridas), con la NubeSARA de la AGE. En el examen se pregunta por los puertos seguros del correo, POP3 frente a IMAP, el papel de cada protocolo, registros DNS, órdenes `docker`, componentes y objetos de Kubernetes y ventajas de los microservicios.
 
 ## Arquitectura del correo electrónico
 
@@ -538,6 +538,63 @@ La arquitectura de **microservicios** construye una aplicación como un **conjun
 - **Seguridad**: mTLS entre servicios, OAuth 2.0 y OpenID Connect con JWT en la pasarela, mínimo privilegio, políticas de red y gestión de secretos (Vault, Secrets de Kubernetes cifrados); confianza cero. Guía de referencia: **NIST SP 800-204** (estrategias de seguridad para sistemas basados en microservicios).
 - **Gestión de API**: versionado, documentación OpenAPI, cuotas y catálogo.
 
+## Cloud computing
+
+El programa de 2026 añade al tema «**Cloud Computing. IaaS, PaaS, SaaS. Nubes privadas, públicas e híbridas**». Es el marco natural de los contenedores y los microservicios: casi todas las plataformas de contenedores se ofrecen hoy como servicio en la nube.
+
+### Definición y características esenciales
+
+La definición de referencia es la del **NIST** estadounidense (**SP 800‑145**, 2011): la computación en la nube es un modelo que permite el **acceso ubicuo, cómodo y bajo demanda**, a través de la red, a un **conjunto compartido de recursos configurables** (redes, servidores, almacenamiento, aplicaciones y servicios) que se **aprovisionan y liberan rápidamente** con un esfuerzo de gestión o una interacción con el proveedor mínimos. Tiene **cinco características esenciales**, **tres modelos de servicio** y **cuatro modelos de despliegue**.
+
+| Característica esencial | Significado |
+|---|---|
+| **Autoservicio bajo demanda** | El cliente obtiene recursos (máquinas, almacenamiento) por sí mismo, sin intervención humana del proveedor |
+| **Amplio acceso a la red** | Se accede por la red con mecanismos estándar desde cualquier dispositivo |
+| **Agrupación de recursos** (*resource pooling*) | Los recursos del proveedor se comparten entre muchos clientes (**multiinquilino**) y se asignan dinámicamente; el cliente no sabe la ubicación exacta |
+| **Elasticidad rápida** | Los recursos crecen y decrecen según la demanda, incluso automáticamente; parecen ilimitados |
+| **Servicio medido** | El uso se mide y se cobra por consumo (**pago por uso**) |
+
+### Modelos de servicio
+
+| Modelo | Qué ofrece el proveedor | Qué gestiona el cliente | Ejemplos |
+|---|---|---|---|
+| **IaaS** (*infraestructura como servicio*) | Cómputo, almacenamiento y red virtualizados | Sistema operativo, *middleware*, entorno de ejecución, aplicaciones y datos | Amazon EC2, Azure Virtual Machines, Google Compute Engine; en nube privada, **OpenStack**; **NubeSARA** en la AGE |
+| **PaaS** (*plataforma como servicio*) | Además, el sistema operativo, el *middleware* y el entorno de ejecución para desplegar aplicaciones | Sus **aplicaciones y datos** | Azure App Service, Google App Engine, AWS Elastic Beanstalk, Heroku, Red Hat OpenShift, Cloud Foundry |
+| **SaaS** (*software como servicio*) | La **aplicación completa**, lista para usar desde el navegador | Solo sus datos, sus usuarios y la configuración | Microsoft 365, Google Workspace, Salesforce, Zoom |
+
+Otros «as a service» habituales: **CaaS** (contenedores como servicio: Kubernetes gestionado como Amazon EKS, Azure AKS o Google GKE), **FaaS** o ***serverless*** (funciones que se ejecutan por eventos y se cobran por invocación, sin gestionar servidores: AWS Lambda, Azure Functions, Google Cloud Functions), **DBaaS** (bases de datos gestionadas), **DaaS** (escritorio como servicio, tema IV.2) y **STaaS** (almacenamiento).
+
+**Modelo de responsabilidad compartida**: cuanto más «alto» es el servicio, más capas gestiona el proveedor. Pero en **todos** los modelos el cliente sigue siendo responsable de sus **datos**, de la **gestión de identidades y accesos** y de la configuración que le corresponde. El proveedor responde de la seguridad **de** la nube; el cliente, de la seguridad **en** la nube.
+
+![Modelo de responsabilidad compartida en cuatro columnas: en local, el cliente gestiona todas las capas, de la red y el almacenamiento a las aplicaciones y los datos; en IaaS el proveedor gestiona red, almacenamiento, servidores y virtualización; en PaaS también el sistema operativo, el middleware y el entorno de ejecución; en SaaS también la aplicación; los datos y los accesos son siempre responsabilidad del cliente](diagramas/IV.3-modelos-nube.svg)
+
+*Figura: qué capas gestiona el cliente y cuáles el proveedor en cada modelo de servicio.*
+
+### Modelos de despliegue
+
+| Modelo | Quién la usa | Características |
+|---|---|---|
+| **Privada** | **Una sola organización** | En sus CPD o alojada por un tercero, pero dedicada. Más control y cumplimiento; más inversión y menos elasticidad |
+| **Pública** | **Cualquiera** (el público en general) | Infraestructura del proveedor, compartida y multiinquilino. Elasticidad y pago por uso; menos control sobre la ubicación de los datos |
+| **Comunitaria** | **Varias organizaciones** con intereses comunes (por ejemplo, Administraciones o un sector) | Compartida entre ellas, gestionada por ellas o por un tercero |
+| **Híbrida** | Combinación de dos o más de las anteriores | Siguen siendo entidades distintas, pero unidas por tecnología que permite la **portabilidad** de datos y aplicaciones; por ejemplo, desbordar a la nube pública en los picos de demanda (*cloud bursting*) |
+
+- **Multinube** (*multicloud*): usar servicios de **varios proveedores públicos** a la vez, para evitar la dependencia de uno solo o aprovechar lo mejor de cada uno. No es lo mismo que nube híbrida, que mezcla nube privada y pública.
+- **Nube soberana**: nube que garantiza que los datos y su operación quedan bajo la **jurisdicción** y el control del país o de la UE.
+
+### Ventajas, riesgos y marco normativo
+
+- **Ventajas**: se pasa de inversión (**CAPEX**) a gasto operativo (**OPEX**), con **pago por uso**; elasticidad y escalabilidad; rapidez para desplegar; alta disponibilidad y copias geográficamente distribuidas; servicios avanzados (IA, analítica) sin montarlos.
+- **Riesgos**: **dependencia del proveedor** (*vendor lock‑in*); costes que se disparan sin control (de ahí la práctica ***FinOps***); **ubicación y soberanía** de los datos y transferencias internacionales; dependencia de la conectividad; errores de configuración (almacenamiento abierto al público, permisos excesivos), que son la causa más frecuente de incidentes.
+- **ENS**: los sistemas en la nube del sector público, y los proveedores que les prestan servicios, deben cumplir el **Esquema Nacional de Seguridad** (tema I.8), habitualmente acreditado con la **certificación de conformidad** del ENS; el CCN tiene una guía CCN‑STIC de la serie 800 sobre servicios en la nube.
+- **Protección de datos**: el proveedor es **encargado del tratamiento** (contrato del art. 28 RGPD) y las transferencias fuera del EEE requieren garantías (tema I.7). Normas de referencia: **ISO/IEC 27017** (controles de seguridad para servicios en la nube) e **ISO/IEC 27018** (datos personales en la nube pública).
+- **Reglamento de Datos** (*Data Act*, Reglamento (UE) 2023/2854, aplicable con carácter general desde el 12‑9‑2025): obliga a los proveedores de servicios de tratamiento de datos a **facilitar el cambio de proveedor** y la portabilidad, y suprime progresivamente las tarifas por cambio.
+
+### La nube de la Administración General del Estado
+
+- **NubeSARA** es la **nube privada** de la Administración del Estado. La desplegó la Secretaría General de Administración Digital en **2015**, ese mismo año fue declarada **servicio compartido** («nube híbrida»), y hoy la gestiona la **Agencia Estatal de Administración Digital** (AEAD). Ofrece sobre todo **IaaS** (máquinas virtuales y contenedores, almacenamiento, copias, portal de autoprovisión y alta disponibilidad entre CPD; tema I.9) y también bases de datos como servicio. Según el Ministerio (febrero de 2026), integra varios CPD de la AGE, con **más de doce mil máquinas virtuales** y **más de cincuenta entidades usuarias**, y se prepara para la futura **Plataforma Soberana de IA**.
+- La **Estrategia de servicios en la nube híbrida para las Administraciones Públicas** (diciembre de 2022, dentro del Plan de Digitalización de las AA. PP. 2021‑2025) apuesta por una **nube híbrida por diseño**: la nube privada (NubeSARA) más servicios de **nube pública** contratados a proveedores externos, con un **catálogo de servicios creciente**, una política de provisión de **«nube híbrida primero»**, **soberanía del dato**, migración progresiva de los sistemas existentes y **nube segura**.
+
 ## Normativa y estándares clave
 
 | Norma o estándar | Qué regula | Puntos clave |
@@ -556,6 +613,10 @@ La arquitectura de **microservicios** construye una aplicación como un **conjun
 | Kubernetes (CNCF) | Orquestación | Tres versiones menores al año; se mantienen las tres últimas |
 | **NIST SP 800-190** | Seguridad de contenedores | Riesgos de imágenes, registros, orquestadores y anfitriones |
 | NIST SP 800-204 | Seguridad de microservicios | Autenticación, control de acceso, pasarelas, malla de servicios |
+| **NIST SP 800-145** (2011) | Definición de *cloud computing* | 5 características esenciales, 3 modelos de servicio (IaaS, PaaS, SaaS) y 4 de despliegue (privada, comunitaria, pública e híbrida) |
+| ISO/IEC 27017 e ISO/IEC 27018 | Seguridad en la nube | Controles para servicios en la nube y protección de datos personales en la nube pública |
+| Reglamento (UE) 2023/2854 (*Data Act*) | Datos y servicios de tratamiento de datos | Cambio de proveedor de nube y portabilidad |
+| Estrategia de servicios en la nube híbrida para las AA. PP. (2022) | Nube en la Administración | Nube híbrida por diseño, «nube híbrida primero», NubeSARA, soberanía del dato |
 
 ## Lo que más cae en el examen
 
@@ -571,6 +632,11 @@ Patrón: puertos con números cruzados (995/993/465/587/143/110), órdenes de Do
 
 ## Trampas habituales
 
+- **IaaS**: el cliente gestiona del **sistema operativo** hacia arriba; **PaaS**: solo sus **aplicaciones y datos**; **SaaS**: solo sus datos, usuarios y configuración. Los **datos y los accesos** son **siempre** responsabilidad del cliente.
+- **Nube híbrida** = privada + pública con portabilidad; **multinube** = varios proveedores públicos; **comunitaria** = compartida por varias organizaciones con intereses comunes. El NIST define **cuatro** modelos de despliegue, no tres.
+- Las **cinco características** del NIST: autoservicio bajo demanda, amplio acceso a la red, agrupación de recursos, elasticidad rápida y servicio medido. La «virtualización» o el «código abierto» no están entre ellas.
+- ***Serverless*** (FaaS) no significa que no haya servidores: el cliente no los gestiona y paga por invocación.
+- **NubeSARA** es la nube **privada** de la AGE (sobre todo IaaS), gestionada hoy por la **AEAD**.
 - **SMTP** envía (cliente → servidor de origen y servidor → servidor); **POP3/IMAP** solo del servidor de destino al cliente del destinatario.
 - Puertos: **25** entre servidores, **587** envío con STARTTLS y autenticación, **465** SMTPS (TLS implícito), **993** IMAPS, **995** POP3S, 143 IMAP, 110 POP3. No confundir 993 (IMAPS) con 995 (POP3S).
 - **IMAP** mantiene el correo y las carpetas en el servidor y sincroniza todos los dispositivos; con **POP3** las carpetas **no** se replican.
@@ -592,6 +658,7 @@ Patrón: puertos con números cruzados (995/993/465/587/143/110), órdenes de Do
 
 ## Repaso rápido
 
+- Cloud (NIST SP 800‑145): 5 características (autoservicio, acceso por red, agrupación multiinquilino, elasticidad, servicio medido); IaaS, PaaS y SaaS (más CaaS, FaaS, DBaaS); privada, pública, comunitaria e híbrida; multinube; responsabilidad compartida; NubeSARA y la estrategia de nube híbrida de las AA. PP.
 - Agentes: MUA (cliente), MSA (envío), MTA (transferencia), MDA (entrega), almacén de buzones.
 - SMTP (RFC 5321): EHLO, MAIL FROM, RCPT TO, DATA, QUIT; 2xx éxito, 4xx temporal, 5xx permanente.
 - Puertos: 25, 587, 465, 110, 995, 143, 993.
@@ -612,6 +679,9 @@ Patrón: puertos con números cruzados (995/993/465/587/143/110), órdenes de Do
 
 ## Fuentes
 
+- NIST SP 800-145, *The NIST Definition of Cloud Computing*: https://csrc.nist.gov/pubs/sp/800/145/final
+- Estrategia de servicios en la nube híbrida para las Administraciones Públicas (diciembre de 2022): https://administracionelectronica.gob.es/pae_Home/va/dam/jcr:f9ceb19b-882b-4221-8476-10d59305ff10/2022_12_Estrategia_Cloud_AAPP.pdf
+- MTDFP, visita al CPD de El Escorial y NubeSARA (13-2-2026): https://digital.gob.es/content/dam/portal-mtdfp/comunicacion/comunicacion_ministro/2026/02/2026-02-13/NdP_CentroDatos.pdf
 - RFC 5321, *Simple Mail Transfer Protocol*: https://www.rfc-editor.org/rfc/rfc5321
 - RFC 5598, *Internet Mail Architecture*: https://www.rfc-editor.org/rfc/rfc5598
 - RFC 8314, *Cleartext Considered Obsolete: Use of TLS for Email Submission and Access*: https://www.rfc-editor.org/rfc/rfc8314

@@ -94,6 +94,9 @@ export interface SectionSummary {
   kind: SectionKind;
   title: string;
   block: BlockId | null;
+  /** Bloques que combina un supuesto (p. ej. ["II", "III"] en el formato de 2026); [block] si es de
+   *  un solo bloque y [] si no se conoce. */
+  blocks: BlockId[];
   question_count: number;
   reserve_count: number;
   /** Enunciado del supuesto (Markdown) con las figuras sustituidas por un rótulo; null en teoría. */
@@ -103,6 +106,11 @@ export interface SectionSummary {
 export interface BankSummary {
   id: string;
   kind: BankKind;
+  /** Banco experimental y no oficial (elaboración propia): se marca «Experimental · no oficial». */
+  experimental: boolean;
+  /** Banco del módulo «Inglés técnico» (fuera del temario TAI): no entra en la práctica general,
+   *  los simulacros, el repaso ni las estadísticas por bloque y tema. */
+  technical_english: boolean;
   title: string;
   description: string | null;
   access: Access | null;
@@ -138,6 +146,10 @@ export interface ScoringPart {
   penalty_divisor: number | null; // 3 → cada error resta value/3
   cases_offered: number | null;
   cases_to_choose: number | null;
+  /** Bloques del programa de cada supuesto ofrecido, en orden (2026: [["II", "III"], ["II", "IV"]]).
+   *  Vacío = sin precisar: un supuesto del bloque III y otro del IV (hasta 2025). El núcleo la envía
+   *  siempre; es opcional para los datos de prueba y del modo demo. */
+  case_blocks?: BlockId[][];
 }
 
 export interface GradingUnit {
@@ -166,7 +178,7 @@ export interface ConvocatoriaSummary {
   year: number;
   title: string;
   exam_date: string | null;
-  status: "convocada" | "examen_realizado" | "finalizada";
+  status: "convocada" | "examen_realizado" | "resultados_publicados" | "finalizada";
   scoring_scheme: string | null;
   plazas_total: number | null;
   presentados: number | null;
@@ -274,8 +286,21 @@ export type ExamSpec =
       freestyle?: boolean;
     }
   | {
+      /** «Simulacro 2027 · experimental (no oficial)»: formato y corrección de la convocatoria 2026
+       *  (tai-li-2026). 1.ª parte con el reparto por bloques de los últimos exámenes oficiales
+       *  ajustado al programa vigente, 12,5 % de preguntas experimentales de temas nuevos o
+       *  ampliados y 5 % de «probables» no oficiales; 2.ª parte con un supuesto «II + III» y otro
+       *  «II + IV» (case_blocks). */
+      type: "simulacro_2027";
+      feedback: FeedbackMode;
+      /** true (por defecto) = cronómetro oficial; false = sin límite. */
+      timed?: boolean;
+      prefer_unseen?: boolean; // true por defecto
+      seed?: number | null;
+    }
+  | {
       /** Simulacro numerado («Simulacro OpoTAI n.º N»): composición fija y determinista
-       *  (formato completo del esquema por defecto, preferentemente con preguntas oficiales). */
+       *  (formato completo del esquema por defecto, solo con preguntas de exámenes oficiales). */
       type: "numbered";
       number: number; // 1..numbered_simulacros (ver RandomDraw.pool_size)
       feedback: FeedbackMode;
@@ -331,6 +356,7 @@ export interface PaperQuestion {
   block: BlockId | null;
   media: Media[];
   source_label: string; // p. ej. "Oficial TAI-LI 2024 · 1.ª parte · n.º 12"
+  experimental: boolean; // procede de un banco experimental (no oficial)
 }
 
 export interface PaperSection {
@@ -339,6 +365,8 @@ export interface PaperSection {
   kind: SectionKind;
   title: string;
   block: BlockId | null;
+  blocks: BlockId[]; // bloques que combina el supuesto (ver SectionSummary.blocks)
+  experimental: boolean; // supuesto de un banco experimental (no oficial)
   statement: string | null; // enunciado del supuesto (Markdown)
   media: Media[];
   questions: PaperQuestion[];
@@ -359,6 +387,8 @@ export interface ExamPaper {
   started_at: IsoDateTime;
   total_questions: number; // puntuables, sin reservas ni supuestos no elegidos
   drawn: boolean; // true si procede del sorteo aleatorio (simulacro sorpresa)
+  /** Solo preguntas de inglés técnico: la 2.ª parte son «Textos de comprensión». */
+  technical_english: boolean;
 }
 
 /** Resultado del sorteo del simulacro sorpresa (lo decide el núcleo, no el usuario). */
@@ -430,6 +460,7 @@ export interface ReviewItem {
   source_label: string;
   outdated: boolean;
   outdated_note: string | null;
+  experimental: boolean; // procede de un banco experimental (no oficial)
 }
 
 export interface PartScore {
@@ -514,6 +545,23 @@ export interface RankEstimate {
 /** Calidad de los datos usados en una estimación. */
 export type DataQuality = "real" | "partial" | "synthetic";
 
+/** Valoración en lenguaje claro de la plaza: probable (≥ 70 % de los escenarios), dudosa (30–70 %) o
+ *  improbable (< 30 %). */
+export type PlazaLevel = "probable" | "dudosa" | "improbable";
+
+/** «Con tu nota: plaza probable / dudosa / improbable» con el puesto estimado frente a las plazas,
+ *  la nota del último con plaza de la convocatoria de referencia y dónde podrías elegir destino. */
+export interface PlazaOutlook {
+  level: PlazaLevel;
+  headline: string; // "Con tu nota: plaza probable"
+  rank_text: string; // puesto estimado frente a las plazas por las que compites
+  reference_convocatoria: string | null; // p. ej. "li-2025"
+  reference_last_rank: number | null; // 844
+  reference_last_grade: number | null; // 52,38 (0–100)
+  reference_text: string | null;
+  destinations_text: string | null; // dónde podrías elegir (avisa del año de los destinos)
+}
+
 export interface Prediction {
   target_convocatoria: string;
   target_label: string; // "Convocatoria 2025 · 1.030 plazas"
@@ -536,6 +584,7 @@ export interface Prediction {
   reasoning: string[]; // pasos del razonamiento
   assumptions: string[]; // supuestos del modelo
   data_quality: DataQuality;
+  outlook: PlazaOutlook | null; // null si no se conocen las plazas
 }
 
 /** Enunciado de un supuesto práctico de un intento (para revisar el resultado más tarde). */
@@ -565,6 +614,8 @@ export interface AttemptResult {
   spec: ExamSpec | null;
   /** Enunciados de los supuestos del intento (el elegido o, si no había que elegir, todos). */
   cases: CaseStatement[];
+  /** Solo preguntas de inglés técnico: la 2.ª parte son «Textos de comprensión». */
+  technical_english: boolean;
 }
 
 export interface AttemptSummary {
@@ -624,6 +675,12 @@ export interface ProfileStats {
   review_due: number;
   /** Predicción con la media ponderada de los últimos simulacros (null si no hay). */
   readiness: Prediction | null;
+  /** Acierto en preguntas de bancos experimentales (no oficiales): NO cuentan en correct, wrong,
+   *  blank, accuracy, by_block, by_topic ni weakest_topics. null si no se ha respondido ninguna. */
+  experimental: BlockStat | null;
+  /** Acierto en el módulo «Inglés técnico» (fuera del temario TAI): NO cuenta en los totales,
+   *  by_block, by_topic ni experimental. null si no se ha respondido ninguna. */
+  technical_english: BlockStat | null;
 }
 
 export interface ReviewSummary {
@@ -636,6 +693,19 @@ export interface ReviewSummary {
 
 // ───────────────────────────── Teoría ─────────────────────────────
 
+/** Prioridad de estudio de un tema (meta/prioridad-temas.json, estimación no oficial de OpoTAI). */
+export interface TopicPriority {
+  study_priority: number; // 1 (baja) – 5 (máxima)
+  expected_questions: number; // preguntas esperadas por examen
+  recent_questions: number; // preguntas oficiales del tema en 2023-2025
+  recent_share: number; // 0–1 de las preguntas oficiales de 2023-2025
+  probability: number; // 0–1 de que salga al menos una en 2027
+  probability_level: string; // "alta" | "media" | "baja"
+  change: string | null; // "nuevo" | "ampliado" en el programa de 2026
+  frequency_text: string; // «Cae ~3,7 preguntas por examen (4,1 % en 2023-2025)»
+  justification: string | null;
+}
+
 export interface TheorySummary {
   topic: string; // "IV.7"
   block: BlockId;
@@ -645,11 +715,48 @@ export interface TheorySummary {
   key_points: string[]; // ideas clave para memorizar
   question_count: number; // preguntas del banco clasificadas en este tema
   updated: string | null; // YYYY-MM-DD
+  /** Prioridad de estudio (estimación no oficial de meta/prioridad-temas.json); null si no hay datos. */
+  priority: TopicPriority | null;
 }
 
 export interface TheoryTopic extends TheorySummary {
   content: string; // Markdown completo del tema
   sources: { title: string; url: string }[];
+}
+
+// ───────────────────────────── Teoría extra (fuera del temario TAI) ─────────────────────────────
+
+/** Id del módulo de inglés técnico (Aena / ENAIRE, no oficial). */
+export const TECHNICAL_ENGLISH_MODULE = "ingles-tecnico";
+
+export interface ExtraChapterSummary {
+  module: string; // "ingles-tecnico"
+  id: string; // "vocabulario"
+  title: string;
+  summary: string;
+  reading_minutes: number;
+  key_points: string[];
+  words: number;
+}
+
+export interface ExtraModule {
+  id: string;
+  title: string;
+  description: string; // Markdown
+  experimental: boolean; // elaboración propia, no oficial
+  updated: string | null; // YYYY-MM-DD
+  practice_bank: string | null; // banco de práctica instalado
+  question_count: number; // preguntas corregibles del banco (con las de los textos)
+  chapters: ExtraChapterSummary[];
+}
+
+export interface ExtraChapter extends ExtraChapterSummary {
+  content: string; // Markdown completo del capítulo
+  sources: { title: string; url: string }[];
+  number: number; // 1…total
+  total: number;
+  previous: string | null; // id del capítulo anterior
+  next: string | null;
 }
 
 // ───────────────────────────── Calculadora ─────────────────────────────
@@ -748,4 +855,7 @@ export interface DestinationSimulation {
   neighbour_window: number;
   assumptions: string[];
   data_quality: DataQuality;
+  /** La misma valoración de la plaza que Prediction.outlook (mismas muestras), con los destinos de la
+   *  proyección. */
+  outlook: PlazaOutlook | null;
 }

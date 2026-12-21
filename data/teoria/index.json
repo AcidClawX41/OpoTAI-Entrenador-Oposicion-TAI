@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-10-11",
+  "updated": "2026-12-21",
   "topics": [
     {
       "topic": "I.1",
@@ -167,7 +167,7 @@
     {
       "topic": "I.4",
       "file": "I.4.md",
-      "title": "El texto refundido del Estatuto Básico del Empleo Público y demás normativa de aplicación: derechos y deberes, formas de provisión de puestos, promoción interna y carrera profesional; situaciones administrativas, incompatibilidades y régimen sancionador. La Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno. La Agenda 2030 y los Objetivos de Desarrollo Sostenible.",
+      "title": "El texto refundido del Estatuto Básico del Empleado Público y demás normativa de aplicación: derechos y deberes, formas de provisión de puestos, promoción interna y carrera profesional; situaciones administrativas, incompatibilidades y régimen sancionador. La Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno. La Agenda 2030 y los Objetivos de Desarrollo Sostenible.",
       "summary": "Régimen del empleo público según el TREBEP y la normativa de la AGE (clases de personal, derechos y deberes, carrera, provisión, situaciones, incompatibilidades y régimen disciplinario), la Ley 19/2013 de transparencia, acceso a la información y buen gobierno con el CTBG y el gobierno abierto, y la Agenda 2030 con sus 17 ODS.",
       "reading_minutes": 49,
       "key_points": [
@@ -293,7 +293,7 @@
       "file": "I.6.md",
       "title": "La sociedad de la información. Identidad y firma electrónica: régimen jurídico. El DNI electrónico. La Agenda Digital para España.",
       "summary": "Marco jurídico de la sociedad de la información (LSSI, Ley 56/2007 y factura electrónica), identificación y firma electrónica (eIDAS y eIDAS2, Ley 6/2020, Ley 39/2015), el DNI electrónico según el RD 255/2025 y las agendas digitales: Agenda Digital para España, España Digital 2025 y 2026 y Década Digital 2030.",
-      "reading_minutes": 46,
+      "reading_minutes": 47,
       "key_points": [
         "LSSI: servicio de la sociedad de la información = a título oneroso, a distancia, por vía electrónica y a petición individual; sin autorización previa; los intermediarios no responden sin conocimiento efectivo.",
         "LSSI: spam prohibido salvo consentimiento o relación contractual previa; cookies con consentimiento informado (salvo las técnicas); acuse de recibo del contrato en 24 horas.",
@@ -344,14 +344,14 @@
           "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32022D2481"
         }
       ],
-      "updated": "2026-10-11"
+      "updated": "2026-12-21"
     },
     {
       "topic": "I.7",
       "file": "I.7.md",
-      "title": "La protección de datos personales y su régimen jurídico: principios, derechos y obligaciones. Derechos digitales.",
-      "summary": "Régimen jurídico de la protección de datos personales según el RGPD y la LO 3/2018 (conceptos, principios, bases de licitud, derechos, obligaciones de responsables y encargados, delegado de protección de datos, AEPD y régimen sancionador) y los derechos digitales del título X de la LOPDGDD, junto con la Carta de Derechos Digitales.",
-      "reading_minutes": 38,
+      "title": "La protección de datos personales y su régimen jurídico: principios, derechos y obligaciones. Derechos digitales. Reglamento europeo de inteligencia artificial y su adaptación al ordenamiento jurídico español.",
+      "summary": "Régimen jurídico de la protección de datos personales según el RGPD y la LO 3/2018 (conceptos, principios, bases de licitud, derechos, obligaciones de responsables y encargados, delegado de protección de datos, AEPD y régimen sancionador), los derechos digitales del título X de la LOPDGDD y la Carta de Derechos Digitales, y, desde el programa de 2026, el Reglamento europeo de IA (2024/1689) con su modificación por el Ómnibus 2026/1744: calendario, enfoque por riesgos, prácticas prohibidas, alto riesgo, transparencia, modelos de uso general, gobernanza, sanciones, AESIA y la situación de la ley española.",
+      "reading_minutes": 60,
       "key_points": [
         "RGPD aplicable desde el 25-5-2018; LOPDGDD en vigor el 7-12-2018; los tratamientos con fines penales se rigen por la LO 7/2021.",
         "Principios del art. 5 RGPD: licitud, lealtad y transparencia; limitación de la finalidad; minimización (adecuados, pertinentes y limitados); exactitud; limitación de la conservación; integridad y confidencialidad; responsabilidad proactiva.",
@@ -362,7 +362,10 @@
         "Prescripción de las sanciones (art. 78): 1 año hasta 40.000 euros, 2 años hasta 300.000 euros y 3 años por encima; las infracciones prescriben a los 3, 2 y 1 años.",
         "Las Administraciones públicas no reciben multas: se declara la infracción y se ordenan medidas (art. 77, reformado por la Ley 11/2023).",
         "Derechos digitales (arts. 79-97): plena aplicación de los derechos en Internet, desconexión digital, olvido en buscadores y redes sociales y testamento digital (acceso a contenidos de personas fallecidas).",
-        "La Carta de Derechos Digitales (2021) no es normativa; la igualdad y no discriminación en el entorno digital está en la Carta, no en el título X."
+        "La Carta de Derechos Digitales (2021) no es normativa; la igualdad y no discriminación en el entorno digital está en la Carta, no en el título X.",
+        "RIA (Reglamento 2024/1689): en vigor el 1-8-2024; prohibiciones y alfabetización desde el 2-2-2025; uso general, gobernanza y sanciones desde el 2-8-2025. El Ómnibus 2026/1744 (en vigor el 27-7-2026) retrasa el alto riesgo al 2-12-2027 (anexo III) y al 2-8-2028 (anexo I).",
+        "Riesgo inaceptable (art. 5), alto riesgo (art. 6 y anexos I y III, requisitos de los arts. 9-15), transparencia (art. 50) y mínimo; modelos de uso general con riesgo sistémico por encima de 10^25 FLOP. Nuevas prohibiciones desde el 2-12-2026: nudifiers y material de abuso sexual infantil.",
+        "Multas del RIA: 35 M€ o 7 % por prácticas prohibidas, 15 M€ o 3 % y 7,5 M€ o 1 %. AESIA en A Coruña (RD 729/2023); el proyecto de ley orgánica de IA caducó con la disolución de las Cortes (RD 806/2026): se aplica directamente el Reglamento."
       ],
       "sources": [
         {
@@ -388,16 +391,28 @@
         {
           "title": "Carta de Derechos Digitales (2021)",
           "url": "https://digital.gob.es/content/dam/portal-mtdfp/avance-digital/ministerio/programas/programas-para-avance-digital/espana_digital/carta_derechos_digitales_redes_140721.pdf"
+        },
+        {
+          "title": "Reglamento (UE) 2024/1689, de Inteligencia Artificial",
+          "url": "https://www.boe.es/buscar/doc.php?id=DOUE-L-2024-81079"
+        },
+        {
+          "title": "Reglamento (UE) 2026/1744, Ómnibus digital sobre IA",
+          "url": "https://www.boe.es/buscar/doc.php?id=DOUE-L-2026-81147"
+        },
+        {
+          "title": "Real Decreto 729/2023, Estatuto de la AESIA",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2023-18911"
         }
       ],
-      "updated": "2026-10-11"
+      "updated": "2026-12-21"
     },
     {
       "topic": "I.8",
       "file": "I.8.md",
-      "title": "Acceso electrónico de los ciudadanos a los servicios públicos y normativa de desarrollo. La gestión electrónica de los procedimientos administrativos: registros, notificaciones y uso de medios electrónicos. Esquema Nacional de Seguridad y de Interoperabilidad. Normas técnicas de Interoperabilidad.",
+      "title": "Acceso electrónico de los ciudadanos a los servicios públicos y normativa de desarrollo. La gestión electrónica de los procedimientos administrativos: registros, notificaciones y uso de medios electrónicos. Esquema Nacional de Seguridad y de Interoperabilidad. Guías CCN-STIC 800. Normas técnicas de Interoperabilidad.",
       "summary": "Régimen de la Administración electrónica: derechos y obligación de relacionarse electrónicamente, registros, cómputo de plazos, notificaciones, documentos, copias, expediente y archivo electrónicos (Leyes 39/2015 y 40/2015 y RD 203/2021), junto con el Esquema Nacional de Seguridad (RD 311/2022), el Esquema Nacional de Interoperabilidad (RD 4/2010) y sus normas técnicas de interoperabilidad.",
-      "reading_minutes": 81,
+      "reading_minutes": 85,
       "key_points": [
         "Las personas físicas eligen y pueden cambiar en todo momento el medio de relación (art. 14.1 LPAC); están obligadas las personas jurídicas, las entidades sin personalidad, los profesionales colegiados, los representantes de obligados y los empleados públicos.",
         "La firma solo es obligatoria para formular solicitudes, presentar declaraciones responsables o comunicaciones, interponer recursos, desistir y renunciar (art. 11.2 LPAC); para consultar o acceder a notificaciones basta identificarse.",
@@ -408,7 +423,8 @@
         "Anexo II del ENS: 73 medidas en marco organizativo, marco operacional y medidas de protección; trazabilidad con sellos de tiempo y registro de la actividad, disponibilidad con análisis de impacto y copias, confidencialidad con criptografía.",
         "Auditoría del ENS al menos cada 2 años; los sistemas BÁSICOS se autoevalúan (Declaración de Conformidad) y los MEDIOS y ALTOS se auditan (Certificación de Conformidad).",
         "ENI (RD 4/2010): principios de cualidad integral, carácter multidimensional (organizativa, semántica y técnica) y soluciones multilaterales; instrumentos SIA, CISE, CTT y DIR3; Red SARA; hora del ROA.",
-        "NTI: digitalización a 200 ppp en todos los casos, intermediación con SCSP 3.0, metadatos mínimos del documento (incluida la fecha de captura), catálogo de estándares sin BMP y SICRES 4.0 desde 2021."
+        "NTI: digitalización a 200 ppp en todos los casos, intermediación con SCSP 3.0, metadatos mínimos del documento (incluida la fecha de captura), catálogo de estándares sin BMP y SICRES 4.0 desde 2021.",
+        "Guías CCN-STIC 800 (nuevas en el programa de 2026): las elabora el CCN para el ENS, no son obligatorias pero se usan en las auditorías (DA 2.ª RD 311/2022); 801 responsabilidades, 802 auditoría, 803 valoración, 808 verificación, 809 conformidad, 836 VPN."
       ],
       "sources": [
         {
@@ -450,9 +466,13 @@
         {
           "title": "Reglamento (UE) 2024/903, sobre la Europa Interoperable",
           "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32024R0903"
+        },
+        {
+          "title": "CCN: actualización de cinco guías CCN-STIC de la serie 800 (17-6-2025)",
+          "url": "https://www.ccn.cni.es/es/actualidad-ccn/1282-actualizacion-de-cinco-guias-ccn-stic-de-la-serie-800-conforme-al-real-decreto-311-2022-y-a-los-nuevos-retos-de-la-ciberseguridad"
         }
       ],
-      "updated": "2026-10-11"
+      "updated": "2026-12-21"
     },
     {
       "topic": "I.9",
@@ -557,9 +577,9 @@
     {
       "topic": "II.2",
       "file": "II.2.md",
-      "title": "Periféricos: conectividad y administración. Elementos de impresión. Elementos de almacenamiento. Elementos de visualización y digitalización.",
-      "summary": "Periféricos y su conectividad y administración (USB, USB PD, Thunderbolt, cargador común USB-C de la UE, controladores), elementos de impresión (tecnologías, lenguajes y protocolos como IPP, impresión 3D), almacenamiento (HDD, SSD, interfaces, RAID, óptico, cinta y redes de almacenamiento) y visualización y digitalización (pantallas, resoluciones, interfaces de vídeo, escáneres y conceptos de imagen digital).",
-      "reading_minutes": 31,
+      "title": "Periféricos: conectividad y administración. Elementos de impresión. Elementos de almacenamiento. Elementos de visualización y digitalización. Elementos de videoconferencia.",
+      "summary": "Periféricos y su conectividad y administración (USB, USB PD, Thunderbolt, cargador común USB-C de la UE, controladores), elementos de impresión (tecnologías, lenguajes y protocolos como IPP, impresión 3D), almacenamiento (HDD, SSD, interfaces, RAID, óptico, cinta y redes de almacenamiento) y visualización y digitalización (pantallas, resoluciones, interfaces de vídeo, escáneres y conceptos de imagen digital), y elementos de videoconferencia (cámaras, micrófonos y cancelación de eco, códecs, H.323, SIP, RTP y WebRTC, y arquitecturas multipunto con MCU y SFU).",
+      "reading_minutes": 40,
       "key_points": [
         "USB 2.0 = 480 Mbit/s; USB 3.2 Gen 1, Gen 2 y Gen 2x2 = 5, 10 y 20 Gbit/s; USB4 = 40 Gbit/s y USB4 versión 2.0 = 80 Gbit/s; USB-C es un conector, no una versión.",
         "USB Power Delivery llega a 100 W (20 V x 5 A) y, con la revisión 3.1 (rango extendido EPR), a 240 W.",
@@ -570,7 +590,8 @@
         "SSD: memoria flash NAND no volátil sin partes móviles; interfaces SATA (6 Gbit/s), SAS y NVMe sobre PCIe; formato M.2; precio por GB mayor que el HDD.",
         "RAID 0 sin redundancia, RAID 1 espejo, RAID 5 mínimo 3 discos y tolera 1 fallo, RAID 6 mínimo 4 y tolera 2, RAID 10 mínimo 4; RAID 4 con un único disco de paridad.",
         "Resoluciones: HD 1280x720, Full HD 1920x1080, WQHD 2560x1440, 4K UHD 3840x2160, 8K UHD 7680x4320; paneles LCD TN, IPS y VA; HDMI 2.1 = 48 Gbit/s (2.2 = 96 Gbit/s).",
-        "Digitalización: muestreo (Nyquist) y cuantificación; resolución en ppp o ppi; 1 bit por píxel = 2 colores; modelos RGB (aditivo), CMYK (sustractivo) y HSB (tono, saturación y brillo)."
+        "Digitalización: muestreo (Nyquist) y cuantificación; resolución en ppp o ppi; 1 bit por píxel = 2 colores; modelos RGB (aditivo), CMYK (sustractivo) y HSB (tono, saturación y brillo).",
+        "Videoconferencia (nuevo en 2026): H.323 (UIT-T, gatekeeper) y SIP (IETF, textual, puertos 5060/5061) señalizan; RTP sobre UDP transporta y SRTP cifra; WebRTC funciona en el navegador con DTLS-SRTP obligatorio. La MCU mezcla y recodifica; la SFU reenvía sin descodificar."
       ],
       "sources": [
         {
@@ -596,14 +617,22 @@
         {
           "title": "RFC 8011, Internet Printing Protocol/1.1",
           "url": "https://www.rfc-editor.org/rfc/rfc8011"
+        },
+        {
+          "title": "RFC 3261, SIP (IETF)",
+          "url": "https://www.rfc-editor.org/rfc/rfc3261"
+        },
+        {
+          "title": "W3C: WebRTC",
+          "url": "https://www.w3.org/TR/webrtc/"
         }
       ],
-      "updated": "2026-10-11"
+      "updated": "2026-12-21"
     },
     {
       "topic": "II.3",
       "file": "II.3.md",
-      "title": "Tipos abstractos y Estructuras de datos. Organizaciones de ficheros. Algoritmos. Formatos de información y ficheros.",
+      "title": "Tipos abstractos y estructuras de datos. Organizaciones de ficheros. Algoritmos. Formatos de información y ficheros.",
       "summary": "Tipos abstractos de datos y estructuras que los implementan (vectores, listas, pilas, colas, árboles, grafos y tablas hash), organizaciones de ficheros (secuencial, directa, secuencial indexada e indexada), algoritmos (complejidad, técnicas de diseño, búsqueda, ordenación y grafos) y formatos de información y ficheros (CSV, JSON, XML, ODF, OOXML, familia PDF, imagen, audio, vídeo y compresión).",
       "reading_minutes": 32,
       "key_points": [
@@ -773,6 +802,68 @@
         }
       ],
       "updated": "2026-10-11"
+    },
+    {
+      "topic": "II.6",
+      "file": "II.6.md",
+      "title": "Fundamentos de inteligencia artificial, tecnologías asociadas y áreas de aplicación. Uso responsable y riesgos. Inteligencia de negocio y cuadros de mando. OLTP y OLAP.",
+      "summary": "Tema nuevo de 2026: fundamentos de inteligencia artificial (aprendizaje supervisado, no supervisado y por refuerzo, entrenamiento y métricas con la matriz de confusión, redes neuronales, IA generativa, LLM y RAG, CRISP-DM y MLOps), tecnologías y áreas de aplicación, también en la Administración; uso responsable y riesgos (sesgos, explicabilidad, privacidad, seguridad, guía de la AGE de 2026); inteligencia de negocio (almacén de datos, ETL, cuadros de mando y KPI) y OLTP frente a OLAP (modelo multidimensional, estrella y copo de nieve, operaciones y MOLAP, ROLAP y HOLAP).",
+      "reading_minutes": 49,
+      "key_points": [
+        "Sistema de IA (art. 3.1 RIA): basado en una máquina, con distintos niveles de autonomía, que infiere de la entrada cómo generar resultados de salida (predicciones, contenidos, recomendaciones o decisiones).",
+        "Aprendizaje supervisado (datos etiquetados: clasificación y regresión), no supervisado (clustering con k-means, PCA, reglas de asociación) y por refuerzo (agente, entorno, recompensa y política). k-NN es supervisado; k-means, no supervisado.",
+        "Sobreajuste: error bajo en entrenamiento y alto en prueba; se combate con más datos, regularización, dropout y parada temprana. La validación cruzada k-fold evalúa el modelo.",
+        "Matriz de confusión: exactitud (VP+VN)/total, precisión VP/(VP+FP), exhaustividad VP/(VP+FN) y F1 = 2PR/(P+R), media armónica.",
+        "Redes neuronales: pesos, sesgo y función de activación; retropropagación y descenso del gradiente; CNN para imágenes, RNN/LSTM para secuencias y Transformer (atención) para texto.",
+        "LLM: tokens, embeddings, ventana de contexto, temperatura, preentrenamiento, ajuste fino y RLHF. Alucinación: respuesta verosímil pero falsa. RAG recupera fragmentos de una base vectorial y los añade al prompt sin reentrenar.",
+        "Uso responsable: sesgos, explicabilidad (LIME, SHAP), privacidad (art. 22 RGPD), seguridad (envenenamiento, inyección de prompts) y supervisión humana; Guía para la adopción ética de la IA en las AA. PP. (MTDFP, 19-11-2026).",
+        "Data warehouse (Inmon): orientado a temas, integrado, variable en el tiempo y no volátil. ETL frente a ELT; data mart, ODS, data lake (esquema en lectura) y lakehouse; SCD tipo 2 conserva la historia.",
+        "Cuadros de mando estratégicos, tácticos y operativos; KPI SMART; cuadro de mando integral de Kaplan y Norton con cuatro perspectivas.",
+        "OLTP: transacciones cortas, datos actuales y normalizados. OLAP: consultas complejas sobre datos históricos en modelo dimensional (estrella o copo de nieve); operaciones roll-up, drill-down, slice, dice y pivot; MOLAP, ROLAP y HOLAP."
+      ],
+      "sources": [
+        {
+          "title": "BOE-A-2026-24839, convocatoria TAI 2026, anexos V y VI",
+          "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24839"
+        },
+        {
+          "title": "Reglamento (UE) 2024/1689, de Inteligencia Artificial",
+          "url": "https://www.boe.es/buscar/doc.php?id=DOUE-L-2024-81079"
+        },
+        {
+          "title": "Reglamento (UE) 2026/1744, Ómnibus digital sobre IA",
+          "url": "https://www.boe.es/buscar/doc.php?id=DOUE-L-2026-81147"
+        },
+        {
+          "title": "MTDFP: Guía para la adopción ética de la IA en las Administraciones públicas (nota de prensa, 19-11-2026)",
+          "url": "https://digital.gob.es/comunicacion/notas-prensa/secretaria-digitalizacion-e-inteligencia-artificial/2026/11/publicada-la--guia-para-la-adopcion-etica-de-la-inteligencia-art"
+        },
+        {
+          "title": "Comisión Europea: Directrices éticas para una IA fiable (2019)",
+          "url": "https://digital-strategy.ec.europa.eu/es/library/ethics-guidelines-trustworthy-ai"
+        },
+        {
+          "title": "Vaswani y otros (2017), Attention Is All You Need",
+          "url": "https://arxiv.org/abs/1706.03762"
+        },
+        {
+          "title": "Lewis y otros (2020), Retrieval-Augmented Generation",
+          "url": "https://arxiv.org/abs/2005.11401"
+        },
+        {
+          "title": "scikit-learn: evaluación de modelos",
+          "url": "https://scikit-learn.org/stable/modules/model_evaluation.html"
+        },
+        {
+          "title": "Ley 15/2022, integral para la igualdad de trato y la no discriminación (art. 23)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-11589"
+        },
+        {
+          "title": "Ley 40/2015, de Régimen Jurídico del Sector Público (art. 41)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10566"
+        }
+      ],
+      "updated": "2026-12-21"
     },
     {
       "topic": "III.1",
@@ -1257,9 +1348,9 @@
     {
       "topic": "III.9",
       "file": "III.9.md",
-      "title": "Repositorios: estructura y actualización. Generación de código y documentación. Metodologías de desarrollo. Pruebas. Programas para control de versiones. Plataformas de desarrollo colaborativo de software.",
+      "title": "Repositorios: estructura y actualización. Generación de código y documentación. Metodologías de desarrollo de aplicaciones: enfoques clásicos y ágiles. Modelos de integración continua: herramientas y aplicaciones. Pruebas. Programas para control de versiones. Plataformas de desarrollo colaborativo de software.",
       "summary": "Repositorios (de código, artefactos, CASE y el CTT de las Administraciones) y su actualización, generación de código (CASE, MDA, andamiaje) y documentación (Javadoc, OpenAPI, README), metodologías (cascada, espiral, RUP, Métrica v3, Manifiesto Ágil, Scrum, XP, Kanban, DevOps), pruebas según Métrica v3 y sus técnicas y herramientas, control de versiones con Git y Subversion, y plataformas colaborativas con CI/CD.",
-      "reading_minutes": 32,
+      "reading_minutes": 38,
       "key_points": [
         "Repositorio = archivos del proyecto + historial completo; un repositorio bare no tiene directorio de trabajo y se usa como remoto central; Git usa objetos, referencias, índice y reflogs.",
         "Ley 40/2015: antes de desarrollar o adquirir hay que consultar el directorio general de aplicaciones (CTT) y reutilizar si existe solución (art. 157); directorios actualizados e interoperables (art. 158).",
@@ -1270,7 +1361,8 @@
         "Scrum (Guía 2020): Product Owner, Scrum Master y Developers; Sprint ≤ 1 mes, Planning, Daily de 15 minutos, Review y Retrospective (mejora del proceso); artefactos con sus compromisos.",
         "Git: modificado → add (staged) → commit (local) → push; fetch descarga sin integrar y pull integra; merge, rebase, cherry-pick, clone, log.",
         "Plataformas colaborativas: GitHub, GitLab, Bitbucket, Azure DevOps; pull/merge request = propuesta de fusión con revisión; GitHub Actions en .github/workflows/*.yml.",
-        "Herramientas: JUnit/NUnit (unitarias), Mockito, Jest y .spec.ts, Selenium (navegador), Cucumber (BDD), JMeter (carga), TestLink (gestión), SonarQube y Prettier (calidad y formato), Jenkins (pipelines), Maven (pom.xml)."
+        "Herramientas: JUnit/NUnit (unitarias), Mockito, Jest y .spec.ts, Selenium (navegador), Cucumber (BDD), JMeter (carga), TestLink (gestión), SonarQube y Prettier (calidad y formato), Jenkins (pipelines), Maven (pom.xml).",
+        "Enfoques clásicos (predictivos: alcance fijo, requisitos cerrados, entrega final) frente a ágiles (adaptativos: plazo y coste fijos, incrementos frecuentes). Integración continua (Fowler): integrar a diario en la rama principal con build y pruebas automáticas; entrega continua con paso manual a producción y despliegue continuo automático."
       ],
       "sources": [
         {
@@ -1312,14 +1404,18 @@
         {
           "title": "Semantic Versioning 2.0.0",
           "url": "https://semver.org/lang/es/"
+        },
+        {
+          "title": "Martin Fowler, Continuous Integration",
+          "url": "https://martinfowler.com/articles/continuousIntegration.html"
         }
       ],
-      "updated": "2026-10-11"
+      "updated": "2026-12-21"
     },
     {
       "topic": "IV.1",
       "file": "IV.1.md",
-      "title": "Administración del Sistema operativo y software de base. Actualización, mantenimiento y reparación del sistema operativo.",
+      "title": "Administración del sistema operativo y software de base. Actualización, mantenimiento y reparación del sistema operativo.",
       "summary": "Administración de Linux/Unix (systemd, usuarios y permisos, paquetes, almacenamiento, red, registros, auditd, SELinux, cron), de Windows (consolas, órdenes NET, PowerShell, Registro, Visor de eventos, sistemas de ficheros) y del software de base (IIS, Apache, Nginx, Tomcat), con la actualización (gestión de parches, ENS op.exp.4, ciclos de vida), el mantenimiento y la reparación del sistema operativo.",
       "reading_minutes": 53,
       "key_points": [
@@ -1447,9 +1543,9 @@
     {
       "topic": "IV.3",
       "file": "IV.3.md",
-      "title": "Administración de servidores de correo electrónico sus protocolos. Administración de contenedores y microservicios.",
-      "summary": "Arquitectura y protocolos del correo electrónico (SMTP, envío en 587 y 465, POP3, IMAP, MIME), registros DNS y autenticación (MX, SPF, DKIM, DMARC), administración de servidores (Postfix, Dovecot, Exchange, ENS mp.s.1), contenedores (namespaces, cgroups, OCI, Docker, Podman, LXC), orquestación con Kubernetes y arquitectura de microservicios con sus patrones.",
-      "reading_minutes": 35,
+      "title": "Administración de servidores de correo electrónico y sus protocolos. Administración de contenedores y microservicios. Cloud Computing. IaaS, PaaS, SaaS. Nubes privadas, públicas e híbridas.",
+      "summary": "Arquitectura y protocolos del correo electrónico (SMTP, envío en 587 y 465, POP3, IMAP, MIME), registros DNS y autenticación (MX, SPF, DKIM, DMARC), administración de servidores (Postfix, Dovecot, Exchange, ENS mp.s.1), contenedores (namespaces, cgroups, OCI, Docker, Podman, LXC), orquestación con Kubernetes y arquitectura de microservicios con sus patrones, y cloud computing (definición del NIST, IaaS, PaaS y SaaS, responsabilidad compartida, nubes privadas, públicas, comunitarias e híbridas, y NubeSARA).",
+      "reading_minutes": 43,
       "key_points": [
         "SMTP envía del cliente a su servidor y entre servidores; POP3 o IMAP llevan el correo del servidor de destino al cliente del destinatario.",
         "Puertos: 25 entre servidores, 587 envío autenticado con STARTTLS, 465 SMTPS, 993 IMAPS, 995 POP3S, 143 IMAP y 110 POP3; la RFC 8314 recomienda TLS implícito.",
@@ -1460,7 +1556,8 @@
         "Contenedor = proceso aislado con namespaces y cgroups sobre el núcleo del anfitrión; LXC es virtualización a nivel de sistema operativo; Docker, containerd, CRI-O y Podman siguen las especificaciones OCI.",
         "Docker: run crea, arranca y descarga si hace falta; ps -a lista todos; kill corta al instante; rm elimina; pull descarga; info da la información de todo el sistema.",
         "Kubernetes: apiserver, etcd, kube-scheduler (elige el nodo del Pod) y controller-manager; kubelet y kube-proxy en los nodos; objetos básicos Pod, Service, Volume y Namespace; metadata identifica al objeto; Service con TCP, UDP o SCTP.",
-        "Microservicios: servicios pequeños, desplegables por separado y con sus datos; composición por orquestación o coreografía; escalado flexible, CI/CD, resistencia a fallos y libertad tecnológica."
+        "Microservicios: servicios pequeños, desplegables por separado y con sus datos; composición por orquestación o coreografía; escalado flexible, CI/CD, resistencia a fallos y libertad tecnológica.",
+        "Cloud (NIST SP 800-145): cinco características esenciales; IaaS (el cliente gestiona del sistema operativo hacia arriba), PaaS (sus aplicaciones y datos) y SaaS (solo sus datos y usuarios); nubes privada, pública, comunitaria e híbrida; NubeSARA es la nube privada de la AGE, gestionada por la AEAD."
       ],
       "sources": [
         {
@@ -1506,9 +1603,17 @@
         {
           "title": "NIST SP 800-190 · Application Container Security Guide",
           "url": "https://csrc.nist.gov/pubs/sp/800/190/final"
+        },
+        {
+          "title": "NIST SP 800-145, The NIST Definition of Cloud Computing",
+          "url": "https://csrc.nist.gov/pubs/sp/800/145/final"
+        },
+        {
+          "title": "Estrategia de servicios en la nube híbrida para las Administraciones Públicas (2022)",
+          "url": "https://administracionelectronica.gob.es/pae_Home/va/dam/jcr:f9ceb19b-882b-4221-8476-10d59305ff10/2022_12_Estrategia_Cloud_AAPP.pdf"
         }
       ],
-      "updated": "2026-10-11"
+      "updated": "2026-12-21"
     },
     {
       "topic": "IV.4",

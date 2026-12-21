@@ -11,7 +11,8 @@
     "Anexo II del ENS: 73 medidas en marco organizativo, marco operacional y medidas de protección; trazabilidad con sellos de tiempo y registro de la actividad, disponibilidad con análisis de impacto y copias, confidencialidad con criptografía.",
     "Auditoría del ENS al menos cada 2 años; los sistemas BÁSICOS se autoevalúan (Declaración de Conformidad) y los MEDIOS y ALTOS se auditan (Certificación de Conformidad).",
     "ENI (RD 4/2010): principios de cualidad integral, carácter multidimensional (organizativa, semántica y técnica) y soluciones multilaterales; instrumentos SIA, CISE, CTT y DIR3; Red SARA; hora del ROA.",
-    "NTI: digitalización a 200 ppp en todos los casos, intermediación con SCSP 3.0, metadatos mínimos del documento (incluida la fecha de captura), catálogo de estándares sin BMP y SICRES 4.0 desde 2021."
+    "NTI: digitalización a 200 ppp en todos los casos, intermediación con SCSP 3.0, metadatos mínimos del documento (incluida la fecha de captura), catálogo de estándares sin BMP y SICRES 4.0 desde 2021.",
+    "Guías CCN-STIC 800 (nuevas en el programa de 2026): las elabora el CCN para el ENS, no son obligatorias pero se usan en las auditorías (DA 2.ª RD 311/2022); 801 responsabilidades, 802 auditoría, 803 valoración, 808 verificación, 809 conformidad, 836 VPN."
   ],
   "sources": [
     { "title": "Ley 39/2015, del Procedimiento Administrativo Común de las Administraciones Públicas", "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565" },
@@ -23,7 +24,8 @@
     { "title": "NTI de Documento Electrónico", "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2011-13169" },
     { "title": "NTI de Protocolos de intermediación de datos", "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2012-10049" },
     { "title": "Real Decreto 1118/2024, Estatuto de la Agencia Estatal de Administración Digital", "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2024-22929" },
-    { "title": "Reglamento (UE) 2024/903, sobre la Europa Interoperable", "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32024R0903" }
+    { "title": "Reglamento (UE) 2024/903, sobre la Europa Interoperable", "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32024R0903" },
+    { "title": "CCN: actualización de cinco guías CCN-STIC de la serie 800 (17-6-2025)", "url": "https://www.ccn.cni.es/es/actualidad-ccn/1282-actualizacion-de-cinco-guias-ccn-stic-de-la-serie-800-conforme-al-real-decreto-311-2022-y-a-los-nuevos-retos-de-la-ciberseguridad" }
   ],
-  "updated": "2026-10-11"
+  "updated": "2026-12-21"
 }

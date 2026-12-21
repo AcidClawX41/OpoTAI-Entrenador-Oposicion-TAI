@@ -11,11 +11,12 @@
   "scoring_scheme": "tai-li-2025",
   "source": {
     "publisher": "INAP · Comisión Permanente de Selección",
-    "answer_key": "provisional",
-    "retrieved": "2026-10-11",
-    "notes": "Llamamiento extraordinario del ejercicio único (Resolución publicada el 15/07/2026, corregida el 22/07/2026) para aspirantes que no pudieron realizar el ejercicio del 23/05/2026 por causas previstas en las bases. Convocatoria: Resolución de 18 de diciembre de 2025 (BOE 22/12/2025). Respuestas según la plantilla PROVISIONAL (27/07/2026); a 11/10/2026 no se ha publicado la definitiva. El bloque de cada supuesto se asigna por su contenido (bloque III: desarrollo de sistemas; bloque IV: sistemas y comunicaciones), de acuerdo con las normas de la convocatoria (se ofrecen dos supuestos, uno de cada bloque).",
+    "answer_key": "definitiva",
+    "retrieved": "2026-12-21",
+    "notes": "Llamamiento extraordinario del ejercicio único (Resolución publicada el 15/07/2026, corregida el 22/07/2026) para aspirantes que no pudieron realizar el ejercicio del 23/05/2026 por causas previstas en las bases. Convocatoria: Resolución de 18 de diciembre de 2025 (BOE 22/12/2025). Respuestas según la plantilla DEFINITIVA (publicada el 29/10/2026), idéntica a la provisional de 27/07/2026. La definitiva es un escaneo sin capa de texto: sus letras están transcritas a mano en la configuración («transcription») y se cotejan con la provisional. El bloque de cada supuesto se asigna por su contenido (bloque III: desarrollo de sistemas; bloque IV: sistemas y comunicaciones), de acuerdo con las normas de la convocatoria (se ofrecen dos supuestos, uno de cada bloque).",
     "documents": [
       "cuadernillo.pdf",
+      "plantilla-definitiva.pdf",
       "plantilla-provisional.pdf",
       "criterios.pdf"
     ]
@@ -94,6 +95,24 @@
   "figures": {},
   "answer_keys": [
     {
+      "file": "plantilla-definitiva.pdf",
+      "status": "definitiva",
+      "transcription": {
+        "p1": {
+          "questions": "DAADCBCADC CCBCCCBACA CDBDDABCBB CDDCCCCBAD CAADACBDBC CBBABCCAAA CABBCBDAAD BCAADBDBBD",
+          "reserve": "ADAAB"
+        },
+        "p2-s1": {
+          "questions": "CBDDAABDCA BBDCDACBCB",
+          "reserve": "DDBAB"
+        },
+        "p2-s2": {
+          "questions": "CADBDCBABA CBBDDAAABB",
+          "reserve": "DBACC"
+        }
+      }
+    },
+    {
       "file": "plantilla-provisional.pdf",
       "status": "provisional",
       "markers": [
@@ -113,7 +132,8 @@
           "pattern": "(?i)^(preguntas de )?reserva$",
           "reserve": true
         }
-      ]
+      ],
+      "compare_only": true
     }
   ]
 }

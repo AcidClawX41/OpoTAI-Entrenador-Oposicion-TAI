@@ -3,6 +3,82 @@
   "default_scheme": "tai-li-2025",
   "schemes": [
     {
+      "id": "tai-li-2026",
+      "title": "TAI ingreso libre · convocatoria 2026 (examen previsto en 2027)",
+      "access": "libre",
+      "convocatoria": "li-2026",
+      "sources": [
+        {
+          "title": "Resolución de 24 de noviembre de 2026, SEFP (BOE 26/11/2026), anexos V y VI (TAI)",
+          "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24839"
+        },
+        {
+          "title": "CPS · Nota informativa: fórmula de transformación de puntuaciones directas (29/10/2026), aplicada en 2025",
+          "url": "https://sede.inap.gob.es/sites/sede/files/public/2026-10/NotainformativaFrmulaTransformada_K7X8VISMG4_154AB89SD658.pdf"
+        }
+      ],
+      "duration_minutes": 120,
+      "parts": [
+        {
+          "part": 1,
+          "title": "Primera parte · Cuestionario",
+          "kind": "theory",
+          "questions": 80,
+          "reserve": 5,
+          "value": 1.0,
+          "penalty_divisor": 3,
+          "cases_offered": null,
+          "cases_to_choose": null
+        },
+        {
+          "part": 2,
+          "title": "Segunda parte · Supuesto práctico (bloques II y III o II y IV, a elegir)",
+          "kind": "case",
+          "questions": 20,
+          "reserve": 5,
+          "value": 1.0,
+          "penalty_divisor": 3,
+          "cases_offered": 2,
+          "cases_to_choose": 1,
+          "case_blocks": [
+            [
+              "II",
+              "III"
+            ],
+            [
+              "II",
+              "IV"
+            ]
+          ]
+        }
+      ],
+      "grading": {
+        "units": [
+          {
+            "parts": [
+              1
+            ],
+            "max_grade": 50,
+            "pass_grade": 25,
+            "min_direct_ratio": 0.3,
+            "cutoff_direct": null,
+            "cutoff_note": "Pendiente: lo fija la CPS tras el examen, con un mínimo del 30 % (24/80). En 2025 fue el suelo, 24,00/80."
+          },
+          {
+            "parts": [
+              2
+            ],
+            "max_grade": 50,
+            "pass_grade": 25,
+            "min_direct_ratio": 0.3,
+            "cutoff_direct": null,
+            "cutoff_note": "Pendiente: la CPS lo fija por el número de plazas (920 generales y 183 del cupo), con un mínimo del 30 % (6/20). Referencia: en 2025 fue 9,67/20 en acceso general (844 plazas) y 6,00/20 en el cupo; OpoTAI estima a partir del corte real de 2025."
+          }
+        ]
+      },
+      "notes": "Mismas reglas que en 2025 (anexo V de BOE-A-2026-24839): ejercicio único de 120 minutos, 80 preguntas (+5 de reserva) y un supuesto de 20 (+5) a elegir entre dos; todas las preguntas valen lo mismo, cada error resta 1/3 y las respuestas en blanco no penalizan. Cada parte se califica de 0 a 50 (mínimo 25, con una directa mínima de al menos el 30 %) y la nota final es la suma. Novedad: los dos supuestos combinan el bloque II con el III o con el IV (case_blocks); el BOE no dice cuántas de las 20 preguntas serán del bloque II. Desempate: directa de la 2.ª parte, aciertos 2.ª, aciertos 1.ª, menos errores 2.ª, menos errores 1.ª. Temario de 34 temas, con el nuevo II.6 (inteligencia artificial, inteligencia de negocio, OLTP y OLAP)."
+    },
+    {
       "id": "tai-li-2025",
       "title": "TAI ingreso libre · convocatoria 2025 (examen 23/05/2026)",
       "access": "libre",
@@ -17,8 +93,12 @@
           "url": "https://sede.inap.gob.es/sites/sede/files/public/2026-05/TAI%20LI%202025.pdf"
         },
         {
-          "title": "CPS · Nota informativa: fórmula de transformación de puntuaciones directas (29/09/2026)",
-          "url": "https://sede.inap.gob.es/sites/sede/files/public/2026-09/Nota%20informativa%20F%C3%B3rmula%20Transformada%20%282%29.pdf"
+          "title": "CPS · Nota informativa de puntuaciones mínimas TAI-L 2025 (29/10/2026)",
+          "url": "https://sede.inap.gob.es/sites/sede/files/public/2026-10/PUNTUACIONESMINIMASEJERUNICOTAIL_9YTKWZN8GR_154AB89SD658.pdf"
+        },
+        {
+          "title": "CPS · Nota informativa: fórmula de transformación de puntuaciones directas (29/10/2026)",
+          "url": "https://sede.inap.gob.es/sites/sede/files/public/2026-10/NotainformativaFrmulaTransformada_K7X8VISMG4_154AB89SD658.pdf"
         }
       ],
       "duration_minutes": 120,
@@ -43,7 +123,15 @@
           "value": 1.0,
           "penalty_divisor": 3,
           "cases_offered": 2,
-          "cases_to_choose": 1
+          "cases_to_choose": 1,
+          "case_blocks": [
+            [
+              "III"
+            ],
+            [
+              "IV"
+            ]
+          ]
         }
       ],
       "grading": {
@@ -55,8 +143,8 @@
             "max_grade": 50,
             "pass_grade": 25,
             "min_direct_ratio": 0.3,
-            "cutoff_direct": null,
-            "cutoff_note": "Pendiente (resultados previstos a finales de octubre de 2026). Criterio CPS: apto con ≥ 50 % de la directa máxima (40/80); si no se alcanzan 2.532 aptos (general) y 558 (norma común 13), la CPS puede bajarlo hasta el 30 % (24/80). Con la distribución de 2024 lo más probable es el suelo de 24/80."
+            "cutoff_direct": 24.0,
+            "cutoff_note": "24,00/80 (el suelo del 30 %), acceso general y cupo de discapacidad (nota CPS de 29/10/2026). El criterio inicial era el 50 % (40/80) salvo que no se alcanzaran 2.532 aptos (general) y 558 (norma común 13)."
           },
           {
             "parts": [
@@ -65,12 +153,12 @@
             "max_grade": 50,
             "pass_grade": 25,
             "min_direct_ratio": 0.3,
-            "cutoff_direct": null,
-            "cutoff_note": "Pendiente. Criterio CPS: aptas las mejores directas de la 2.ª parte, entre quienes superan la 1.ª, hasta 844 (general) y 186 (norma común 13), con un mínimo del 30 % (6/20). Estimación OpoTAI para el turno general: ≈ 8,3/20 (contando solo las 844 plazas generales)."
+            "cutoff_direct": 9.67,
+            "cutoff_note": "9,67/20 en acceso general (el 48,35 %: aptas las mejores directas, entre quienes superan la 1.ª parte, hasta cubrir las 844 plazas generales) y 6,00/20 en el cupo de discapacidad (el suelo del 30 %) (nota CPS de 29/10/2026). La estimación previa de OpoTAI (≈ 8,3/20) se quedó corta en 1,37 puntos."
           }
         ]
       },
-      "notes": "Ejercicio único (anexo V, norma 2): todas las preguntas valen lo mismo y cada error resta 1/3; las respuestas en blanco no penalizan. Cada parte se califica de 0 a 50 (mínimo 25) y la nota final es la suma (0–100). La 2.ª parte solo se corrige si se supera la 1.ª y si se marca un único supuesto. Transformación por tramos (nota CPS de 29/09/2026): d < M → E/2·d/M; d ≥ M → E/2·(1 + (d−M)/(N−M)). Desempate: directa de la 2.ª parte, aciertos 2.ª, aciertos 1.ª, menos errores 2.ª, menos errores 1.ª. Hubo un llamamiento extraordinario el 24/07/2026 con otro cuestionario y las mismas reglas."
+      "notes": "Ejercicio único (anexo V, norma 2): todas las preguntas valen lo mismo y cada error resta 1/3; las respuestas en blanco no penalizan. Cada parte se califica de 0 a 50 (mínimo 25) y la nota final es la suma (0–100). La 2.ª parte solo se corrige si se supera la 1.ª y si se marca un único supuesto. Transformación por tramos (nota CPS de 29/10/2026): d < M → E/2·d/M; d ≥ M → E/2·(1 + (d−M)/(N−M)). Desempate: directa de la 2.ª parte, aciertos 2.ª, aciertos 1.ª, menos errores 2.ª, menos errores 1.ª. Hubo un llamamiento extraordinario el 24/07/2026 con otro cuestionario y las mismas reglas."
     },
     {
       "id": "tai-li-2024",
@@ -557,6 +645,82 @@
       "notes": "Bases (anexo IV, corregido por la Orden HAP/2666/2015): 1.er ejercicio de hasta 100 preguntas (hasta 20 del bloque I y 30 del II, comunes, y 50 del bloque III o del IV a elegir), con reservas posibles; 2.º ejercicio de 40 preguntas prácticas del bloque elegido (III o IV), también con reservas. Cada ejercicio 0–50 y error −1/3 en ambos. El cuadernillo de 2016 (15/TAI-LI) trae 3 reservas solo en los bloques a elegir (los bloques I y II no tienen) y 3 en cada cuestionario práctico. Las bases no fijaban un suelo del 30 %: se usa 0,30 por coherencia (el corte real lo fija la CPS)."
     },
     {
+      "id": "tai-pi-2026",
+      "title": "TAI promoción interna · convocatoria 2026 (examen previsto en 2027)",
+      "access": "promocion_interna",
+      "convocatoria": "pi-2026",
+      "sources": [
+        {
+          "title": "Resolución de 24 de noviembre de 2026, SEFP (BOE 26/11/2026), anexos V y VI (TAI)",
+          "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24839"
+        },
+        {
+          "title": "CPS · Nota informativa: fórmula de transformación de puntuaciones directas (29/10/2026), aplicada en 2025",
+          "url": "https://sede.inap.gob.es/sites/sede/files/public/2026-10/NotainformativaFrmulaTransformada_K7X8VISMG4_154AB89SD658.pdf"
+        }
+      ],
+      "duration_minutes": 90,
+      "parts": [
+        {
+          "part": 1,
+          "title": "Primera parte · Cuestionario",
+          "kind": "theory",
+          "questions": 50,
+          "reserve": 5,
+          "value": 1.0,
+          "penalty_divisor": 4,
+          "cases_offered": null,
+          "cases_to_choose": null
+        },
+        {
+          "part": 2,
+          "title": "Segunda parte · Supuesto práctico (bloques II y III o II y IV, a elegir)",
+          "kind": "case",
+          "questions": 12,
+          "reserve": 3,
+          "value": 1.0,
+          "penalty_divisor": 4,
+          "cases_offered": 2,
+          "cases_to_choose": 1,
+          "case_blocks": [
+            [
+              "II",
+              "III"
+            ],
+            [
+              "II",
+              "IV"
+            ]
+          ]
+        }
+      ],
+      "grading": {
+        "units": [
+          {
+            "parts": [
+              1
+            ],
+            "max_grade": 50,
+            "pass_grade": 25,
+            "min_direct_ratio": 0.3,
+            "cutoff_direct": null,
+            "cutoff_note": "Pendiente; mínimo del 30 % (15/50). En 2025 fue el suelo, 15/50."
+          },
+          {
+            "parts": [
+              2
+            ],
+            "max_grade": 50,
+            "pass_grade": 25,
+            "min_direct_ratio": 0.3,
+            "cutoff_direct": null,
+            "cutoff_note": "Pendiente; mínimo del 30 % (3,60/12). En 2025 fue el suelo, 3,60/12."
+          }
+        ]
+      },
+      "notes": "Fase de oposición de un concurso-oposición (anexo VI de BOE-A-2026-24839): 90 minutos, 50 preguntas (+5) y un supuesto de 12 (+3) a elegir entre dos, que combinan el bloque II con el III o con el IV; cada error resta 1/4. A la nota del ejercicio (0–100) se suma la fase de concurso."
+    },
+    {
       "id": "tai-pi-2025",
       "title": "TAI promoción interna · convocatoria 2025 (examen 23/05/2026)",
       "access": "promocion_interna",
@@ -601,7 +765,15 @@
           "value": 1.0,
           "penalty_divisor": 4,
           "cases_offered": 2,
-          "cases_to_choose": 1
+          "cases_to_choose": 1,
+          "case_blocks": [
+            [
+              "III"
+            ],
+            [
+              "IV"
+            ]
+          ]
         }
       ],
       "grading": {

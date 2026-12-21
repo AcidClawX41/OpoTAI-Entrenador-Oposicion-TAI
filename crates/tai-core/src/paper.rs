@@ -87,6 +87,19 @@ impl StoredPaper {
             .any(|s| s.questions.iter().any(|q| q.id == question_id))
     }
 
+    /// Todas las preguntas del examen son de inglés técnico (práctica solo con ese banco): la
+    /// 2.ª parte son textos de comprensión, no un supuesto práctico.
+    pub fn is_technical_english(&self, catalog: &Catalog) -> bool {
+        let mut any = false;
+        for q in self.sections.iter().flat_map(|s| &s.questions) {
+            match catalog.question(&q.id) {
+                Some(r) if r.question.is_technical_english() => any = true,
+                _ => return false,
+            }
+        }
+        any
+    }
+
     /// Preguntas puntuables: sin reservas ni supuestos no elegidos.
     pub fn total_questions(&self, catalog: &Catalog) -> u32 {
         let countable = |section: &StoredSection| -> u32 {
@@ -185,6 +198,14 @@ impl StoredPaper {
                     kind: section.kind,
                     title: section.title.clone(),
                     block: section.block,
+                    blocks: origin
+                        .map(|s| s.case_blocks())
+                        .unwrap_or_else(|| section.block.into_iter().collect()),
+                    experimental: section
+                        .source_bank
+                        .as_deref()
+                        .and_then(|b| catalog.bank(b))
+                        .is_some_and(|b| b.experimental),
                     statement: origin.and_then(|s| catalog.rewrite_opt(s.statement.as_deref())),
                     media: origin
                         .map(|s| catalog.resolve_media(&s.media))
@@ -216,6 +237,7 @@ impl StoredPaper {
             started_at: started_at.to_string(),
             total_questions: self.total_questions(catalog),
             drawn: self.drawn,
+            technical_english: self.is_technical_english(catalog),
         }
     }
 
@@ -276,5 +298,6 @@ pub fn paper_question(
         block: r.block(),
         media: catalog.resolve_media(&r.question.media),
         source_label: source_label(r),
+        experimental: r.bank.experimental,
     }
 }

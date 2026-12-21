@@ -38,17 +38,38 @@ import type {
   Settings,
   TheorySummary,
   TheoryTopic,
+  ExtraChapter,
+  ExtraChapterSummary,
+  ExtraModule,
+  TopicPriority,
 } from "../types";
 import { OpoApiError } from "../errors";
 import { COPYRIGHT_LINE, LICENSE_NAME, LICENSE_SPDX, LICENSE_URL } from "@/content/legal";
 import { APP_VERSION } from "@/lib/version";
-import { toLocalDateKey } from "@/lib/format";
-import type { DevData, DevTheory } from "./devData";
+import { formatNumber, toLocalDateKey } from "@/lib/format";
+import type { DevData, DevExtra, DevPriority, DevTheory } from "./devData";
+import { DEMO_EXTRAS } from "./demoExtra";
 import { DEMO_BANK_ID } from "./demoBank";
 import { DEMO_THEORY } from "./demoTheory";
 import { buildPredictionData, type PredictionData } from "./predictionData";
 import { simulateDestinationsMock, type MockCall } from "./destinations";
 import { predict, type PartPerformance } from "./prediction";
+import {
+  coversExactly,
+  isTechnicalEnglish,
+  isTechnicalEnglishBank,
+  sectionBlocks,
+  TECHNICAL_ENGLISH_TAG,
+  type BankFile,
+} from "./bankTypes";
+import {
+  SIMULACRO_2027_SCHEME,
+  SIMULACRO_2027_TITLE,
+  changedTopics,
+  dominantBlock,
+  isOfficialBank,
+  plan2027,
+} from "./simulacro2027";
 import { Registry, type IndexedQuestion } from "./registry";
 import { hashString, mulberry32, shuffle, type Rng } from "./rng";
 import { derivedScheme, gradeUnits, penaltyDivisorOf, round, scoreExam, type GradableSection } from "./scoring";
@@ -128,6 +149,8 @@ export class MockEngine {
   private readonly dataUpdated: string;
   private readonly licenseText: string | null;
   private readonly destinationCalls: MockCall[];
+  private readonly priorities: DevPriority[];
+  private readonly extras: DevExtra[];
 
   constructor(
     readonly registry: Registry,
@@ -138,6 +161,8 @@ export class MockEngine {
     this.theory = dev && dev.theory.length > 0 ? dev.theory : null;
     this.dataUpdated = dev?.updated ?? "2026-10-11";
     this.licenseText = dev?.license ?? null;
+    this.priorities = dev?.priorities ?? [];
+    this.extras = dev?.extras && dev.extras.length > 0 ? dev.extras : DEMO_EXTRAS;
     this.destinationCalls = Object.entries(dev?.assignments ?? {})
       .filter(([id]) => id.startsWith("li-") && (dev?.grades[id]?.length ?? 0) > 0)
       .map(([id, assignments]) => {
@@ -375,6 +400,7 @@ export class MockEngine {
     switch (spec.type) {
       case "numbered":
       case "random":
+      case "simulacro_2027":
         return "simulacro";
       default:
         return spec.type;
@@ -389,6 +415,8 @@ export class MockEngine {
         return this.buildSimulacro(profileId, spec, rng);
       case "numbered":
         return this.buildNumbered(spec.number, spec.feedback, spec.timed ?? true);
+      case "simulacro_2027":
+        return this.buildSimulacro2027(profileId, spec, rng);
       case "practice":
         return this.buildPractice(profileId, spec, rng);
       case "review":
@@ -507,12 +535,17 @@ export class MockEngine {
     preferOfficial: boolean;
     caseOffset: number;
     rng: Rng;
-  }): { sections: SkeletonSection[]; theoryCount: number; caseCount: number } {
+    /** Bancos admitidos (formato oficial: solo exámenes oficiales, como el núcleo). */
+    allow?: (bank: BankFile) => boolean;
+    /** 1.ª parte ya elegida (Simulacro 2027). */
+    theory?: IndexedQuestion[];
+  }): { sections: SkeletonSection[]; theoryCount: number; caseCount: number; substituted: boolean } {
     const { scheme, wanted, rng } = opts;
+    const allow = opts.allow ?? isOfficialBank;
     const casePart = scheme.parts.find((p) => p.kind === "case");
     const pool = this.registry
       .allQuestions()
-      .filter((e) => e.section.kind === "theory" && !e.question.annulled && e.question.answer !== null);
+      .filter((e) => allow(e.bank) && e.section.kind === "theory" && !e.question.annulled && e.question.answer !== null);
     const rankOfficial = (list: IndexedQuestion[]) =>
       opts.preferOfficial
         ? [...list].sort((a, b) => Number(b.bank.kind === "official") - Number(a.bank.kind === "official"))
@@ -528,9 +561,9 @@ export class MockEngine {
       list.push(e);
       byBlock.set(b, list);
     }
-    const selected: IndexedQuestion[] = [];
-    const taken = new Set<string>();
-    const raw = BLOCKS.map((b) => ({ b, exact: wanted * props[b] }));
+    const selected: IndexedQuestion[] = opts.theory ? [...opts.theory] : [];
+    const taken = new Set<string>(selected.map((e) => e.question.id));
+    const raw = BLOCKS.map((b) => ({ b, exact: opts.theory ? 0 : wanted * props[b] }));
     const alloc = new Map<BlockId, number>(raw.map((r) => [r.b, Math.floor(r.exact)]));
     let rest = wanted - [...alloc.values()].reduce((s, n) => s + n, 0);
     for (const r of [...raw].sort((x, y) => y.exact - Math.floor(y.exact) - (x.exact - Math.floor(x.exact)))) {
@@ -538,7 +571,7 @@ export class MockEngine {
       alloc.set(r.b, (alloc.get(r.b) ?? 0) + 1);
       rest--;
     }
-    for (const b of BLOCKS) {
+    for (const b of opts.theory ? [] : BLOCKS) {
       for (const e of (byBlock.get(b) ?? []).slice(0, alloc.get(b) ?? 0)) {
         selected.push(e);
         taken.add(e.question.id);
@@ -572,12 +605,13 @@ export class MockEngine {
       },
     ];
 
+    let substituted = false;
     if (opts.includeCase && casePart) {
       const offered = casePart.cases_offered ?? 2;
       const stats = opts.profileId ? this.stats(opts.profileId) : {};
-      const any = this.registry.banks.flatMap((bank) =>
-        bank.sections.filter((s) => s.kind === "case" && s.questions.length > 0).map((s) => ({ bank, s })),
-      );
+      const any = this.registry.banks
+        .filter(allow)
+        .flatMap((bank) => bank.sections.filter((s) => s.kind === "case" && s.questions.length > 0).map((s) => ({ bank, s })));
       // Mismo criterio que el núcleo: solo supuestos del tamaño del esquema (si hay suficientes),
       // para que la nota sea comparable (20 en libre, 12 en interna…).
       const fitting = any.filter((c) => c.s.questions.length === casePart.questions);
@@ -589,13 +623,21 @@ export class MockEngine {
         seen: c.s.questions.reduce((n, q) => n + (stats[q.id]?.seen ?? 0), 0),
       }));
       if (opts.preferUnseen) cases.sort((a, b) => a.seen - b.seen);
+      // Un supuesto por combinación de case_blocks (III / IV hasta 2025; II + III / II + IV en 2026);
+      // si no hay ninguno que la cubra, uno de su bloque dominante (como el núcleo).
+      const sets: BlockId[][] = casePart.case_blocks && casePart.case_blocks.length > 0 ? casePart.case_blocks : [["III"], ["IV"]];
       const chosen: typeof cases = [];
-      for (const block of ["III", "IV"] as const) {
-        const c = cases.find((x) => x.s.block === block && !chosen.includes(x));
-        if (c && chosen.length < offered) chosen.push(c);
+      for (const set of sets) {
+        if (chosen.length >= offered) break;
+        let c = cases.find((x) => !chosen.includes(x) && coversExactly(x.s, set));
+        if (!c) {
+          const d = dominantBlock(set);
+          c = cases.find((x) => !chosen.includes(x) && x.s.block === d);
+          if (c) substituted = true;
+        }
+        if (c) chosen.push(c);
       }
       for (const c of cases) if (chosen.length < offered && !chosen.includes(c)) chosen.push(c);
-      chosen.sort((a, b) => (a.s.block ?? "").localeCompare(b.s.block ?? ""));
       chosen.forEach((c, k) =>
         sections.push({
           id: `p2-${c.bank.id}-${c.s.id}`,
@@ -611,7 +653,103 @@ export class MockEngine {
       );
     }
     const caseSections = sections.filter((s) => s.kind === "case");
-    return { sections, theoryCount: selected.length, caseCount: caseSections[0]?.questions.length ?? 0 };
+    return { sections, theoryCount: selected.length, caseCount: caseSections[0]?.questions.length ?? 0, substituted };
+  }
+
+  /** «Simulacro 2027 · experimental (no oficial)» con el plan del núcleo (`plan_2027`). */
+  private buildSimulacro2027(profileId: string, spec: Extract<ExamSpec, { type: "simulacro_2027" }>, rng: Rng): PaperSkeleton {
+    const scheme = this.registry.scheme(SIMULACRO_2027_SCHEME);
+    if (!scheme) fail("not_found", `No existe el esquema de puntuación «${SIMULACRO_2027_SCHEME}» del Simulacro 2027.`);
+    if (!this.registry.banks.some((b) => b.experimental))
+      fail("invalid_input", "El Simulacro 2027 necesita el banco experimental (no oficial), que no está instalado.");
+    const n = scheme.parts.find((p) => p.kind === "theory")?.questions ?? 80;
+    const plan = plan2027(this.registry.banks, this.registry.temario, this.registry.temarioChanges, n, this.blockProportions());
+    const preferUnseen = spec.prefer_unseen ?? true;
+    const fresh = (list: IndexedQuestion[]) => [
+      ...this.orderByNovelty(list.filter((e) => !e.question.outdated), profileId, rng, preferUnseen),
+      ...this.orderByNovelty(list.filter((e) => e.question.outdated), profileId, rng, preferUnseen),
+    ];
+    const pool = fresh(
+      this.registry
+        .allQuestions()
+        .filter(
+          (e) =>
+            (isOfficialBank(e.bank) || e.bank.experimental) &&
+            // El inglés técnico no es del temario TAI.
+            !isTechnicalEnglish(e.question) &&
+            e.section.kind === "theory" &&
+            !e.question.annulled &&
+            e.question.answer !== null,
+        ),
+    );
+    const left = new Map<BlockId, number>(plan.block_quotas);
+    const chosen: IndexedQuestion[] = [];
+    const taken = new Set<string>();
+    const take = (pred: (e: IndexedQuestion) => boolean, limit: number, quota: boolean) => {
+      let got = 0;
+      for (const e of pool) {
+        if (got >= limit || chosen.length >= n) break;
+        if (taken.has(e.question.id) || !pred(e)) continue;
+        const b = this.registry.blockOf(e);
+        if (quota && (!b || (left.get(b) ?? 0) <= 0)) continue;
+        if (b && left.has(b)) left.set(b, Math.max(0, (left.get(b) ?? 0) - 1));
+        taken.add(e.question.id);
+        chosen.push(e);
+        got++;
+      }
+    };
+    const changed = new Set(changedTopics(this.registry.temario, this.registry.temarioChanges).map((c) => c.topic));
+    for (const [topic, quota] of plan.new_topic_quotas) take((e) => Boolean(e.bank.experimental) && e.question.topic === topic, quota, true);
+    take((e) => Boolean(e.bank.experimental) && e.question.topic !== null && !changed.has(e.question.topic), plan.probable, true);
+    for (const [block] of plan.block_quotas)
+      take((e) => isOfficialBank(e.bank) && this.registry.blockOf(e) === block, left.get(block) ?? 0, true);
+    take((e) => isOfficialBank(e.bank), n, false);
+    take(() => true, n, false);
+    const rank = (e: IndexedQuestion) => {
+      const b = this.registry.blockOf(e);
+      return b ? BLOCKS.indexOf(b) : 9;
+    };
+    chosen.sort((a, b) => rank(a) - rank(b));
+    const { sections, theoryCount, caseCount } = this.composeFull({
+      profileId,
+      scheme,
+      wanted: n,
+      includeCase: true,
+      preferUnseen,
+      preferOfficial: false,
+      caseOffset: 0,
+      rng,
+      allow: (b) => isOfficialBank(b) || (Boolean(b.experimental) && !isTechnicalEnglishBank(b)),
+      theory: chosen,
+    });
+    const caseSections = sections.filter((s) => s.kind === "case");
+    const experimental = chosen.filter((e) => e.bank.experimental).length;
+    const labels = caseSections.map((s) => {
+      const src = s.source ? this.registry.section(s.source.bank_id, s.source.section_id) : undefined;
+      return (src ? sectionBlocks(src) : s.block ? [s.block] : []).join(" + ");
+    });
+    const timed = spec.timed ?? true;
+    const subtitle = [
+      `${theoryCount} preguntas (${theoryCount - experimental} oficiales y ${experimental} experimentales)`,
+      caseSections.length > 1 ? `supuesto a elegir: ${labels.join(" o ")}` : caseSections.length ? `supuesto ${labels.join(", ")}` : "sin supuestos disponibles",
+      timed ? `${scheme.duration_minutes} min` : "sin límite de tiempo",
+      ...(spec.feedback === "immediate" ? ["modo estudio"] : []),
+    ];
+    return {
+      title: SIMULACRO_2027_TITLE,
+      subtitle: subtitle.join(" · "),
+      scheme,
+      duration_minutes: timed ? scheme.duration_minutes : null,
+      feedback: spec.feedback,
+      requires_case_choice: caseSections.length > 1,
+      cases_to_choose: 1,
+      use_reserves: false,
+      with_prediction: true,
+      total_questions: theoryCount + caseCount,
+      drawn: false,
+      pool_key: null,
+      sections,
+    };
   }
 
   private buildSimulacro(profileId: string, spec: Extract<ExamSpec, { type: "simulacro" }>, rng: Rng): PaperSkeleton {
@@ -619,7 +757,7 @@ export class MockEngine {
     if (!scheme) fail("not_found", "No se encuentra ese esquema de puntuación.");
     const theoryPart = scheme.parts.find((p) => p.kind === "theory");
     const wanted = Math.max(1, spec.part1_questions ?? theoryPart?.questions ?? 80);
-    const { sections, theoryCount, caseCount } = this.composeFull({
+    const { sections, theoryCount, caseCount, substituted } = this.composeFull({
       profileId,
       scheme,
       wanted,
@@ -637,7 +775,7 @@ export class MockEngine {
         : wanted < (theoryPart?.questions ?? 80) || !spec.include_case
           ? "Simulacro rápido"
           : "Simulacro",
-      subtitle: `${theoryCount} preguntas${caseSections.length ? " + supuesto práctico" : ""} · ${duration ? `${duration} min` : "sin límite de tiempo"}`,
+      subtitle: `${theoryCount} preguntas${caseSections.length ? " + supuesto práctico" : ""}${substituted ? " · supuestos oficiales de un solo bloque (aún no hay supuestos oficiales mixtos)" : ""} · ${duration ? `${duration} min` : "sin límite de tiempo"}`,
       scheme,
       duration_minutes: duration,
       feedback: spec.feedback,
@@ -738,6 +876,8 @@ export class MockEngine {
       if (q.annulled || q.answer === null) return false;
       if (e.section.kind === "case" && !spec.include_cases) return false;
       if (spec.bank_ids.length && !spec.bank_ids.includes(e.bank.id)) return false;
+      // Inglés técnico (fuera del temario TAI): solo si se pide su banco expresamente.
+      if (isTechnicalEnglish(q) && !spec.bank_ids.includes(e.bank.id)) return false;
       const block = this.registry.blockOf(e);
       const inBlocks = spec.blocks.length > 0 && block !== null && spec.blocks.includes(block);
       const inTopics = spec.topics.length > 0 && q.topic !== null && spec.topics.includes(q.topic);
@@ -756,7 +896,9 @@ export class MockEngine {
           : "No hay preguntas con ese origen en los temas elegidos. Prueba con «Todas».",
       );
     const picked = shuffle(pool, rng).slice(0, Math.max(1, spec.count));
-    const sections = this.sectionsFor(picked, "Práctica por temas");
+    // Práctica del módulo de inglés técnico (fuera del temario TAI): título propio, como el núcleo.
+    const english = picked.every((e) => isTechnicalEnglish(e.question));
+    const sections = this.sectionsFor(picked, english ? "Inglés técnico" : "Práctica por temas");
     // Valor y resta de la convocatoria objetivo del perfil, como el núcleo.
     const base = this.targetScheme(profileId) ?? this.registry.scheme(null);
     if (!base) fail("data", "Falta el esquema por defecto.");
@@ -768,8 +910,8 @@ export class MockEngine {
           ? `Bloque${blocks.length > 1 ? "s" : ""} ${blocks.sort((a, b) => BLOCKS.indexOf(a) - BLOCKS.indexOf(b)).join(", ")}`
           : "Todo el temario";
     return {
-      title: "Práctica por temas",
-      subtitle: `${picked.length} preguntas · ${scope}`,
+      title: english ? "Inglés técnico" : "Práctica por temas",
+      subtitle: `${picked.length} preguntas · ${english ? "Aena y ENAIRE · no oficial" : scope}`,
       scheme: this.derived(base, sections, "practica", "Práctica · nota sobre 10 con penalización"),
       duration_minutes: spec.duration_minutes ? spec.duration_minutes : null,
       feedback: spec.feedback,
@@ -788,7 +930,7 @@ export class MockEngine {
     const stats = this.stats(profileId);
     const t = now().getTime();
     const tracked = Object.entries(stats)
-      .filter(([id, s]) => s.srs_box >= 1 && s.srs_box <= 4 && this.registry.get(id))
+      .filter(([id, s]) => s.srs_box >= 1 && s.srs_box <= 4 && this.inSyllabus(id))
       .map(([id, s]) => ({ id, s, due: s.srs_due_at ? Date.parse(s.srs_due_at) : 0 }));
     const due = tracked.filter((x) => x.due <= t).sort((a, b) => a.due - b.due);
     const later = tracked.filter((x) => x.due > t).sort((a, b) => a.due - b.due);
@@ -872,6 +1014,8 @@ export class MockEngine {
           kind: s.kind,
           title: s.title,
           block: s.block,
+          blocks: src ? sectionBlocks(src) : s.block ? [s.block] : [],
+          experimental: s.source ? Boolean(this.registry.bank(s.source.bank_id)?.experimental) : false,
           statement: s.kind === "case" ? (src?.statement ?? null) : null,
           media: s.kind === "case" ? (src?.media ?? []).map((m) => this.registry.media(m)) : [],
           questions: s.questions.map((q) => this.registry.paperQuestion(q)).filter((q): q is NonNullable<typeof q> => q !== null),
@@ -880,6 +1024,7 @@ export class MockEngine {
       started_at: att.started_at,
       total_questions: sk.total_questions,
       drawn: Boolean(sk.drawn),
+      technical_english: this.onlyEnglish(sk.sections),
     };
   }
 
@@ -1133,6 +1278,42 @@ export class MockEngine {
       observedGrade,
       dataQuality: data.real ? (ref.realGrades && ref.destinations ? "real" : "partial") : "synthetic",
       syntheticNote: !data.real,
+      competingPlazas: target.access === "libre" ? (this.registry.generalPlazas[target.id] ?? null) : null,
+      // Último con plaza de la convocatoria anterior más reciente que lo publica (2026 → 2025).
+      lastPlace: (() => {
+        const prev = data.convocatorias
+          .filter((c) => c.access === target.access && c.year < target.year)
+          .filter((c) => {
+            const cut = this.registry.cutoffs[c.id];
+            return cut && cut.last_rank !== null && cut.last_grade !== null;
+          })
+          .sort((a, b) => b.year - a.year)[0];
+        const cut = prev ? this.registry.cutoffs[prev.id] : undefined;
+        return prev && cut && cut.last_rank !== null && cut.last_grade !== null
+          ? { convocatoria: prev.id, year: prev.year, rank: cut.last_rank, grade: cut.last_grade }
+          : null;
+      })(),
+    });
+  }
+
+  /**
+   * Cortes estimados por unidad de un esquema sin cortes oficiales (como el núcleo con una referencia
+   * de la misma escala): el corte real por partes de la convocatoria anterior más reciente del mismo
+   * acceso que lo publica (2026 → los de 2025, 24/80 y 9,67/20).
+   */
+  estimatedRatios(scheme: ScoringScheme): (number | null)[] {
+    if (scheme.grading.units.every((u) => u.cutoff_direct !== null)) return [];
+    const convs = this.predictionData.convocatorias;
+    const own = convs.find((c) => c.id === scheme.convocatoria) ?? convs.find((c) => c.scoring_scheme === scheme.id);
+    if (!own) return [];
+    const ref = convs
+      .filter((c) => c.access === own.access && c.year < own.year && (this.registry.cutoffs[c.id]?.per_part ?? []).length > 0)
+      .sort((a, b) => b.year - a.year)[0];
+    const parts = (ref ? this.registry.cutoffs[ref.id]?.per_part : null) ?? [];
+    return scheme.grading.units.map((u) => {
+      if (u.cutoff_direct !== null || u.parts.length !== 1) return null;
+      const p = parts.find((x) => x.part === u.parts[0]);
+      return p && p.direct !== null && p.max_direct ? Math.max(u.min_direct_ratio, p.direct / p.max_direct) : null;
     });
   }
 
@@ -1146,6 +1327,7 @@ export class MockEngine {
       requires_case_choice: a.skeleton.requires_case_choice,
       use_reserves: a.skeleton.use_reserves,
       cutoff_override_ratio: full ? settings.cutoff_override_ratio : null,
+      estimated_ratios: full ? this.estimatedRatios(a.skeleton.scheme) : [],
     });
     const answers = new Map(a.answers.map((x) => [x.question_id, x]));
     const review: ReviewItem[] = [];
@@ -1156,7 +1338,8 @@ export class MockEngine {
         if (!e) continue;
         const status = scored.statuses[sq.id] ?? "not_counted";
         const ans = answers.get(sq.id);
-        counted.push({ questionId: sq.id, status });
+        // El inglés técnico no tiene bloque ni tema: fuera del desglose (sin «Sin clasificar»).
+        if (!isTechnicalEnglish(e.question)) counted.push({ questionId: sq.id, status });
         if (status === "not_counted" && !ans?.choice) continue;
         const q = e.question;
         review.push({
@@ -1180,6 +1363,7 @@ export class MockEngine {
           source_label: this.registry.sourceLabel(e),
           outdated: q.outdated,
           outdated_note: q.outdated_note,
+          experimental: Boolean(e.bank.experimental),
         });
       }
     }
@@ -1215,6 +1399,7 @@ export class MockEngine {
             ? [{ section_id: s.id, title: s.title, statement: src.statement, media: (src.media ?? []).map((m) => this.registry.media(m)) }]
             : [];
         }),
+      technical_english: this.onlyEnglish(a.skeleton.sections),
     };
   }
 
@@ -1341,9 +1526,9 @@ export class MockEngine {
     const full = finished.filter((a) => a.mode === "simulacro" || a.mode === "official");
     const norm = (a: StoredAttempt) =>
       a.summary && a.summary.max_grade > 0 ? (a.summary.total_grade / a.summary.max_grade) * 100 : 0;
-    const correct = finished.reduce((n, a) => n + (a.summary?.correct ?? 0), 0);
-    const wrong = finished.reduce((n, a) => n + (a.summary?.wrong ?? 0), 0);
-    const blank = finished.reduce((n, a) => n + (a.summary?.blank ?? 0), 0);
+    let correct = finished.reduce((n, a) => n + (a.summary?.correct ?? 0), 0);
+    let wrong = finished.reduce((n, a) => n + (a.summary?.wrong ?? 0), 0);
+    let blank = finished.reduce((n, a) => n + (a.summary?.blank ?? 0), 0);
 
     const activityMap = new Map<string, number>();
     for (const a of finished) {
@@ -1369,19 +1554,48 @@ export class MockEngine {
 
     const stats = this.stats(profileId);
     const items: { questionId: string; status: ItemStatus }[] = [];
+    // Preguntas experimentales (no oficiales): aparte, como el núcleo.
+    const exp = { correct: 0, wrong: 0, blank: 0 };
+    // Inglés técnico (fuera del temario TAI): estadística propia, sin repaso ni bloque/tema.
+    const eng = { correct: 0, wrong: 0, blank: 0 };
     for (const [qid, s] of Object.entries(stats)) {
+      const entry = this.registry.get(qid);
+      if (entry && isTechnicalEnglish(entry.question)) {
+        eng.correct += s.correct;
+        eng.wrong += s.wrong;
+        eng.blank += s.blank;
+        continue;
+      }
+      if (entry?.bank.experimental) {
+        exp.correct += s.correct;
+        exp.wrong += s.wrong;
+        exp.blank += s.blank;
+        continue;
+      }
       for (let i = 0; i < s.correct; i++) items.push({ questionId: qid, status: "correct" });
       for (let i = 0; i < s.wrong; i++) items.push({ questionId: qid, status: "wrong" });
       for (let i = 0; i < s.blank; i++) items.push({ questionId: qid, status: "blank" });
     }
-    const { byBlock, byTopic } = this.blockStats(items, penaltyDivisorOf(this.targetScheme(profileId) ?? this.registry.scheme(null)));
+    const divisor = penaltyDivisorOf(this.targetScheme(profileId) ?? this.registry.scheme(null));
+    const { byBlock, byTopic } = this.blockStats(items, divisor);
+    correct = Math.max(0, correct - exp.correct - eng.correct);
+    wrong = Math.max(0, wrong - exp.wrong - eng.wrong);
+    blank = Math.max(0, blank - exp.blank - eng.blank);
+    const apart = (key: string, label: string, t: { correct: number; wrong: number; blank: number }): BlockStat | null => {
+      const total = t.correct + t.wrong + t.blank;
+      return total > 0
+        ? { key, block: null, topic: null, label, total, ...t, accuracy: t.correct / total, net_ratio: (t.correct - t.wrong / divisor) / total }
+        : null;
+    };
+    const experimental = apart("experimental", "Experimental · no oficial", exp);
+    const technicalEnglish = apart(TECHNICAL_ENGLISH_TAG, "Inglés técnico", eng);
     const weakest = byTopic
       .filter((s) => s.total >= WEAK_TOPIC_MIN_ANSWERS)
       .sort((a, b) => a.net_ratio - b.net_ratio || a.accuracy - b.accuracy)
       .slice(0, 5);
     const t = today.getTime();
-    const reviewDue = Object.values(stats).filter(
-      (s) => s.srs_box >= 1 && s.srs_box <= 4 && (!s.srs_due_at || Date.parse(s.srs_due_at) <= t),
+    const reviewDue = Object.entries(stats).filter(
+      ([qid, s]) => s.srs_box >= 1 && s.srs_box <= 4 && (!s.srs_due_at || Date.parse(s.srs_due_at) <= t) && !this.isEnglish(qid),
     ).length;
 
     let readiness: Prediction | null = null;
@@ -1443,7 +1657,26 @@ export class MockEngine {
       weakest_topics: weakest,
       review_due: reviewDue,
       readiness,
+      experimental,
+      technical_english: technicalEnglish,
     };
+  }
+
+  /** Pregunta del módulo de inglés técnico (fuera del temario TAI). */
+  private isEnglish(questionId: string): boolean {
+    const e = this.registry.get(questionId);
+    return Boolean(e && isTechnicalEnglish(e.question));
+  }
+
+  /** Todas las preguntas del examen son de inglés técnico (igual que `StoredPaper::is_technical_english`). */
+  private onlyEnglish(sections: { questions: { id: string }[] }[]): boolean {
+    const ids = sections.flatMap((s) => s.questions.map((q) => q.id));
+    return ids.length > 0 && ids.every((id) => this.isEnglish(id));
+  }
+
+  /** Pregunta del catálogo que pertenece al temario TAI (entra en el repaso general). */
+  private inSyllabus(questionId: string): boolean {
+    return Boolean(this.registry.get(questionId)) && !this.isEnglish(questionId);
   }
 
   getReviewSummary(profileId: string): ReviewSummary {
@@ -1456,6 +1689,8 @@ export class MockEngine {
     let failed = 0;
     const byBlock = new Map<BlockId | null, { due: number; learning: number }>();
     for (const [qid, s] of Object.entries(stats)) {
+      // El inglés técnico se repasa desde su propio módulo.
+      if (this.isEnglish(qid)) continue;
       if (s.wrong > 0) failed++;
       if (s.srs_box === 5) mastered++;
       if (s.srs_box >= 1 && s.srs_box <= 4) {
@@ -1499,6 +1734,32 @@ export class MockEngine {
       key_points: t.key_points,
       question_count: this.registry.allQuestions().filter((e) => e.question.topic === t.topic).length,
       updated: t.updated,
+      priority: this.topicPriority(t.topic),
+    };
+  }
+
+  /** Prioridad de estudio de un tema (como `Engine::topic_priority` del núcleo). */
+  private topicPriority(topic: string): TopicPriority | null {
+    const list = this.priorities;
+    const p = list.find((x) => x.topic === topic);
+    if (!p) return null;
+    const recentTotal = list.reduce((n, x) => n + (x.official_questions?.recent_2023_2025 ?? 0), 0);
+    const recent = p.official_questions?.recent_2023_2025 ?? 0;
+    const share = recentTotal > 0 ? recent / recentTotal : 0;
+    const expected = p.expected_questions_2027?.exercise ?? 0;
+    return {
+      study_priority: Math.min(5, Math.max(1, p.study_priority ?? 1)),
+      expected_questions: expected,
+      recent_questions: recent,
+      recent_share: share,
+      probability: p.probability_2027?.value ?? 0,
+      probability_level: p.probability_2027?.level ?? "",
+      change: p.change_2026 ?? null,
+      frequency_text:
+        recent === 0
+          ? `Cae ~${formatNumber(expected, 1, 1)} preguntas por examen (estimación: no salió en 2023-2025${p.change_2026 === "nuevo" ? " porque es nuevo" : ""})`
+          : `Cae ~${formatNumber(expected, 1, 1)} preguntas por examen (${formatNumber(share * 100, 1, 1)} % en 2023-2025)`,
+      justification: p.justification ?? null,
     };
   }
 
@@ -1514,6 +1775,58 @@ export class MockEngine {
     const t = this.theoryEntries().find((x) => x.topic === topicId);
     if (!t) fail("not_found", "Todavía no hay teoría para ese tema.");
     return { ...this.theorySummary(t), content: t.content, sources: t.sources };
+  }
+
+  // ───────────────────────────── Teoría extra (fuera del temario TAI) ─────────────────────────────
+
+  private extraModule(moduleId: string): DevExtra {
+    const m = this.extras.find((x) => x.id === moduleId.trim());
+    if (!m) fail("not_found", `No hay teoría extra del módulo «${moduleId}».`);
+    return m;
+  }
+
+  private extraChapterSummary(module: string, c: DevExtra["chapters"][number]): ExtraChapterSummary {
+    const words = c.words && c.words > 0 ? c.words : c.content.split(/\s+/).filter(Boolean).length;
+    return {
+      module,
+      id: c.id,
+      title: c.title,
+      summary: c.summary,
+      reading_minutes: c.reading_minutes && c.reading_minutes > 0 ? c.reading_minutes : Math.max(1, Math.round(words / 170)),
+      key_points: c.key_points,
+      words,
+    };
+  }
+
+  getExtraIndex(moduleId: string): ExtraModule {
+    const m = this.extraModule(moduleId);
+    const bank = m.practice_bank ? this.registry.bank(m.practice_bank) : undefined;
+    return {
+      id: m.id,
+      title: m.title,
+      description: m.description,
+      experimental: m.experimental,
+      updated: m.updated,
+      practice_bank: bank?.id ?? null,
+      question_count: bank ? bank.sections.flatMap((s) => s.questions).filter((q) => !q.annulled && q.answer !== null).length : 0,
+      chapters: m.chapters.map((c) => this.extraChapterSummary(m.id, c)),
+    };
+  }
+
+  getExtraChapter(moduleId: string, chapterId: string): ExtraChapter {
+    const m = this.extraModule(moduleId);
+    const pos = m.chapters.findIndex((c) => c.id === chapterId.trim());
+    const c = m.chapters[pos];
+    if (!c) fail("not_found", `No existe el capítulo «${chapterId}» de «${m.title}».`);
+    return {
+      ...this.extraChapterSummary(m.id, c),
+      content: c.content,
+      sources: c.sources,
+      number: pos + 1,
+      total: m.chapters.length,
+      previous: m.chapters[pos - 1]?.id ?? null,
+      next: m.chapters[pos + 1]?.id ?? null,
+    };
   }
 
   // ───────────────────────────── Licencia ─────────────────────────────
@@ -1594,7 +1907,7 @@ export class MockEngine {
         max_direct: round(def.value * n),
       };
     });
-    const graded = gradeUnits(scheme, parts, override);
+    const graded = gradeUnits(scheme, parts, override, this.estimatedRatios(scheme));
     const grade = {
       scheme_id: scheme.id,
       parts,
@@ -1671,6 +1984,10 @@ export class MockEngine {
         return this.getTheoryIndex();
       case "get_theory":
         return this.getTheory(str("topic_id"));
+      case "get_extra_index":
+        return this.getExtraIndex(str("module_id"));
+      case "get_extra_chapter":
+        return this.getExtraChapter(str("module_id"), str("chapter_id"));
       case "get_license_text":
         return this.getLicenseText();
       default:

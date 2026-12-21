@@ -11,7 +11,8 @@
     "Scrum (Guía 2020): Product Owner, Scrum Master y Developers; Sprint ≤ 1 mes, Planning, Daily de 15 minutos, Review y Retrospective (mejora del proceso); artefactos con sus compromisos.",
     "Git: modificado → add (staged) → commit (local) → push; fetch descarga sin integrar y pull integra; merge, rebase, cherry-pick, clone, log.",
     "Plataformas colaborativas: GitHub, GitLab, Bitbucket, Azure DevOps; pull/merge request = propuesta de fusión con revisión; GitHub Actions en .github/workflows/*.yml.",
-    "Herramientas: JUnit/NUnit (unitarias), Mockito, Jest y .spec.ts, Selenium (navegador), Cucumber (BDD), JMeter (carga), TestLink (gestión), SonarQube y Prettier (calidad y formato), Jenkins (pipelines), Maven (pom.xml)."
+    "Herramientas: JUnit/NUnit (unitarias), Mockito, Jest y .spec.ts, Selenium (navegador), Cucumber (BDD), JMeter (carga), TestLink (gestión), SonarQube y Prettier (calidad y formato), Jenkins (pipelines), Maven (pom.xml).",
+    "Enfoques clásicos (predictivos: alcance fijo, requisitos cerrados, entrega final) frente a ágiles (adaptativos: plazo y coste fijos, incrementos frecuentes). Integración continua (Fowler): integrar a diario en la rama principal con build y pruebas automáticas; entrega continua con paso manual a producción y despliegue continuo automático."
   ],
   "sources": [
     {
@@ -53,7 +54,11 @@
     {
       "title": "Semantic Versioning 2.0.0",
       "url": "https://semver.org/lang/es/"
+    },
+    {
+      "title": "Martin Fowler, Continuous Integration",
+      "url": "https://martinfowler.com/articles/continuousIntegration.html"
     }
   ],
-  "updated": "2026-10-11"
+  "updated": "2026-12-21"
 }

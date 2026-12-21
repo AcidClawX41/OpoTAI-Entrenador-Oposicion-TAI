@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" role="img" aria-labelledby="t d">
+  <title id="t">Esquema en estrella de un almacén de datos de expedientes</title>
+  <desc id="d">En el centro, la tabla de hechos Resoluciones, con las claves ajenas de fecha, procedimiento, unidad y territorio y las medidas número de expedientes, días de tramitación e importe. Alrededor, cuatro tablas de dimensión desnormalizadas: Tiempo (día, mes, trimestre, año), Procedimiento (código SIA, nombre, materia), Unidad (nombre, dirección general, ministerio) y Territorio (municipio, provincia, comunidad autónoma). Debajo se explica que en un copo de nieve la dimensión Territorio se normaliza en tres tablas encadenadas: municipio, provincia y comunidad autónoma.</desc>
+  <defs>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="flr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e11d48"/></marker>
+  </defs>
+  <rect x="0" y="0" width="900" height="520" fill="#ffffff"/>
+  <g font-family="Inter, system-ui, sans-serif" fill="#1f2937">
+    <rect x="20" y="20" width="240" height="126" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <path d="M20 54 L20 26 Q20 20 26 20 L254 20 Q260 20 260 26 L260 54 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="140" y="43" font-size="15" font-weight="700" text-anchor="middle">DIM_TIEMPO</text>
+    <text x="32" y="76" font-size="14" font-weight="600">id_fecha (PK)</text>
+    <text x="32" y="97" font-size="14" fill="#475569">fecha, día</text>
+    <text x="32" y="118" font-size="14" fill="#475569">mes, trimestre</text>
+    <text x="32" y="139" font-size="14" fill="#475569">año</text>
+    <rect x="640" y="20" width="240" height="105" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <path d="M640 54 L640 26 Q640 20 646 20 L874 20 Q880 20 880 26 L880 54 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="760" y="43" font-size="15" font-weight="700" text-anchor="middle">DIM_PROCEDIMIENTO</text>
+    <text x="652" y="76" font-size="14" font-weight="600">id_procedimiento (PK)</text>
+    <text x="652" y="97" font-size="14" fill="#475569">código SIA</text>
+    <text x="652" y="118" font-size="14" fill="#475569">nombre, materia</text>
+    <rect x="20" y="300" width="240" height="126" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <path d="M20 334 L20 306 Q20 300 26 300 L254 300 Q260 300 260 306 L260 334 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="140" y="323" font-size="15" font-weight="700" text-anchor="middle">DIM_UNIDAD</text>
+    <text x="32" y="356" font-size="14" font-weight="600">id_unidad (PK)</text>
+    <text x="32" y="377" font-size="14" fill="#475569">nombre</text>
+    <text x="32" y="398" font-size="14" fill="#475569">dirección general</text>
+    <text x="32" y="419" font-size="14" fill="#475569">ministerio</text>
+    <rect x="640" y="300" width="240" height="126" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <path d="M640 334 L640 306 Q640 300 646 300 L874 300 Q880 300 880 306 L880 334 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="760" y="323" font-size="15" font-weight="700" text-anchor="middle">DIM_TERRITORIO</text>
+    <text x="652" y="356" font-size="14" font-weight="600">id_territorio (PK)</text>
+    <text x="652" y="377" font-size="14" fill="#475569">municipio</text>
+    <text x="652" y="398" font-size="14" fill="#475569">provincia</text>
+    <text x="652" y="419" font-size="14" fill="#475569">comunidad autónoma</text>
+    <rect x="320" y="130" width="260" height="189" rx="6" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+    <path d="M320 164 L320 136 Q320 130 326 130 L574 130 Q580 130 580 136 L580 164 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="450" y="153" font-size="15" font-weight="700" text-anchor="middle">HECHOS_RESOLUCIONES</text>
+    <text x="332" y="186" font-size="14" font-weight="600">id_fecha (FK)</text>
+    <text x="332" y="207" font-size="14" font-weight="600">id_procedimiento (FK)</text>
+    <text x="332" y="228" font-size="14" font-weight="600">id_unidad (FK)</text>
+    <text x="332" y="249" font-size="14" font-weight="600">id_territorio (FK)</text>
+    <text x="332" y="270" font-size="14" fill="#475569">num_expedientes</text>
+    <text x="332" y="291" font-size="14" fill="#475569">dias_tramitacion</text>
+    <text x="332" y="312" font-size="14" fill="#475569">importe</text>
+    <path d="M260 80 L320 160" stroke="#64748b" stroke-width="2"/>
+    <path d="M640 80 L580 160" stroke="#64748b" stroke-width="2"/>
+    <path d="M260 350 L320 300" stroke="#64748b" stroke-width="2"/>
+    <path d="M640 350 L580 300" stroke="#64748b" stroke-width="2"/>
+    <text x="450" y="113" font-size="13" text-anchor="middle" fill="#475569">claves ajenas → dimensiones</text>
+    <text x="450" y="342" font-size="13" text-anchor="middle" fill="#475569">en gris, las medidas: lo que se suma</text>
+    <rect x="20" y="448" width="860" height="58" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+    <text x="450" y="472.55" font-size="14" font-weight="700" text-anchor="middle">Copo de nieve: la dimensión se normaliza</text>
+    <text x="450" y="490.55" font-size="13" text-anchor="middle" fill="#475569">DIM_TERRITORIO → MUNICIPIO → PROVINCIA → COMUNIDAD AUTÓNOMA: menos redundancia, pero más joins</text>
+  </g>
+</svg>

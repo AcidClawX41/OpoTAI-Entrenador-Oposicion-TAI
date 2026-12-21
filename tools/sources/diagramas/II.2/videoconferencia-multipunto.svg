@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 434" width="900" height="434" role="img" aria-labelledby="t d">
+  <title id="t">Videoconferencia multipunto: malla, MCU y SFU</title>
+  <desc id="d">Tres paneles con cuatro participantes, A, B, C y D. Malla: cada participante envía su vídeo directamente a los otros tres; sin servidor, pero con tres envíos por cabeza. MCU: cada uno envía un flujo al servidor, que descodifica, mezcla y recodifica, y devuelve un único mosaico a cada uno. SFU: cada uno envía un flujo, a veces en varias calidades, y el servidor reenvía sin descodificar los de los demás, de modo que cada participante recibe tres flujos.</desc>
+  <defs>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="flr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e11d48"/></marker>
+    <marker id="fls" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+  </defs>
+  <rect x="0" y="0" width="900" height="434" fill="#ffffff"/>
+  <g font-family="Inter, system-ui, sans-serif" fill="#1f2937">
+    <rect x="20" y="16" width="270" height="350" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="155" y="44" font-size="16" font-weight="700" text-anchor="middle">Malla (P2P)</text>
+    <path d="M55 95 L255 95" stroke="#64748b" stroke-width="2"/>
+    <path d="M55 95 L255 305" stroke="#64748b" stroke-width="2"/>
+    <path d="M55 95 L55 305" stroke="#64748b" stroke-width="2"/>
+    <path d="M255 95 L255 305" stroke="#64748b" stroke-width="2"/>
+    <path d="M255 95 L55 305" stroke="#64748b" stroke-width="2"/>
+    <path d="M255 305 L55 305" stroke="#64748b" stroke-width="2"/>
+    <text x="155" y="354" font-size="13" text-anchor="middle" fill="#475569">3 envíos y 3 recepciones por persona</text>
+    <circle cx="55" cy="95" r="24" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+    <text x="55" y="101" font-size="16" font-weight="700" text-anchor="middle">A</text>
+    <circle cx="255" cy="95" r="24" fill="#ffffff" stroke="#059669" stroke-width="3"/>
+    <text x="255" y="101" font-size="16" font-weight="700" text-anchor="middle">B</text>
+    <circle cx="255" cy="305" r="24" fill="#ffffff" stroke="#d97706" stroke-width="3"/>
+    <text x="255" y="311" font-size="16" font-weight="700" text-anchor="middle">C</text>
+    <circle cx="55" cy="305" r="24" fill="#ffffff" stroke="#e11d48" stroke-width="3"/>
+    <text x="55" y="311" font-size="16" font-weight="700" text-anchor="middle">D</text>
+    <rect x="315" y="16" width="270" height="350" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="450" y="44" font-size="16" font-weight="700" text-anchor="middle">MCU</text>
+    <rect x="404" y="173" width="92" height="54" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="450" y="195.55" font-size="15" font-weight="700" text-anchor="middle">MCU</text>
+    <text x="450" y="213.55" font-size="13" text-anchor="middle" fill="#475569">mezcla</text>
+    <path d="M362.9 118.7 L406.3 171.5" stroke="#2563eb" stroke-width="2.5" marker-end="url(#fls)"/>
+    <path d="M416.4 161.9 L373.0 109.0" stroke="#7c3aed" stroke-width="4" marker-end="url(#fls)"/>
+    <path d="M527.0 109.0 L483.6 161.9" stroke="#059669" stroke-width="2.5" marker-end="url(#fls)"/>
+    <path d="M493.7 171.5 L537.1 118.7" stroke="#7c3aed" stroke-width="4" marker-end="url(#fls)"/>
+    <path d="M537.1 281.3 L493.7 228.5" stroke="#d97706" stroke-width="2.5" marker-end="url(#fls)"/>
+    <path d="M483.6 238.1 L527.0 291.0" stroke="#7c3aed" stroke-width="4" marker-end="url(#fls)"/>
+    <path d="M373.0 291.0 L416.4 238.1" stroke="#e11d48" stroke-width="2.5" marker-end="url(#fls)"/>
+    <path d="M406.3 228.5 L362.9 281.3" stroke="#7c3aed" stroke-width="4" marker-end="url(#fls)"/>
+    <text x="450" y="354" font-size="13" text-anchor="middle" fill="#475569">1 envío; recibe 1 mosaico</text>
+    <circle cx="350" cy="95" r="24" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+    <text x="350" y="101" font-size="16" font-weight="700" text-anchor="middle">A</text>
+    <circle cx="550" cy="95" r="24" fill="#ffffff" stroke="#059669" stroke-width="3"/>
+    <text x="550" y="101" font-size="16" font-weight="700" text-anchor="middle">B</text>
+    <circle cx="550" cy="305" r="24" fill="#ffffff" stroke="#d97706" stroke-width="3"/>
+    <text x="550" y="311" font-size="16" font-weight="700" text-anchor="middle">C</text>
+    <circle cx="350" cy="305" r="24" fill="#ffffff" stroke="#e11d48" stroke-width="3"/>
+    <text x="350" y="311" font-size="16" font-weight="700" text-anchor="middle">D</text>
+    <rect x="610" y="16" width="270" height="350" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="745" y="44" font-size="16" font-weight="700" text-anchor="middle">SFU</text>
+    <rect x="699" y="173" width="92" height="54" rx="8" fill="#cffafe" stroke="#0891b2" stroke-width="2"/>
+    <text x="745" y="195.55" font-size="15" font-weight="700" text-anchor="middle">SFU</text>
+    <text x="745" y="213.55" font-size="13" text-anchor="middle" fill="#475569">reenvía</text>
+    <path d="M657.9 118.7 L701.3 171.5" stroke="#2563eb" stroke-width="2.5" marker-end="url(#fls)"/>
+    <path d="M714.3 159.1 L670.9 106.2" stroke="#059669" stroke-width="1.6" marker-end="url(#fls)"/>
+    <path d="M717.2 156.3 L673.8 103.5" stroke="#d97706" stroke-width="1.6" marker-end="url(#fls)"/>
+    <path d="M720.1 153.6 L676.7 100.7" stroke="#e11d48" stroke-width="1.6" marker-end="url(#fls)"/>
+    <path d="M822.0 109.0 L778.6 161.9" stroke="#059669" stroke-width="2.5" marker-end="url(#fls)"/>
+    <path d="M791.6 174.3 L835.0 121.4" stroke="#2563eb" stroke-width="1.6" marker-end="url(#fls)"/>
+    <path d="M794.5 177.0 L837.9 124.2" stroke="#d97706" stroke-width="1.6" marker-end="url(#fls)"/>
+    <path d="M797.4 179.8 L840.8 126.9" stroke="#e11d48" stroke-width="1.6" marker-end="url(#fls)"/>
+    <path d="M832.1 281.3 L788.7 228.5" stroke="#d97706" stroke-width="2.5" marker-end="url(#fls)"/>
+    <path d="M775.7 240.9 L819.1 293.8" stroke="#2563eb" stroke-width="1.6" marker-end="url(#fls)"/>
+    <path d="M772.8 243.7 L816.2 296.5" stroke="#059669" stroke-width="1.6" marker-end="url(#fls)"/>
+    <path d="M769.9 246.4 L813.3 299.3" stroke="#e11d48" stroke-width="1.6" marker-end="url(#fls)"/>
+    <path d="M668.0 291.0 L711.4 238.1" stroke="#e11d48" stroke-width="2.5" marker-end="url(#fls)"/>
+    <path d="M698.4 225.7 L655.0 278.6" stroke="#2563eb" stroke-width="1.6" marker-end="url(#fls)"/>
+    <path d="M695.5 223.0 L652.1 275.8" stroke="#059669" stroke-width="1.6" marker-end="url(#fls)"/>
+    <path d="M692.6 220.2 L649.2 273.1" stroke="#d97706" stroke-width="1.6" marker-end="url(#fls)"/>
+    <text x="745" y="354" font-size="13" text-anchor="middle" fill="#475569">1 envío (o simulcast); recibe 3 flujos</text>
+    <circle cx="645" cy="95" r="24" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+    <text x="645" y="101" font-size="16" font-weight="700" text-anchor="middle">A</text>
+    <circle cx="845" cy="95" r="24" fill="#ffffff" stroke="#059669" stroke-width="3"/>
+    <text x="845" y="101" font-size="16" font-weight="700" text-anchor="middle">B</text>
+    <circle cx="845" cy="305" r="24" fill="#ffffff" stroke="#d97706" stroke-width="3"/>
+    <text x="845" y="311" font-size="16" font-weight="700" text-anchor="middle">C</text>
+    <circle cx="645" cy="305" r="24" fill="#ffffff" stroke="#e11d48" stroke-width="3"/>
+    <text x="645" y="311" font-size="16" font-weight="700" text-anchor="middle">D</text>
+    <text x="20" y="396" font-size="13" fill="#475569">MCU: cliente ligero, transcodifica e integra equipos antiguos, pero mucho cálculo y más latencia en el servidor.</text>
+    <text x="20" y="420" font-size="13" fill="#475569">SFU: escalable y con poca latencia (Teams, Zoom, Meet, Jitsi); malla: solo para grupos muy pequeños.</text>
+  </g>
+</svg>

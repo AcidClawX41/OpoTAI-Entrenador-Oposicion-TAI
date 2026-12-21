@@ -43,6 +43,80 @@ pub struct ReferenceDistribution {
     /// Directas por parte de cada apto de la referencia (si el BOE las publica), para ordenar con
     /// las reglas de la convocatoria objetivo.
     pub apto_parts: Option<AptoParts>,
+    /// Calificaciones reales de los aptos y cortes oficiales por unidad, cuando la referencia se
+    /// califica igual que la objetivo (p. ej. 2025 → 2026: dos partes de 0 a 50).
+    pub grade_ranking: Option<GradeRanking>,
+}
+
+/// Cohorte de referencia con la misma escala de calificación que la objetivo: el puesto se
+/// obtiene comparando la nota del aspirante (calculada con los cortes oficiales de la
+/// referencia) con las notas reales de sus aptos.
+#[derive(Debug, Clone, PartialEq)]
+pub struct GradeRanking {
+    /// Convocatoria de la referencia.
+    pub convocatoria: String,
+    /// Calificaciones de los aptos (escala de la suma de unidades, p. ej. 0–100), descendentes.
+    pub grades: Vec<f64>,
+    /// Corte oficial de la referencia por unidad, como ratio de la directa máxima de la unidad.
+    pub unit_cut_ratios: Vec<f64>,
+}
+
+impl GradeRanking {
+    /// Puesto con la calificación `g`: `#(notas > g) + 1`.
+    pub fn rank_of_grade(&self, g: f64) -> usize {
+        self.grades.partition_point(|&x| x > g + 1e-9) + 1
+    }
+
+    /// Aptos con una calificación de al menos `g`.
+    pub fn count_at_least(&self, g: f64) -> usize {
+        self.grades.partition_point(|&x| x + 1e-9 >= g)
+    }
+
+    /// Número de aptos de la referencia.
+    pub fn len(&self) -> usize {
+        self.grades.len()
+    }
+
+    /// ¿Sin aptos?
+    pub fn is_empty(&self) -> bool {
+        self.grades.is_empty()
+    }
+}
+
+/// ¿Califican las dos convocatorias con las mismas unidades (partes, máximo y aprobado)?
+fn same_grading(a: &ScoringScheme, b: &ScoringScheme) -> bool {
+    let (ua, ub) = (&a.grading.units, &b.grading.units);
+    ua.len() == ub.len()
+        && ua.iter().zip(ub).all(|(x, y)| {
+            x.parts == y.parts
+                && (x.max_grade - y.max_grade).abs() < 1e-9
+                && (x.pass_grade - y.pass_grade).abs() < 1e-9
+        })
+}
+
+/// Notas reales de los aptos de `conv` con sus cortes oficiales por unidad, si `conv` se
+/// califica igual que la objetivo y publica el corte de cada unidad.
+fn grade_ranking(
+    conv: &Convocatoria,
+    scheme: &ScoringScheme,
+    target: &ScoringScheme,
+) -> Option<GradeRanking> {
+    if !same_grading(scheme, target) {
+        return None;
+    }
+    let unit_cut_ratios = super::official_ratios(scheme, Some(conv))
+        .into_iter()
+        .collect::<Option<Vec<f64>>>()?;
+    let mut grades = conv.grades_of_aptos.as_ref()?.values.clone();
+    if grades.is_empty() {
+        return None;
+    }
+    grades.sort_by(|a, b| b.total_cmp(a));
+    Some(GradeRanking {
+        convocatoria: conv.id.clone(),
+        grades,
+        unit_cut_ratios,
+    })
 }
 
 /// Rendimiento por parte de los aptos de la referencia, como fracción de la directa máxima
@@ -300,13 +374,29 @@ pub fn build_reference(
             (0..tail).map(|i| conv_params.cutoff_ratio * (1.0 - (i as f64 + 0.5) / tail as f64)),
         );
         ratios.sort_by(|a, b| b.total_cmp(a));
-        let mut description = format!(
-            "Distribución de referencia: calificaciones de los {} aptos de {} convertidas a \
-             puntuación directa (corte {} de la directa máxima)",
-            fmt_int(n_aptos as u64),
-            conv.id,
-            pct(conv_params.cutoff_ratio)
-        );
+        let ranking = grade_ranking(conv, scheme, target_scheme);
+        let mut description = match &ranking {
+            Some(r) => format!(
+                "Distribución de referencia: las calificaciones reales de los {} aptos de {}{}, \
+                 con sus cortes oficiales por partes ({}); tu puesto se calcula con tu nota en \
+                 esa misma escala",
+                fmt_int(r.len() as u64),
+                conv.id,
+                if conv.access == Access::Libre {
+                    " (turno general)"
+                } else {
+                    ""
+                },
+                cut_list(scheme, &r.unit_cut_ratios)
+            ),
+            None => format!(
+                "Distribución de referencia: calificaciones de los {} aptos de {} convertidas a \
+                 puntuación directa (corte {} de la directa máxima)",
+                fmt_int(n_aptos as u64),
+                conv.id,
+                pct(conv_params.cutoff_ratio)
+            ),
+        };
         if assumed {
             description.push_str(&format!(
                 "; se desconocen los presentados y se suponen {} (tasa de aptos del {})",
@@ -328,6 +418,7 @@ pub fn build_reference(
             part_weights: part_weights(scheme),
             description: format!("{description}."),
             apto_parts: apto_parts(conv, scheme),
+            grade_ranking: ranking,
         };
     }
 
@@ -360,6 +451,7 @@ pub fn build_reference(
                 pct(conv_params.cutoff_ratio)
             ),
             apto_parts: None,
+            grade_ranking: None,
         };
     }
 
@@ -400,6 +492,36 @@ pub fn build_reference(
             pct(RATIO_SD)
         ),
         apto_parts: None,
+        grade_ranking: None,
+    }
+}
+
+/// «24/80 y 9,67/20»: corte de cada unidad en directas sobre su máxima nominal.
+fn cut_list(scheme: &ScoringScheme, ratios: &[f64]) -> String {
+    let items: Vec<String> = scheme
+        .grading
+        .units
+        .iter()
+        .zip(ratios)
+        .map(|(u, r)| {
+            let n = scheme.nominal_max_direct(u);
+            format!("{}/{}", fmt_dec_trim(r * n), fmt_dec_trim(n))
+        })
+        .collect();
+    match items.split_last() {
+        Some((last, rest)) if !rest.is_empty() => format!("{} y {last}", rest.join(", ")),
+        Some((last, _)) => last.clone(),
+        None => String::new(),
+    }
+}
+
+/// Número con hasta dos decimales y sin ceros sobrantes, con coma decimal.
+fn fmt_dec_trim(x: f64) -> String {
+    let s = fmt_dec(x, 2);
+    if s.contains(',') {
+        s.trim_end_matches('0').trim_end_matches(',').to_string()
+    } else {
+        s
     }
 }
 
@@ -570,6 +692,26 @@ pub fn build_destinations(catalog: &Catalog, access: Access) -> DestinationModel
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn grade_ranking_counts_ties_like_the_official_list() {
+        let gr = GradeRanking {
+            convocatoria: "x".into(),
+            grades: vec![60.0, 52.42, 52.38, 52.38, 52.35],
+            unit_cut_ratios: vec![0.3, 0.4835],
+        };
+        assert_eq!(gr.rank_of_grade(52.38), 3);
+        assert_eq!(gr.count_at_least(52.38), 4);
+        assert_eq!(gr.rank_of_grade(70.0), 1);
+        assert_eq!(gr.rank_of_grade(10.0), 6);
+    }
+
+    #[test]
+    fn cut_list_trims_decimals() {
+        let catalog = Catalog::empty();
+        let scheme = catalog.scheme("tai-li-2025").expect("esquema").clone();
+        assert_eq!(cut_list(&scheme, &[0.3, 0.4835]), "24/80 y 9,67/20");
+    }
 
     #[test]
     fn normal_ratios_are_descending_and_centered() {

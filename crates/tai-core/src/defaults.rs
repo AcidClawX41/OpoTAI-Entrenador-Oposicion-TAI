@@ -89,6 +89,26 @@ pub const DEFAULT_ACCENT: &str = "#7c3aed";
 /// Número de simulacros numerados («Simulacro OpoTAI n.º 1…30»).
 pub const NUMBERED_SIMULACROS: u32 = 30;
 
+/// Etiqueta de las preguntas del módulo «Inglés técnico (AENA/ENAIRE)»: fuera del temario TAI,
+/// no entran en la práctica general, los simulacros, el repaso ni las estadísticas por bloque y
+/// tema (tienen su propia estadística, `ProfileStats.technical_english`).
+pub const TECHNICAL_ENGLISH_TAG: &str = "ingles-tecnico";
+
+/// Esquema con el que se corrige el «Simulacro 2027» (convocatoria 2026, examen previsto en 2027).
+pub const SIMULACRO_2027_SCHEME: &str = "tai-li-2026";
+
+/// Fracción de la 1.ª parte del Simulacro 2027 reservada a preguntas experimentales de los temas
+/// nuevos o ampliados del programa (`temario.json` → `previous.changes`): 10 de 80.
+pub const SIMULACRO_2027_NEW_TOPICS_SHARE: f64 = 0.125;
+
+/// Fracción de la 1.ª parte del Simulacro 2027 con preguntas no oficiales «probables» de temas
+/// clásicos (bancos experimentales, temas sin cambios): 4 de 80.
+pub const SIMULACRO_2027_PROBABLE_SHARE: f64 = 0.05;
+
+/// Exámenes oficiales de ingreso libre (uno por año, los más recientes) cuyo reparto por bloques
+/// se promedia en el Simulacro 2027.
+pub const SIMULACRO_2027_REFERENCE_EXAMS: usize = 3;
+
 /// Validez (horas) de un sorteo pendiente para marcar `drawn` en el `start_exam` siguiente.
 pub const DRAW_VALID_HOURS: i64 = 12;
 
@@ -103,6 +123,7 @@ fn theory_part(questions: u32, reserve: u32, value: f64, divisor: f64) -> Scorin
         penalty_divisor: Some(divisor),
         cases_offered: None,
         cases_to_choose: None,
+        case_blocks: Vec::new(),
     }
 }
 
@@ -117,6 +138,7 @@ fn case_part(questions: u32, reserve: u32, value: f64, divisor: f64, offered: u3
         penalty_divisor: Some(divisor),
         cases_offered: Some(offered),
         cases_to_choose: Some(1),
+        case_blocks: Vec::new(),
     }
 }
 
@@ -290,6 +312,8 @@ pub fn convocatorias() -> ConvocatoriasFile {
             max_direct: Some(160.0),
             grade: Some(50.0),
             basis: CutoffBasis::Floor,
+            last_rank: None,
+            last_grade: None,
             per_part: None,
         }),
         grades_of_aptos: None,
@@ -325,6 +349,8 @@ pub fn convocatorias() -> ConvocatoriasFile {
             max_direct: Some(98.0),
             grade: Some(50.0),
             basis: CutoffBasis::Floor,
+            last_rank: None,
+            last_grade: None,
             per_part: None,
         }),
         grades_of_aptos: None,

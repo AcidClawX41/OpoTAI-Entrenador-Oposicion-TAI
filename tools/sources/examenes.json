@@ -73,6 +73,26 @@
       "bytes": 172028
     },
     {
+      "bank_id": "tai-li-2025",
+      "kind": "plantilla_definitiva",
+      "model": "A",
+      "title": "Plantilla definitiva modelo A (escaneada; transcrita a mano)",
+      "url": "https://sede.inap.gob.es/sites/sede/files/public/2026-10/PlantillarespuestasDefTAI-L-A_G4WN8WY1M8_154AB89SD658.pdf",
+      "file": "plantilla-definitiva-A.pdf",
+      "sha256": "2535da974513214a63f18aeea58055a1e28139df0e6716981237546fe7afac9d",
+      "bytes": 91568
+    },
+    {
+      "bank_id": "tai-li-2025",
+      "kind": "otro",
+      "model": "B",
+      "title": "Plantilla definitiva modelo B (escaneada; solo verificación cruzada)",
+      "url": "https://sede.inap.gob.es/sites/sede/files/public/2026-10/PlantillarespuestasDefTAI-L-B_35JU78W1JX_154AB89SD658.pdf",
+      "file": "plantilla-definitiva-B.pdf",
+      "sha256": "32724afbe77505dee78f937ccec91ec55bd0d56e76912598f0aaeebefacdfbad",
+      "bytes": 91805
+    },
+    {
       "bank_id": "tai-li-2025-ext",
       "kind": "cuadernillo",
       "model": null,
@@ -101,6 +121,16 @@
       "file": "criterios.pdf",
       "sha256": "3b23a8d91fe666a4fc9f07838986a3c609e1b7ba6253c0763fbe5b554fce9e4a",
       "bytes": 172028
+    },
+    {
+      "bank_id": "tai-li-2025-ext",
+      "kind": "plantilla_definitiva",
+      "model": null,
+      "title": "Plantilla definitiva de respuestas · llamamiento extraordinario (escaneada; transcrita a mano)",
+      "url": "https://sede.inap.gob.es/sites/sede/files/public/2026-10/PlantillarespuestasDefTAI-L-EXTRAORDINARIO_1E0IFRJ3RK_154AB89SD658.pdf",
+      "file": "plantilla-definitiva.pdf",
+      "sha256": "a04bf1f2990e8b85215f6d7a56898f2f02d1a031688cf06e47bed0de9003c8b7",
+      "bytes": 90773
     },
     {
       "bank_id": "tai-pi-2025",

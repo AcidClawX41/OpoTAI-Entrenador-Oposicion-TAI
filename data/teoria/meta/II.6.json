@@ -1,0 +1,29 @@
+{
+  "topic": "II.6",
+  "summary": "Tema nuevo de 2026: fundamentos de inteligencia artificial (aprendizaje supervisado, no supervisado y por refuerzo, entrenamiento y métricas con la matriz de confusión, redes neuronales, IA generativa, LLM y RAG, CRISP-DM y MLOps), tecnologías y áreas de aplicación, también en la Administración; uso responsable y riesgos (sesgos, explicabilidad, privacidad, seguridad, guía de la AGE de 2026); inteligencia de negocio (almacén de datos, ETL, cuadros de mando y KPI) y OLTP frente a OLAP (modelo multidimensional, estrella y copo de nieve, operaciones y MOLAP, ROLAP y HOLAP).",
+  "key_points": [
+    "Sistema de IA (art. 3.1 RIA): basado en una máquina, con distintos niveles de autonomía, que infiere de la entrada cómo generar resultados de salida (predicciones, contenidos, recomendaciones o decisiones).",
+    "Aprendizaje supervisado (datos etiquetados: clasificación y regresión), no supervisado (clustering con k-means, PCA, reglas de asociación) y por refuerzo (agente, entorno, recompensa y política). k-NN es supervisado; k-means, no supervisado.",
+    "Sobreajuste: error bajo en entrenamiento y alto en prueba; se combate con más datos, regularización, dropout y parada temprana. La validación cruzada k-fold evalúa el modelo.",
+    "Matriz de confusión: exactitud (VP+VN)/total, precisión VP/(VP+FP), exhaustividad VP/(VP+FN) y F1 = 2PR/(P+R), media armónica.",
+    "Redes neuronales: pesos, sesgo y función de activación; retropropagación y descenso del gradiente; CNN para imágenes, RNN/LSTM para secuencias y Transformer (atención) para texto.",
+    "LLM: tokens, embeddings, ventana de contexto, temperatura, preentrenamiento, ajuste fino y RLHF. Alucinación: respuesta verosímil pero falsa. RAG recupera fragmentos de una base vectorial y los añade al prompt sin reentrenar.",
+    "Uso responsable: sesgos, explicabilidad (LIME, SHAP), privacidad (art. 22 RGPD), seguridad (envenenamiento, inyección de prompts) y supervisión humana; Guía para la adopción ética de la IA en las AA. PP. (MTDFP, 19-11-2026).",
+    "Data warehouse (Inmon): orientado a temas, integrado, variable en el tiempo y no volátil. ETL frente a ELT; data mart, ODS, data lake (esquema en lectura) y lakehouse; SCD tipo 2 conserva la historia.",
+    "Cuadros de mando estratégicos, tácticos y operativos; KPI SMART; cuadro de mando integral de Kaplan y Norton con cuatro perspectivas.",
+    "OLTP: transacciones cortas, datos actuales y normalizados. OLAP: consultas complejas sobre datos históricos en modelo dimensional (estrella o copo de nieve); operaciones roll-up, drill-down, slice, dice y pivot; MOLAP, ROLAP y HOLAP."
+  ],
+  "sources": [
+    { "title": "BOE-A-2026-24839, convocatoria TAI 2026, anexos V y VI", "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24839" },
+    { "title": "Reglamento (UE) 2024/1689, de Inteligencia Artificial", "url": "https://www.boe.es/buscar/doc.php?id=DOUE-L-2024-81079" },
+    { "title": "Reglamento (UE) 2026/1744, Ómnibus digital sobre IA", "url": "https://www.boe.es/buscar/doc.php?id=DOUE-L-2026-81147" },
+    { "title": "MTDFP: Guía para la adopción ética de la IA en las Administraciones públicas (nota de prensa, 19-11-2026)", "url": "https://digital.gob.es/comunicacion/notas-prensa/secretaria-digitalizacion-e-inteligencia-artificial/2026/11/publicada-la--guia-para-la-adopcion-etica-de-la-inteligencia-art" },
+    { "title": "Comisión Europea: Directrices éticas para una IA fiable (2019)", "url": "https://digital-strategy.ec.europa.eu/es/library/ethics-guidelines-trustworthy-ai" },
+    { "title": "Vaswani y otros (2017), Attention Is All You Need", "url": "https://arxiv.org/abs/1706.03762" },
+    { "title": "Lewis y otros (2020), Retrieval-Augmented Generation", "url": "https://arxiv.org/abs/2005.11401" },
+    { "title": "scikit-learn: evaluación de modelos", "url": "https://scikit-learn.org/stable/modules/model_evaluation.html" },
+    { "title": "Ley 15/2022, integral para la igualdad de trato y la no discriminación (art. 23)", "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-11589" },
+    { "title": "Ley 40/2015, de Régimen Jurídico del Sector Público (art. 41)", "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10566" }
+  ],
+  "updated": "2026-12-21"
+}

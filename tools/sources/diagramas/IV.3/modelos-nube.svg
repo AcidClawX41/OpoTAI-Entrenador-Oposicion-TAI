@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450" width="900" height="450" role="img" aria-labelledby="t d">
+  <title id="t">Modelos de servicio en la nube y responsabilidad compartida</title>
+  <desc id="d">Cuatro columnas con nueve capas, de arriba abajo: datos y accesos, aplicaciones, entorno de ejecución, middleware, sistema operativo, virtualización, servidores, almacenamiento y red. En local, el cliente gestiona todas. En IaaS, el proveedor gestiona red, almacenamiento, servidores y virtualización, y el cliente del sistema operativo hacia arriba. En PaaS, el proveedor gestiona también el sistema operativo, el middleware y el entorno de ejecución, y el cliente sus aplicaciones y datos. En SaaS, el proveedor gestiona también la aplicación y el cliente solo sus datos, usuarios y configuración.</desc>
+  <defs>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="flr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e11d48"/></marker>
+    <marker id="fls" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+  </defs>
+  <rect x="0" y="0" width="900" height="450" fill="#ffffff"/>
+  <g font-family="Inter, system-ui, sans-serif" fill="#1f2937">
+    <text x="120" y="30" font-size="17" font-weight="700" text-anchor="middle">En local</text>
+    <text x="120" y="50" font-size="13" text-anchor="middle" fill="#475569">todo lo gestiona el cliente</text>
+    <rect x="20" y="64" width="200" height="30" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="120" y="85" font-size="14" font-weight="600" text-anchor="middle">Datos y accesos</text>
+    <rect x="20" y="98" width="200" height="30" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="120" y="119" font-size="14" font-weight="600" text-anchor="middle">Aplicaciones</text>
+    <rect x="20" y="132" width="200" height="30" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="120" y="153" font-size="14" font-weight="600" text-anchor="middle">Entorno de ejecución</text>
+    <rect x="20" y="166" width="200" height="30" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="120" y="187" font-size="14" font-weight="600" text-anchor="middle">Middleware</text>
+    <rect x="20" y="200" width="200" height="30" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="120" y="221" font-size="14" font-weight="600" text-anchor="middle">Sistema operativo</text>
+    <rect x="20" y="234" width="200" height="30" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="120" y="255" font-size="14" font-weight="600" text-anchor="middle">Virtualización</text>
+    <rect x="20" y="268" width="200" height="30" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="120" y="289" font-size="14" font-weight="600" text-anchor="middle">Servidores</text>
+    <rect x="20" y="302" width="200" height="30" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="120" y="323" font-size="14" font-weight="600" text-anchor="middle">Almacenamiento</text>
+    <rect x="20" y="336" width="200" height="30" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="120" y="357" font-size="14" font-weight="600" text-anchor="middle">Red</text>
+    <text x="340" y="30" font-size="17" font-weight="700" text-anchor="middle">IaaS</text>
+    <text x="340" y="50" font-size="13" text-anchor="middle" fill="#475569">infraestructura como servicio</text>
+    <rect x="240" y="64" width="200" height="30" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="340" y="85" font-size="14" font-weight="600" text-anchor="middle">Datos y accesos</text>
+    <rect x="240" y="98" width="200" height="30" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="340" y="119" font-size="14" font-weight="600" text-anchor="middle">Aplicaciones</text>
+    <rect x="240" y="132" width="200" height="30" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="340" y="153" font-size="14" font-weight="600" text-anchor="middle">Entorno de ejecución</text>
+    <rect x="240" y="166" width="200" height="30" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="340" y="187" font-size="14" font-weight="600" text-anchor="middle">Middleware</text>
+    <rect x="240" y="200" width="200" height="30" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="340" y="221" font-size="14" font-weight="600" text-anchor="middle">Sistema operativo</text>
+    <rect x="240" y="234" width="200" height="30" rx="5" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+    <text x="340" y="255" font-size="14" text-anchor="middle" fill="#475569">Virtualización</text>
+    <rect x="240" y="268" width="200" height="30" rx="5" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+    <text x="340" y="289" font-size="14" text-anchor="middle" fill="#475569">Servidores</text>
+    <rect x="240" y="302" width="200" height="30" rx="5" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+    <text x="340" y="323" font-size="14" text-anchor="middle" fill="#475569">Almacenamiento</text>
+    <rect x="240" y="336" width="200" height="30" rx="5" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+    <text x="340" y="357" font-size="14" text-anchor="middle" fill="#475569">Red</text>
+    <text x="560" y="30" font-size="17" font-weight="700" text-anchor="middle">PaaS</text>
+    <text x="560" y="50" font-size="13" text-anchor="middle" fill="#475569">plataforma como servicio</text>
+    <rect x="460" y="64" width="200" height="30" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="560" y="85" font-size="14" font-weight="600" text-anchor="middle">Datos y accesos</text>
+    <rect x="460" y="98" width="200" height="30" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="560" y="119" font-size="14" font-weight="600" text-anchor="middle">Aplicaciones</text>
+    <rect x="460" y="132" width="200" height="30" rx="5" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+    <text x="560" y="153" font-size="14" text-anchor="middle" fill="#475569">Entorno de ejecución</text>
+    <rect x="460" y="166" width="200" height="30" rx="5" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+    <text x="560" y="187" font-size="14" text-anchor="middle" fill="#475569">Middleware</text>
+    <rect x="460" y="200" width="200" height="30" rx="5" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+    <text x="560" y="221" font-size="14" text-anchor="middle" fill="#475569">Sistema operativo</text>
+    <rect x="460" y="234" width="200" height="30" rx="5" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+    <text x="560" y="255" font-size="14" text-anchor="middle" fill="#475569">Virtualización</text>
+    <rect x="460" y="268" width="200" height="30" rx="5" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+    <text x="560" y="289" font-size="14" text-anchor="middle" fill="#475569">Servidores</text>
+    <rect x="460" y="302" width="200" height="30" rx="5" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+    <text x="560" y="323" font-size="14" text-anchor="middle" fill="#475569">Almacenamiento</text>
+    <rect x="460" y="336" width="200" height="30" rx="5" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+    <text x="560" y="357" font-size="14" text-anchor="middle" fill="#475569">Red</text>
+    <text x="780" y="30" font-size="17" font-weight="700" text-anchor="middle">SaaS</text>
+    <text x="780" y="50" font-size="13" text-anchor="middle" fill="#475569">software como servicio</text>
+    <rect x="680" y="64" width="200" height="30" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="780" y="85" font-size="14" font-weight="600" text-anchor="middle">Datos y accesos</text>
+    <rect x="680" y="98" width="200" height="30" rx="5" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+    <text x="780" y="119" font-size="14" text-anchor="middle" fill="#475569">Aplicaciones</text>
+    <rect x="680" y="132" width="200" height="30" rx="5" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+    <text x="780" y="153" font-size="14" text-anchor="middle" fill="#475569">Entorno de ejecución</text>
+    <rect x="680" y="166" width="200" height="30" rx="5" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+    <text x="780" y="187" font-size="14" text-anchor="middle" fill="#475569">Middleware</text>
+    <rect x="680" y="200" width="200" height="30" rx="5" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+    <text x="780" y="221" font-size="14" text-anchor="middle" fill="#475569">Sistema operativo</text>
+    <rect x="680" y="234" width="200" height="30" rx="5" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+    <text x="780" y="255" font-size="14" text-anchor="middle" fill="#475569">Virtualización</text>
+    <rect x="680" y="268" width="200" height="30" rx="5" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+    <text x="780" y="289" font-size="14" text-anchor="middle" fill="#475569">Servidores</text>
+    <rect x="680" y="302" width="200" height="30" rx="5" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+    <text x="780" y="323" font-size="14" text-anchor="middle" fill="#475569">Almacenamiento</text>
+    <rect x="680" y="336" width="200" height="30" rx="5" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+    <text x="780" y="357" font-size="14" text-anchor="middle" fill="#475569">Red</text>
+    <rect x="20" y="384" width="18" height="18" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="46" y="398" font-size="14">lo gestiona el cliente</text>
+    <rect x="230" y="384" width="18" height="18" rx="4" fill="#d1fae5" stroke="#059669"/>
+    <text x="256" y="398" font-size="14">lo gestiona el proveedor</text>
+    <text x="20" y="428" font-size="13" fill="#475569">En todos los modelos, los datos, las identidades y los accesos siguen siendo responsabilidad del cliente.</text>
+  </g>
+</svg>

@@ -37,6 +37,7 @@ data/
 │   ├── localidades.json    # clasificación de localidades por tamaño (tiers)
 │   └── destinos/<conv>.json# destinos adjudicados anonimizados (orden → localidad)
 ├── teoria/                 # teoría por tema: index.json + <topic-id>.md
+├── extra/<módulo>/         # teoría fuera del temario TAI (inglés técnico): index.json + capítulos .md
 └── raw/                    # PDFs descargados (NO se versiona; ver tools/)
 ```
 
@@ -47,6 +48,7 @@ data/
   "schema_version": 1,
   "id": "tai-li-2024",                     // único, kebab-case. Oficiales: tai-<li|pi>-<año>[-<modelo>]
   "kind": "official",                      // "official" | "practice"
+  "experimental": false,                   // opcional (false): banco experimental y NO oficial
   "title": "TAI · Ingreso libre · Convocatoria 2024 (examen 14/12/2024)",
   "description": null,
   "access": "libre",                       // "libre" | "promocion_interna" | null (práctica)
@@ -72,6 +74,14 @@ data/
 
 `source.documents[].kind` ∈ `cuadernillo | plantilla_provisional | plantilla_definitiva | criterios | otro`.
 
+- `experimental` (opcional, `false` por defecto): banco de **elaboración propia que anticipa un
+  formato o un temario que aún no ha salido en ningún examen** (p. ej.
+  `practica/opotai-experimental-2027.json`). Solo en bancos `practice` (el validador lo rechaza en
+  uno oficial). La interfaz marca sus preguntas y supuestos con «Experimental · no oficial»
+  (`BankSummary.experimental`, `PaperQuestion.experimental`, `PaperSection.experimental` y
+  `ReviewItem.experimental`), no entran en Freestyle, en el simulacro a medida ni en los numerados
+  (que usan solo exámenes oficiales) y las estadísticas por bloque y tema las cuentan aparte.
+
 ### Section
 
 ```jsonc
@@ -80,7 +90,8 @@ data/
   "part": 1,                  // parte del ejercicio: 1 = cuestionario, 2 = supuesto práctico
   "kind": "theory",           // "theory" | "case"
   "title": "Primera parte · Cuestionario",
-  "block": null,              // en supuestos: "III" o "IV" (si se conoce)
+  "block": null,              // en supuestos: "III" o "IV" (si se conoce; el dominante si combina varios)
+  "blocks": ["II", "III"],    // opcional, solo en supuestos mixtos: todos los bloques que combina
   "statement": null,          // en supuestos: enunciado completo en Markdown
   "media": [],                // imágenes del enunciado: [{ "path": "assets/tai-li-2024/s1.png", "alt": "…" }]
   "questions": [ /* Question */ ],
@@ -91,6 +102,11 @@ data/
 - La **segunda parte** se representa con una sección `kind: "case"` por cada supuesto ofrecido
   (`part: 2`). El esquema de puntuación indica cuántos se eligen (`cases_to_choose`).
 - Las rutas de `media` son relativas a `data/banks/`.
+- `blocks` (opcional, al menos dos bloques distintos y solo en supuestos): bloques que combina un
+  **supuesto mixto**, como los del formato de la convocatoria 2026 (`["II", "III"]` o
+  `["II", "IV"]`). `block` sigue siendo el bloque dominante y debe estar en `blocks`. Ausente =
+  el supuesto es solo de `block`. El motor empareja cada supuesto ofrecido por `case_blocks` del
+  esquema con un supuesto cuyos bloques coincidan (`Section::covers_exactly`).
 
 ### Question
 
@@ -155,7 +171,8 @@ data/
         { "part": 1, "title": "Cuestionario", "kind": "theory", "questions": 80, "reserve": 5,
           "value": 1.0, "penalty_divisor": 3, "cases_offered": null, "cases_to_choose": null },
         { "part": 2, "title": "Supuesto práctico", "kind": "case", "questions": 20, "reserve": 5,
-          "value": 4.0, "penalty_divisor": 3, "cases_offered": 2, "cases_to_choose": 1 }
+          "value": 4.0, "penalty_divisor": 3, "cases_offered": 2, "cases_to_choose": 1,
+          "case_blocks": [["III"], ["IV"]] }
       ],
       "grading": {
         "units": [
@@ -170,6 +187,14 @@ data/
 ```
 
 - `questions` en un supuesto = preguntas **por supuesto**.
+- `case_blocks` (opcional, solo en supuestos): bloques del programa que cubre **cada supuesto
+  ofrecido**, en el orden en que se ofrecen; su longitud es `cases_offered`. Hasta 2025 cada
+  supuesto es de un bloque (`[["III"], ["IV"]]`); desde la convocatoria 2026 los dos combinan el
+  bloque II con otro (`[["II", "III"], ["II", "IV"]]`), así que el motor debe elegir supuestos
+  que cubran esos bloques. Ausente o vacío = sin precisar, que el núcleo trata como
+  `[["III"], ["IV"]]` (`ScoringPart::case_block_sets`). Se serializa siempre hacia la interfaz
+  (`case_blocks?: BlockId[][]` en `types.ts`, opcional para los datos de prueba). El BOE no dice cuántas preguntas de cada supuesto
+  son del bloque II: cualquier reparto es una hipótesis.
 - `penalty_divisor`: cada error resta `value / penalty_divisor` (3 → un tercio). `null` = sin penalización.
 - `grading.units`: unidades de calificación. Una unidad con `parts: [1, 2]` = calificación
   conjunta (convocatoria 2024). Dos unidades `[1]` y `[2]` = cada parte se califica por separado
@@ -215,11 +240,12 @@ Las **preguntas anuladas** no se contabilizan y se sustituyen, por orden, por la
       "resolution": "Resolución de 9 de julio de 2024, de la SEFP",
       "boe_id": "BOE-A-2024-…",
       "exam_date": "2024-12-14",
-      "status": "finalizada",               // "convocada" | "examen_realizado" | "finalizada"
+      "status": "finalizada",               // "convocada" | "examen_realizado" | "resultados_publicados" | "finalizada"
       "scoring_scheme": "tai-li-2024",
       "plazas": { "general": 1712, "discapacidad": 167, "total": 1879 },
       "admitidos": null, "presentados": null, "aptos": null, "aprobados": null,
-      "cutoff": { "direct": 48.0, "max_direct": 160.0, "grade": 50.0, "basis": "floor", "per_part": null },
+      "cutoff": { "direct": 48.0, "max_direct": 160.0, "grade": 50.0, "basis": "floor",
+                  "last_rank": null, "last_grade": null, "per_part": null },
       "grades_of_aptos": null,              // { "source": "…", "count": n, "values": [notas 0-100 desc], "part_directs": [{ "part": 1, "values": [directas, mismo orden] }] (opcional) }
       "destinations_dataset": null,         // p. ej. "destinos/li-2024.json"
       "sources": [{ "title": "…", "url": "…" }],
@@ -233,6 +259,13 @@ Las **preguntas anuladas** no se contabilizan y se sustituyen, por orden, por la
 lo marcó el número de plazas/aptos), `"unknown"`. `cutoff.per_part` se usa cuando cada parte
 tiene su propio corte: `[{ "part": 1, "direct": 24.0, "max_direct": 80.0 }, …]`.
 
+`status`: `"resultados_publicados"` = la CPS ha publicado aptos y cortes, pero no la relación
+definitiva de aprobados ni el nombramiento (`aprobados` sigue en `null`). `cutoff.last_rank` y
+`cutoff.last_grade` (opcionales): puesto y calificación del último aspirante con plaza del turno
+general cuando hubo más aptos que plazas (2025: puesto 844, 52,38). `grades_of_aptos` puede
+limitarse al turno general si así se publica (2025: los 904 de acceso general); su `source` lo
+dice.
+
 ## 4. Temario — `data/meta/temario.json`
 
 ```jsonc
@@ -243,9 +276,17 @@ tiene su propio corte: `[{ "part": 1, "direct": 24.0, "max_direct": 80.0 }, …]
   "blocks": [
     { "id": "I", "title": "Administración electrónica y transparencia",
       "topics": [ { "id": "I.1", "number": 1, "title": "Texto oficial del tema…", "keywords": ["firma electrónica"] } ] }
-  ]
+  ],
+  "previous": {                // opcional: programa de la convocatoria anterior y cambios
+    "convocatoria": "li-2025",
+    "changes": [ { "topic": "II.6", "kind": "nuevo", "note": "…" } ]   // kind: nuevo | ampliado | redaccion
+  }
 }
 ```
+
+- `previous.changes` señala los temas **nuevos** o **ampliados** respecto a la convocatoria
+  anterior. El Simulacro 2027 reserva a esos temas una parte de la 1.ª parte con preguntas del
+  banco experimental (ver «Simulacro 2027» en `CONTRATO-API.md`). `redaccion` no cuenta.
 
 ## 5. Destinos adjudicados — `data/meta/destinos/<conv-id>.json`
 
@@ -316,3 +357,74 @@ Contenido del Markdown (castellano, elaboración propia, sin copiar temarios de 
 esquemas de repaso, normativa con artículos clave, **«Lo que más cae»** (según las preguntas
 oficiales clasificadas en el tema), **«Trampas habituales»** y referencias. Se valida con
 `data/schema/teoria.schema.json`.
+
+## 8. Prioridad de estudio — `data/meta/prioridad-temas.json` (opcional)
+
+Estimación **no oficial** de OpoTAI (`official: false`) que genera
+`tools/qa/prediccion_2027.py` a partir de los exámenes oficiales (método en
+`docs/datos/prediccion-2027.md`). El núcleo y el motor del navegador la cargan **si existe**; si
+falta o no se puede leer, la teoría se muestra sin prioridad. Campos que usa la aplicación (el
+resto se ignora):
+
+```jsonc
+{
+  "schema_version": 1,
+  "topics": [
+    {
+      "topic": "II.6",
+      "official_questions": { "total": 1, "recent_2023_2025": 0 },
+      "expected_questions_2027": { "exercise": 3.66 },  // preguntas esperadas por examen
+      "probability_2027": { "level": "alta", "value": 0.97 },
+      "change_2026": "nuevo",                            // "nuevo" | "ampliado" | null
+      "study_priority": 5,                               // 1 (baja) – 5 (máxima)
+      "justification": "…"
+    }
+  ]
+}
+```
+
+`TheorySummary.priority` / `TheoryTopic.priority` (`TopicPriority` en `types.ts`) añaden
+`recent_share` (fracción de las preguntas oficiales de 2023-2025 que fueron del tema) y
+`frequency_text` («Cae ~3,7 preguntas por examen (4,1 % en 2023-2025)»). La teoría muestra una
+insignia «Prioridad N/5», permite ordenar los temas por prioridad y, en cada tema, esa línea.
+
+## 9. Teoría extra — `data/extra/<módulo>/index.json` + capítulos `.md`
+
+Teoría **fuera del temario TAI**, de elaboración propia y no oficial. Hoy hay un módulo,
+`ingles-tecnico` («Inglés técnico (AENA/ENAIRE)»), para la parte de inglés técnico de la prueba de
+Aena Técnico/a de Informática TIC (IIIJ05) y el inglés B2 de las plazas de titulados de Aena y
+ENAIRE (investigación en `docs/datos/aena-enaire.md`). El índice lo **genera**
+`tools/sources/ingles/build_theory_index.py` (con `--check` en CI) y se valida con
+`data/schema/extra.schema.json`:
+
+```jsonc
+{
+  "schema_version": 1,
+  "id": "ingles-tecnico",                 // = nombre de la carpeta
+  "title": "Inglés técnico de IT (AENA/ENAIRE, no oficial)",
+  "description": "Markdown breve…",
+  "experimental": true,                   // «Experimental · no oficial» en la interfaz
+  "updated": "2026-12-21",
+  "practice_bank": "opotai-ingles-tecnico", // banco de data/banks/** (o null)
+  "chapters": [
+    {
+      "id": "vocabulario",
+      "file": "01-vocabulario.md",
+      "title": "Vocabulario técnico por áreas, siglas y acrónimos",
+      "summary": "Una o dos frases.",
+      "reading_minutes": 11,               // palabras / 170, como la teoría
+      "key_points": ["…"],
+      "sources": [{ "title": "…", "url": "https://…" }],
+      "words": 1717
+    }
+  ]
+}
+```
+
+El banco de práctica del módulo es de tipo `practice`, `experimental: true`, con `topic: null` y
+la etiqueta del módulo (`ingles-tecnico`) en **todas** sus preguntas: el validador lo exige porque
+esa etiqueta es la que lo aísla. Sus preguntas **no** entran en la práctica general (solo si se pide
+su banco en `bank_ids`), Freestyle, los simulacros (incluido el Simulacro 2027), el repaso de fallos
+ni las estadísticas por bloque y tema: tienen su propia estadística
+(`ProfileStats.technical_english`) y `BankSummary.technical_english` marca el banco. El núcleo y el
+motor del navegador cargan `data/extra` si existe; si falta, no hay módulos extra.

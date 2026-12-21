@@ -1,0 +1,1290 @@
+{
+  "schema_version": 1,
+  "convocatoria": "li-2026",
+  "generated_by": "tools/qa/prediccion_2027.py",
+  "reviewed": "2026-12-21",
+  "official": false,
+  "note": "Estimación no oficial de OpoTAI a partir de los exámenes oficiales de 2015 a 2025 (2125 preguntas). probability_2027.value es la probabilidad de que salga al menos una pregunta del tema en la 1.ª parte (modelo de Poisson con las preguntas esperadas); level: alta ≥ 3 preguntas esperadas, media ≥ 1,5, baja < 1,5. study_priority: 5 = máxima. Método y límites en docs/datos/prediccion-2027.md.",
+  "method": {
+    "year_weight": {
+      "2015": 1.0,
+      "2016": 1.0,
+      "2018": 1.0,
+      "2019": 1.0,
+      "2021": 1.5,
+      "2023": 3.0,
+      "2024": 3.0,
+      "2025": 3.0
+    },
+    "access_weight": {
+      "libre": 1.0,
+      "promocion_interna": 0.5
+    },
+    "part1_questions": 80,
+    "case_questions": 20,
+    "case_block_ii_hypothesis": 5,
+    "ampliado_factor": 1.25,
+    "new_topic_min": 3.0,
+    "effort": "minutos de lectura del tema en data/teoria/index.json"
+  },
+  "topics": [
+    {
+      "topic": "I.1",
+      "block": "I",
+      "title": "La Constitución Española de 1978. Derechos y deberes fundamentales. Su garantía y suspensión. La Corona: funciones constitucionales del Rey.",
+      "official_questions": {
+        "total": 26,
+        "recent_2023_2025": 9,
+        "by_year": {
+          "2015": 4,
+          "2016": 6,
+          "2018": 2,
+          "2019": 2,
+          "2021": 3,
+          "2023": 2,
+          "2024": 3,
+          "2025": 4
+        }
+      },
+      "exam_share_pct": 1.5,
+      "expected_questions_2027": {
+        "part1": 1.54,
+        "case_ii_iii": 0.0,
+        "case_ii_iv": 0.0,
+        "exercise": 1.54
+      },
+      "probability_2027": {
+        "level": "media",
+        "value": 0.787
+      },
+      "change_2026": null,
+      "change_note": null,
+      "effort_minutes": 42,
+      "yield_per_hour": 2.207,
+      "study_priority": 1,
+      "yield_rank": 29,
+      "justification": "≈1,5 preguntas esperadas en el ejercicio (1,5 %); 2,21 por hora de lectura; 9 de sus 26 preguntas oficiales son de 2023-2025."
+    },
+    {
+      "topic": "I.2",
+      "block": "I",
+      "title": "Las Cortes Generales: atribuciones del Congreso de los Diputados y del Senado. El Tribunal Constitucional: composición y atribuciones. El Defensor del Pueblo.",
+      "official_questions": {
+        "total": 23,
+        "recent_2023_2025": 12,
+        "by_year": {
+          "2015": 1,
+          "2016": 2,
+          "2018": 3,
+          "2019": 3,
+          "2021": 2,
+          "2023": 3,
+          "2024": 4,
+          "2025": 5
+        }
+      },
+      "exam_share_pct": 1.7,
+      "expected_questions_2027": {
+        "part1": 1.67,
+        "case_ii_iii": 0.0,
+        "case_ii_iv": 0.0,
+        "exercise": 1.67
+      },
+      "probability_2027": {
+        "level": "media",
+        "value": 0.812
+      },
+      "change_2026": null,
+      "change_note": null,
+      "effort_minutes": 37,
+      "yield_per_hour": 2.707,
+      "study_priority": 2,
+      "yield_rank": 24,
+      "justification": "≈1,7 preguntas esperadas en el ejercicio (1,7 %); 2,71 por hora de lectura; 12 de sus 23 preguntas oficiales son de 2023-2025."
+    },
+    {
+      "topic": "I.3",
+      "block": "I",
+      "title": "El Gobierno: composición, nombramiento y cese. Las funciones del Gobierno. Relaciones entre el Gobierno y las Cortes Generales.",
+      "official_questions": {
+        "total": 20,
+        "recent_2023_2025": 7,
+        "by_year": {
+          "2015": 3,
+          "2016": 0,
+          "2018": 3,
+          "2019": 4,
+          "2021": 3,
+          "2023": 1,
+          "2024": 2,
+          "2025": 4
+        }
+      },
+      "exam_share_pct": 1.2,
+      "expected_questions_2027": {
+        "part1": 1.21,
+        "case_ii_iii": 0.0,
+        "case_ii_iv": 0.0,
+        "exercise": 1.21
+      },
+      "probability_2027": {
+        "level": "baja",
+        "value": 0.703
+      },
+      "change_2026": null,
+      "change_note": null,
+      "effort_minutes": 30,
+      "yield_per_hour": 2.427,
+      "study_priority": 1,
+      "yield_rank": 26,
+      "justification": "≈1,2 preguntas esperadas en el ejercicio (1,2 %); 2,43 por hora de lectura; 7 de sus 20 preguntas oficiales son de 2023-2025."
+    },
+    {
+      "topic": "I.4",
+      "block": "I",
+      "title": "El texto refundido del Estatuto Básico del Empleado Público y demás normativa de aplicación: derechos y deberes, formas de provisión de puestos, promoción interna y carrera profesional; situaciones administrativas, incompatibilidades y régimen sancionador. La Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno. La Agenda 2030 y los Objetivos de Desarrollo Sostenible.",
+      "official_questions": {
+        "total": 32,
+        "recent_2023_2025": 15,
+        "by_year": {
+          "2015": 0,
+          "2016": 3,
+          "2018": 5,
+          "2019": 5,
+          "2021": 4,
+          "2023": 5,
+          "2024": 3,
+          "2025": 7
+        }
+      },
+      "exam_share_pct": 2.0,
+      "expected_questions_2027": {
+        "part1": 2.04,
+        "case_ii_iii": 0.0,
+        "case_ii_iv": 0.0,
+        "exercise": 2.04
+      },
+      "probability_2027": {
+        "level": "media",
+        "value": 0.87
+      },
+      "change_2026": null,
+      "change_note": null,
+      "effort_minutes": 49,
+      "yield_per_hour": 2.501,
+      "study_priority": 2,
+      "yield_rank": 25,
+      "justification": "≈2,0 preguntas esperadas en el ejercicio (2,0 %); 2,50 por hora de lectura; 15 de sus 32 preguntas oficiales son de 2023-2025."
+    },
+    {
+      "topic": "I.5",
+      "block": "I",
+      "title": "Políticas de igualdad y contra la violencia de género. Políticas de igualdad de trato y no discriminación de las personas LGTBI. Discapacidad y dependencia: régimen jurídico.",
+      "official_questions": {
+        "total": 28,
+        "recent_2023_2025": 14,
+        "by_year": {
+          "2015": 2,
+          "2016": 2,
+          "2018": 2,
+          "2019": 3,
+          "2021": 5,
+          "2023": 4,
+          "2024": 2,
+          "2025": 8
+        }
+      },
+      "exam_share_pct": 1.8,
+      "expected_questions_2027": {
+        "part1": 1.85,
+        "case_ii_iii": 0.0,
+        "case_ii_iv": 0.0,
+        "exercise": 1.85
+      },
+      "probability_2027": {
+        "level": "media",
+        "value": 0.842
+      },
+      "change_2026": null,
+      "change_note": null,
+      "effort_minutes": 75,
+      "yield_per_hour": 1.478,
+      "study_priority": 1,
+      "yield_rank": 34,
+      "justification": "≈1,8 preguntas esperadas en el ejercicio (1,8 %); 1,48 por hora de lectura; 14 de sus 28 preguntas oficiales son de 2023-2025."
+    },
+    {
+      "topic": "I.6",
+      "block": "I",
+      "title": "La sociedad de la información. Identidad y firma electrónica: régimen jurídico. El DNI electrónico. La Agenda Digital para España.",
+      "official_questions": {
+        "total": 39,
+        "recent_2023_2025": 17,
+        "by_year": {
+          "2015": 4,
+          "2016": 4,
+          "2018": 4,
+          "2019": 4,
+          "2021": 6,
+          "2023": 4,
+          "2024": 5,
+          "2025": 8
+        }
+      },
+      "exam_share_pct": 2.4,
+      "expected_questions_2027": {
+        "part1": 2.41,
+        "case_ii_iii": 0.0,
+        "case_ii_iv": 0.0,
+        "exercise": 2.41
+      },
+      "probability_2027": {
+        "level": "media",
+        "value": 0.91
+      },
+      "change_2026": null,
+      "change_note": null,
+      "effort_minutes": 47,
+      "yield_per_hour": 3.08,
+      "study_priority": 2,
+      "yield_rank": 22,
+      "justification": "≈2,4 preguntas esperadas en el ejercicio (2,4 %); 3,08 por hora de lectura; 17 de sus 39 preguntas oficiales son de 2023-2025."
+    },
+    {
+      "topic": "I.7",
+      "block": "I",
+      "title": "La protección de datos personales y su régimen jurídico: principios, derechos y obligaciones. Derechos digitales. Reglamento europeo de inteligencia artificial y su adaptación al ordenamiento jurídico español.",
+      "official_questions": {
+        "total": 32,
+        "recent_2023_2025": 13,
+        "by_year": {
+          "2015": 8,
+          "2016": 0,
+          "2018": 2,
+          "2019": 3,
+          "2021": 6,
+          "2023": 4,
+          "2024": 4,
+          "2025": 5
+        }
+      },
+      "exam_share_pct": 2.4,
+      "expected_questions_2027": {
+        "part1": 2.37,
+        "case_ii_iii": 0.0,
+        "case_ii_iv": 0.0,
+        "exercise": 2.37
+      },
+      "probability_2027": {
+        "level": "media",
+        "value": 0.907
+      },
+      "change_2026": "ampliado",
+      "change_note": "Añade «Reglamento europeo de inteligencia artificial y su adaptación al ordenamiento jurídico español».",
+      "effort_minutes": 60,
+      "yield_per_hour": 2.372,
+      "study_priority": 3,
+      "yield_rank": 27,
+      "justification": "≈2,4 preguntas esperadas en el ejercicio (2,4 %); 2,37 por hora de lectura; ampliado en 2026: lo nuevo suele preguntarse el primer año; 13 de sus 32 preguntas oficiales son de 2023-2025."
+    },
+    {
+      "topic": "I.8",
+      "block": "I",
+      "title": "Acceso electrónico de los ciudadanos a los servicios públicos y normativa de desarrollo. La gestión electrónica de los procedimientos administrativos: registros, notificaciones y uso de medios electrónicos. Esquema Nacional de Seguridad y de Interoperabilidad. Guías CCN-STIC 800. Normas técnicas de Interoperabilidad.",
+      "official_questions": {
+        "total": 38,
+        "recent_2023_2025": 18,
+        "by_year": {
+          "2015": 3,
+          "2016": 2,
+          "2018": 4,
+          "2019": 5,
+          "2021": 6,
+          "2023": 4,
+          "2024": 3,
+          "2025": 11
+        }
+      },
+      "exam_share_pct": 3.1,
+      "expected_questions_2027": {
+        "part1": 3.13,
+        "case_ii_iii": 0.0,
+        "case_ii_iv": 0.0,
+        "exercise": 3.13
+      },
+      "probability_2027": {
+        "level": "alta",
+        "value": 0.956
+      },
+      "change_2026": "ampliado",
+      "change_note": "Añade «Guías CCN-STIC 800».",
+      "effort_minutes": 85,
+      "yield_per_hour": 2.208,
+      "study_priority": 3,
+      "yield_rank": 28,
+      "justification": "≈3,1 preguntas esperadas en el ejercicio (3,1 %); 2,21 por hora de lectura; ampliado en 2026: lo nuevo suele preguntarse el primer año; 18 de sus 38 preguntas oficiales son de 2023-2025."
+    },
+    {
+      "topic": "I.9",
+      "block": "I",
+      "title": "Instrumentos para el acceso electrónico a las Administraciones públicas: sedes electrónicas, canales y puntos de acceso, identificación y autenticación. Infraestructuras y servicios comunes en materia de administración electrónica.",
+      "official_questions": {
+        "total": 25,
+        "recent_2023_2025": 10,
+        "by_year": {
+          "2015": 5,
+          "2016": 3,
+          "2018": 2,
+          "2019": 3,
+          "2021": 2,
+          "2023": 2,
+          "2024": 3,
+          "2025": 5
+        }
+      },
+      "exam_share_pct": 1.5,
+      "expected_questions_2027": {
+        "part1": 1.52,
+        "case_ii_iii": 0.0,
+        "case_ii_iv": 0.0,
+        "exercise": 1.52
+      },
+      "probability_2027": {
+        "level": "media",
+        "value": 0.78
+      },
+      "change_2026": null,
+      "change_note": null,
+      "effort_minutes": 43,
+      "yield_per_hour": 2.115,
+      "study_priority": 1,
+      "yield_rank": 31,
+      "justification": "≈1,5 preguntas esperadas en el ejercicio (1,5 %); 2,11 por hora de lectura; 10 de sus 25 preguntas oficiales son de 2023-2025."
+    },
+    {
+      "topic": "II.1",
+      "block": "II",
+      "title": "Informática básica. Representación y comunicación de la información: elementos constitutivos de un sistema de información. Características y funciones. Arquitectura de ordenadores. Componentes internos de los equipos microinformáticos.",
+      "official_questions": {
+        "total": 46,
+        "recent_2023_2025": 14,
+        "by_year": {
+          "2015": 9,
+          "2016": 7,
+          "2018": 7,
+          "2019": 5,
+          "2021": 4,
+          "2023": 4,
+          "2024": 6,
+          "2025": 4
+        }
+      },
+      "exam_share_pct": 3.0,
+      "expected_questions_2027": {
+        "part1": 2.35,
+        "case_ii_iii": 0.66,
+        "case_ii_iv": 0.66,
+        "exercise": 3.01
+      },
+      "probability_2027": {
+        "level": "media",
+        "value": 0.905
+      },
+      "change_2026": null,
+      "change_note": null,
+      "effort_minutes": 35,
+      "yield_per_hour": 5.154,
+      "study_priority": 4,
+      "yield_rank": 13,
+      "justification": "≈3,0 preguntas esperadas en el ejercicio (3,0 %); 5,15 por hora de lectura; 14 de sus 46 preguntas oficiales son de 2023-2025."
+    },
+    {
+      "topic": "II.2",
+      "block": "II",
+      "title": "Periféricos: conectividad y administración. Elementos de impresión. Elementos de almacenamiento. Elementos de visualización y digitalización. Elementos de videoconferencia.",
+      "official_questions": {
+        "total": 50,
+        "recent_2023_2025": 16,
+        "by_year": {
+          "2015": 9,
+          "2016": 7,
+          "2018": 6,
+          "2019": 5,
+          "2021": 7,
+          "2023": 4,
+          "2024": 5,
+          "2025": 7
+        }
+      },
+      "exam_share_pct": 4.5,
+      "expected_questions_2027": {
+        "part1": 3.51,
+        "case_ii_iii": 0.98,
+        "case_ii_iv": 0.98,
+        "exercise": 4.49
+      },
+      "probability_2027": {
+        "level": "alta",
+        "value": 0.97
+      },
+      "change_2026": "ampliado",
+      "change_note": "Añade «Elementos de videoconferencia».",
+      "effort_minutes": 40,
+      "yield_per_hour": 6.74,
+      "study_priority": 5,
+      "yield_rank": 6,
+      "justification": "≈4,5 preguntas esperadas en el ejercicio (4,5 %); 6,74 por hora de lectura; ampliado en 2026: lo nuevo suele preguntarse el primer año; 16 de sus 50 preguntas oficiales son de 2023-2025."
+    },
+    {
+      "topic": "II.3",
+      "block": "II",
+      "title": "Tipos abstractos y estructuras de datos. Organizaciones de ficheros. Algoritmos. Formatos de información y ficheros.",
+      "official_questions": {
+        "total": 61,
+        "recent_2023_2025": 24,
+        "by_year": {
+          "2015": 7,
+          "2016": 7,
+          "2018": 10,
+          "2019": 7,
+          "2021": 6,
+          "2023": 6,
+          "2024": 5,
+          "2025": 13
+        }
+      },
+      "exam_share_pct": 4.0,
+      "expected_questions_2027": {
+        "part1": 3.12,
+        "case_ii_iii": 0.88,
+        "case_ii_iv": 0.88,
+        "exercise": 4.0
+      },
+      "probability_2027": {
+        "level": "alta",
+        "value": 0.956
+      },
+      "change_2026": null,
+      "change_note": null,
+      "effort_minutes": 32,
+      "yield_per_hour": 7.5,
+      "study_priority": 5,
+      "yield_rank": 5,
+      "justification": "≈4,0 preguntas esperadas en el ejercicio (4,0 %); 7,50 por hora de lectura; 24 de sus 61 preguntas oficiales son de 2023-2025."
+    },
+    {
+      "topic": "II.4",
+      "block": "II",
+      "title": "Sistemas operativos. Características y elementos constitutivos. Sistemas Windows. Sistemas Unix y Linux. Sistemas operativos para dispositivos móviles.",
+      "official_questions": {
+        "total": 77,
+        "recent_2023_2025": 24,
+        "by_year": {
+          "2015": 18,
+          "2016": 8,
+          "2018": 11,
+          "2019": 11,
+          "2021": 5,
+          "2023": 7,
+          "2024": 6,
+          "2025": 11
+        }
+      },
+      "exam_share_pct": 5.2,
+      "expected_questions_2027": {
+        "part1": 4.05,
+        "case_ii_iii": 1.13,
+        "case_ii_iv": 1.13,
+        "exercise": 5.18
+      },
+      "probability_2027": {
+        "level": "alta",
+        "value": 0.983
+      },
+      "change_2026": null,
+      "change_note": null,
+      "effort_minutes": 61,
+      "yield_per_hour": 5.1,
+      "study_priority": 5,
+      "yield_rank": 14,
+      "justification": "≈5,2 preguntas esperadas en el ejercicio (5,2 %); 5,10 por hora de lectura; 24 de sus 77 preguntas oficiales son de 2023-2025."
+    },
+    {
+      "topic": "II.5",
+      "block": "II",
+      "title": "Sistemas de gestión de bases de datos relacionales, orientados a objetos y NoSQL: características y componentes.",
+      "official_questions": {
+        "total": 30,
+        "recent_2023_2025": 15,
+        "by_year": {
+          "2015": 4,
+          "2016": 2,
+          "2018": 4,
+          "2019": 3,
+          "2021": 2,
+          "2023": 6,
+          "2024": 3,
+          "2025": 6
+        }
+      },
+      "exam_share_pct": 2.5,
+      "expected_questions_2027": {
+        "part1": 1.96,
+        "case_ii_iii": 0.55,
+        "case_ii_iv": 0.55,
+        "exercise": 2.51
+      },
+      "probability_2027": {
+        "level": "media",
+        "value": 0.859
+      },
+      "change_2026": null,
+      "change_note": null,
+      "effort_minutes": 79,
+      "yield_per_hour": 1.907,
+      "study_priority": 2,
+      "yield_rank": 32,
+      "justification": "≈2,5 preguntas esperadas en el ejercicio (2,5 %); 1,91 por hora de lectura; 15 de sus 30 preguntas oficiales son de 2023-2025."
+    },
+    {
+      "topic": "II.6",
+      "block": "II",
+      "title": "Fundamentos de inteligencia artificial, tecnologías asociadas y áreas de aplicación. Uso responsable y riesgos. Inteligencia de negocio y cuadros de mando. OLTP y OLAP.",
+      "official_questions": {
+        "total": 1,
+        "recent_2023_2025": 0,
+        "by_year": {
+          "2015": 0,
+          "2016": 0,
+          "2018": 0,
+          "2019": 0,
+          "2021": 1,
+          "2023": 0,
+          "2024": 0,
+          "2025": 0
+        }
+      },
+      "exam_share_pct": 3.7,
+      "expected_questions_2027": {
+        "part1": 2.86,
+        "case_ii_iii": 0.8,
+        "case_ii_iv": 0.8,
+        "exercise": 3.66
+      },
+      "probability_2027": {
+        "level": "media",
+        "value": 0.943
+      },
+      "change_2026": "nuevo",
+      "change_note": "Tema nuevo: fundamentos de IA, uso responsable y riesgos, inteligencia de negocio, cuadros de mando, OLTP y OLAP.",
+      "effort_minutes": 49,
+      "yield_per_hour": 4.481,
+      "study_priority": 5,
+      "yield_rank": 17,
+      "justification": "≈3,7 preguntas esperadas en el ejercicio (3,7 %); 4,48 por hora de lectura; tema nuevo en 2026 (una sola pregunta antigua reclasificada): se le supone al menos la media de su bloque."
+    },
+    {
+      "topic": "III.1",
+      "block": "III",
+      "title": "Modelado de datos, metodologías y reglas. Entidades, atributos y relaciones. Diseño de bases de datos. Diseño lógico y físico. El modelo lógico relacional. Normalización.",
+      "official_questions": {
+        "total": 77,
+        "recent_2023_2025": 21,
+        "by_year": {
+          "2015": 20,
+          "2016": 6,
+          "2018": 9,
+          "2019": 13,
+          "2021": 8,
+          "2023": 3,
+          "2024": 9,
+          "2025": 9
+        }
+      },
+      "exam_share_pct": 3.0,
+      "expected_questions_2027": {
+        "part1": 2.67,
+        "case_ii_iii": 0.62,
+        "case_ii_iv": 0.0,
+        "exercise": 2.98
+      },
+      "probability_2027": {
+        "level": "media",
+        "value": 0.931
+      },
+      "change_2026": null,
+      "change_note": null,
+      "effort_minutes": 41,
+      "yield_per_hour": 4.355,
+      "study_priority": 3,
+      "yield_rank": 19,
+      "justification": "≈3,0 preguntas esperadas en el ejercicio (3,0 %); 4,36 por hora de lectura; 21 de sus 77 preguntas oficiales son de 2023-2025."
+    },
+    {
+      "topic": "III.2",
+      "block": "III",
+      "title": "Lenguajes de programación. Representación de tipos de datos. Operadores. Instrucciones condicionales. Bucles y recursividad. Procedimientos, funciones y parámetros. Vectores y registros. Estructura de un programa.",
+      "official_questions": {
+        "total": 61,
+        "recent_2023_2025": 13,
+        "by_year": {
+          "2015": 19,
+          "2016": 8,
+          "2018": 9,
+          "2019": 5,
+          "2021": 7,
+          "2023": 4,
+          "2024": 4,
+          "2025": 5
+        }
+      },
+      "exam_share_pct": 2.1,
+      "expected_questions_2027": {
+        "part1": 1.86,
+        "case_ii_iii": 0.44,
+        "case_ii_iv": 0.0,
+        "exercise": 2.08
+      },
+      "probability_2027": {
+        "level": "media",
+        "value": 0.845
+      },
+      "change_2026": null,
+      "change_note": null,
+      "effort_minutes": 35,
+      "yield_per_hour": 3.568,
+      "study_priority": 2,
+      "yield_rank": 20,
+      "justification": "≈2,1 preguntas esperadas en el ejercicio (2,1 %); 3,57 por hora de lectura; 13 de sus 61 preguntas oficiales son de 2023-2025."
+    },
+    {
+      "topic": "III.3",
+      "block": "III",
+      "title": "Lenguajes de interrogación de bases de datos. Estándar ANSI SQL. Procedimientos almacenados. Eventos y disparadores.",
+      "official_questions": {
+        "total": 117,
+        "recent_2023_2025": 43,
+        "by_year": {
+          "2015": 23,
+          "2016": 14,
+          "2018": 13,
+          "2019": 14,
+          "2021": 10,
+          "2023": 9,
+          "2024": 12,
+          "2025": 22
+        }
+      },
+      "exam_share_pct": 4.1,
+      "expected_questions_2027": {
+        "part1": 3.05,
+        "case_ii_iii": 2.12,
+        "case_ii_iv": 0.0,
+        "exercise": 4.11
+      },
+      "probability_2027": {
+        "level": "alta",
+        "value": 0.953
+      },
+      "change_2026": null,
+      "change_note": null,
+      "effort_minutes": 32,
+      "yield_per_hour": 7.7,
+      "study_priority": 5,
+      "yield_rank": 4,
+      "justification": "≈4,1 preguntas esperadas en el ejercicio (4,1 %); 7,70 por hora de lectura; 43 de sus 117 preguntas oficiales son de 2023-2025."
+    },
+    {
+      "topic": "III.4",
+      "block": "III",
+      "title": "Diseño y programación orientada a objetos. Elementos y componentes software: objetos, clases, herencia, métodos, sobrecarga. Ventajas e inconvenientes. Patrones de diseño y lenguaje de modelado unificado (UML).",
+      "official_questions": {
+        "total": 80,
+        "recent_2023_2025": 29,
+        "by_year": {
+          "2015": 13,
+          "2016": 7,
+          "2018": 11,
+          "2019": 11,
+          "2021": 9,
+          "2023": 13,
+          "2024": 7,
+          "2025": 9
+        }
+      },
+      "exam_share_pct": 3.3,
+      "expected_questions_2027": {
+        "part1": 2.69,
+        "case_ii_iii": 1.16,
+        "case_ii_iv": 0.0,
+        "exercise": 3.27
+      },
+      "probability_2027": {
+        "level": "media",
+        "value": 0.932
+      },
+      "change_2026": null,
+      "change_note": null,
+      "effort_minutes": 30,
+      "yield_per_hour": 6.539,
+      "study_priority": 4,
+      "yield_rank": 7,
+      "justification": "≈3,3 preguntas esperadas en el ejercicio (3,3 %); 6,54 por hora de lectura; 29 de sus 80 preguntas oficiales son de 2023-2025."
+    },
+    {
+      "topic": "III.5",
+      "block": "III",
+      "title": "Arquitectura Java EE/Jakarta EE y plataforma.NET: componentes, persistencia y seguridad. Características, elementos, lenguajes y funciones en ambos entornos. Desarrollo de interfaces.",
+      "official_questions": {
+        "total": 108,
+        "recent_2023_2025": 45,
+        "by_year": {
+          "2015": 15,
+          "2016": 20,
+          "2018": 5,
+          "2019": 15,
+          "2021": 8,
+          "2023": 13,
+          "2024": 13,
+          "2025": 19
+        }
+      },
+      "exam_share_pct": 3.8,
+      "expected_questions_2027": {
+        "part1": 2.49,
+        "case_ii_iii": 2.63,
+        "case_ii_iv": 0.0,
+        "exercise": 3.8
+      },
+      "probability_2027": {
+        "level": "media",
+        "value": 0.917
+      },
+      "change_2026": null,
+      "change_note": null,
+      "effort_minutes": 27,
+      "yield_per_hour": 8.45,
+      "study_priority": 5,
+      "yield_rank": 3,
+      "justification": "≈3,8 preguntas esperadas en el ejercicio (3,8 %); 8,45 por hora de lectura; 45 de sus 108 preguntas oficiales son de 2023-2025."
+    },
+    {
+      "topic": "III.6",
+      "block": "III",
+      "title": "Arquitectura de sistemas cliente/servidor y multicapas: componentes y operación. Arquitecturas de servicios web y protocolos asociados.",
+      "official_questions": {
+        "total": 53,
+        "recent_2023_2025": 27,
+        "by_year": {
+          "2015": 9,
+          "2016": 3,
+          "2018": 4,
+          "2019": 7,
+          "2021": 3,
+          "2023": 6,
+          "2024": 9,
+          "2025": 12
+        }
+      },
+      "exam_share_pct": 2.4,
+      "expected_questions_2027": {
+        "part1": 1.78,
+        "case_ii_iii": 1.14,
+        "case_ii_iv": 0.0,
+        "exercise": 2.35
+      },
+      "probability_2027": {
+        "level": "media",
+        "value": 0.832
+      },
+      "change_2026": null,
+      "change_note": null,
+      "effort_minutes": 26,
+      "yield_per_hour": 5.424,
+      "study_priority": 3,
+      "yield_rank": 12,
+      "justification": "≈2,4 preguntas esperadas en el ejercicio (2,4 %); 5,42 por hora de lectura; 27 de sus 53 preguntas oficiales son de 2023-2025."
+    },
+    {
+      "topic": "III.7",
+      "block": "III",
+      "title": "Aplicaciones web. Desarrollo web front-end y en servidor, multiplataforma y multidispositivo. Lenguajes: HTML, XML y sus derivaciones. Navegadores y lenguajes de programación web. Lenguajes de script.",
+      "official_questions": {
+        "total": 161,
+        "recent_2023_2025": 43,
+        "by_year": {
+          "2015": 22,
+          "2016": 29,
+          "2018": 23,
+          "2019": 22,
+          "2021": 22,
+          "2023": 14,
+          "2024": 10,
+          "2025": 19
+        }
+      },
+      "exam_share_pct": 4.6,
+      "expected_questions_2027": {
+        "part1": 2.82,
+        "case_ii_iii": 3.54,
+        "case_ii_iv": 0.0,
+        "exercise": 4.59
+      },
+      "probability_2027": {
+        "level": "media",
+        "value": 0.94
+      },
+      "change_2026": null,
+      "change_note": null,
+      "effort_minutes": 31,
+      "yield_per_hour": 8.876,
+      "study_priority": 5,
+      "yield_rank": 2,
+      "justification": "≈4,6 preguntas esperadas en el ejercicio (4,6 %); 8,88 por hora de lectura; 43 de sus 161 preguntas oficiales son de 2023-2025."
+    },
+    {
+      "topic": "III.8",
+      "block": "III",
+      "title": "Accesibilidad, diseño universal y usabilidad. Acceso y usabilidad de las tecnologías, productos y servicios relacionados con la sociedad de la información. Confidencialidad y disponibilidad de la información en puestos de usuario final. Conceptos de seguridad en el desarrollo de los sistemas.",
+      "official_questions": {
+        "total": 64,
+        "recent_2023_2025": 32,
+        "by_year": {
+          "2015": 10,
+          "2016": 4,
+          "2018": 9,
+          "2019": 3,
+          "2021": 6,
+          "2023": 9,
+          "2024": 10,
+          "2025": 13
+        }
+      },
+      "exam_share_pct": 2.8,
+      "expected_questions_2027": {
+        "part1": 2.11,
+        "case_ii_iii": 1.42,
+        "case_ii_iv": 0.0,
+        "exercise": 2.82
+      },
+      "probability_2027": {
+        "level": "media",
+        "value": 0.879
+      },
+      "change_2026": null,
+      "change_note": null,
+      "effort_minutes": 36,
+      "yield_per_hour": 4.702,
+      "study_priority": 3,
+      "yield_rank": 15,
+      "justification": "≈2,8 preguntas esperadas en el ejercicio (2,8 %); 4,70 por hora de lectura; 32 de sus 64 preguntas oficiales son de 2023-2025."
+    },
+    {
+      "topic": "III.9",
+      "block": "III",
+      "title": "Repositorios: estructura y actualización. Generación de código y documentación. Metodologías de desarrollo de aplicaciones: enfoques clásicos y ágiles. Modelos de integración continua: herramientas y aplicaciones. Pruebas. Programas para control de versiones. Plataformas de desarrollo colaborativo de software.",
+      "official_questions": {
+        "total": 74,
+        "recent_2023_2025": 38,
+        "by_year": {
+          "2015": 6,
+          "2016": 6,
+          "2018": 9,
+          "2019": 7,
+          "2021": 8,
+          "2023": 9,
+          "2024": 10,
+          "2025": 19
+        }
+      },
+      "exam_share_pct": 3.8,
+      "expected_questions_2027": {
+        "part1": 2.78,
+        "case_ii_iii": 1.94,
+        "case_ii_iv": 0.0,
+        "exercise": 3.75
+      },
+      "probability_2027": {
+        "level": "media",
+        "value": 0.938
+      },
+      "change_2026": "ampliado",
+      "change_note": "«Metodologías de desarrollo» pasa a «Metodologías de desarrollo de aplicaciones: enfoques clásicos y ágiles. Modelos de integración continua: herramientas y aplicaciones».",
+      "effort_minutes": 38,
+      "yield_per_hour": 5.925,
+      "study_priority": 4,
+      "yield_rank": 10,
+      "justification": "≈3,8 preguntas esperadas en el ejercicio (3,8 %); 5,93 por hora de lectura; ampliado en 2026: lo nuevo suele preguntarse el primer año; 38 de sus 74 preguntas oficiales son de 2023-2025."
+    },
+    {
+      "topic": "IV.1",
+      "block": "IV",
+      "title": "Administración del sistema operativo y software de base. Actualización, mantenimiento y reparación del sistema operativo.",
+      "official_questions": {
+        "total": 125,
+        "recent_2023_2025": 22,
+        "by_year": {
+          "2015": 18,
+          "2016": 27,
+          "2018": 28,
+          "2019": 21,
+          "2021": 9,
+          "2023": 1,
+          "2024": 4,
+          "2025": 17
+        }
+      },
+      "exam_share_pct": 2.7,
+      "expected_questions_2027": {
+        "part1": 1.51,
+        "case_ii_iii": 0.0,
+        "case_ii_iv": 2.43,
+        "exercise": 2.73
+      },
+      "probability_2027": {
+        "level": "media",
+        "value": 0.779
+      },
+      "change_2026": null,
+      "change_note": null,
+      "effort_minutes": 53,
+      "yield_per_hour": 3.086,
+      "study_priority": 2,
+      "yield_rank": 21,
+      "justification": "≈2,7 preguntas esperadas en el ejercicio (2,7 %); 3,09 por hora de lectura; 22 de sus 125 preguntas oficiales son de 2023-2025."
+    },
+    {
+      "topic": "IV.2",
+      "block": "IV",
+      "title": "Administración de bases de datos. Sistemas de almacenamiento y su virtualización. Políticas, sistemas y procedimientos de backup y su recuperación. Backup de sistemas físicos y virtuales. Virtualización de sistemas y virtualización de puestos de usuario.",
+      "official_questions": {
+        "total": 81,
+        "recent_2023_2025": 30,
+        "by_year": {
+          "2015": 12,
+          "2016": 5,
+          "2018": 12,
+          "2019": 12,
+          "2021": 10,
+          "2023": 8,
+          "2024": 7,
+          "2025": 15
+        }
+      },
+      "exam_share_pct": 2.9,
+      "expected_questions_2027": {
+        "part1": 1.94,
+        "case_ii_iii": 0.0,
+        "case_ii_iv": 1.83,
+        "exercise": 2.86
+      },
+      "probability_2027": {
+        "level": "media",
+        "value": 0.857
+      },
+      "change_2026": null,
+      "change_note": null,
+      "effort_minutes": 39,
+      "yield_per_hour": 4.396,
+      "study_priority": 3,
+      "yield_rank": 18,
+      "justification": "≈2,9 preguntas esperadas en el ejercicio (2,9 %); 4,40 por hora de lectura; 30 de sus 81 preguntas oficiales son de 2023-2025."
+    },
+    {
+      "topic": "IV.3",
+      "block": "IV",
+      "title": "Administración de servidores de correo electrónico y sus protocolos. Administración de contenedores y microservicios. Cloud Computing. IaaS, PaaS, SaaS. Nubes privadas, públicas e híbridas.",
+      "official_questions": {
+        "total": 70,
+        "recent_2023_2025": 29,
+        "by_year": {
+          "2015": 10,
+          "2016": 7,
+          "2018": 5,
+          "2019": 12,
+          "2021": 7,
+          "2023": 8,
+          "2024": 8,
+          "2025": 13
+        }
+      },
+      "exam_share_pct": 3.3,
+      "expected_questions_2027": {
+        "part1": 2.62,
+        "case_ii_iii": 0.0,
+        "case_ii_iv": 1.3,
+        "exercise": 3.27
+      },
+      "probability_2027": {
+        "level": "media",
+        "value": 0.927
+      },
+      "change_2026": "ampliado",
+      "change_note": "Añade «Cloud Computing. IaaS, PaaS, SaaS. Nubes privadas, públicas e híbridas» (y corrige «correo electrónico sus protocolos»).",
+      "effort_minutes": 43,
+      "yield_per_hour": 4.564,
+      "study_priority": 4,
+      "yield_rank": 16,
+      "justification": "≈3,3 preguntas esperadas en el ejercicio (3,3 %); 4,56 por hora de lectura; ampliado en 2026: lo nuevo suele preguntarse el primer año; 29 de sus 70 preguntas oficiales son de 2023-2025."
+    },
+    {
+      "topic": "IV.4",
+      "block": "IV",
+      "title": "Administración de redes de área local. Gestión de usuarios. Gestión de dispositivos. Monitorización y control de tráfico.",
+      "official_questions": {
+        "total": 95,
+        "recent_2023_2025": 47,
+        "by_year": {
+          "2015": 15,
+          "2016": 6,
+          "2018": 8,
+          "2019": 9,
+          "2021": 10,
+          "2023": 16,
+          "2024": 11,
+          "2025": 20
+        }
+      },
+      "exam_share_pct": 3.2,
+      "expected_questions_2027": {
+        "part1": 1.56,
+        "case_ii_iii": 0.0,
+        "case_ii_iv": 3.19,
+        "exercise": 3.16
+      },
+      "probability_2027": {
+        "level": "media",
+        "value": 0.79
+      },
+      "change_2026": null,
+      "change_note": null,
+      "effort_minutes": 29,
+      "yield_per_hour": 6.53,
+      "study_priority": 4,
+      "yield_rank": 8,
+      "justification": "≈3,2 preguntas esperadas en el ejercicio (3,2 %); 6,53 por hora de lectura; 47 de sus 95 preguntas oficiales son de 2023-2025."
+    },
+    {
+      "topic": "IV.5",
+      "block": "IV",
+      "title": "Conceptos de seguridad de los sistemas de información. Seguridad física. Seguridad lógica. Amenazas y vulnerabilidades. Técnicas criptográficas y protocolos seguros. Mecanismos de firma digital. Infraestructura física de un CPD: acondicionamiento y equipamiento. Sistemas de gestión de incidencias. Control remoto de puestos de usuario.",
+      "official_questions": {
+        "total": 89,
+        "recent_2023_2025": 33,
+        "by_year": {
+          "2015": 18,
+          "2016": 11,
+          "2018": 10,
+          "2019": 8,
+          "2021": 9,
+          "2023": 6,
+          "2024": 14,
+          "2025": 13
+        }
+      },
+      "exam_share_pct": 3.6,
+      "expected_questions_2027": {
+        "part1": 2.91,
+        "case_ii_iii": 0.0,
+        "case_ii_iv": 1.28,
+        "exercise": 3.55
+      },
+      "probability_2027": {
+        "level": "media",
+        "value": 0.946
+      },
+      "change_2026": null,
+      "change_note": null,
+      "effort_minutes": 38,
+      "yield_per_hour": 5.607,
+      "study_priority": 4,
+      "yield_rank": 11,
+      "justification": "≈3,6 preguntas esperadas en el ejercicio (3,6 %); 5,61 por hora de lectura; 33 de sus 89 preguntas oficiales son de 2023-2025."
+    },
+    {
+      "topic": "IV.6",
+      "block": "IV",
+      "title": "Comunicaciones. Medios de transmisión. Modos de comunicación. Equipos terminales y equipos de interconexión y conmutación. Redes de comunicaciones. Redes de conmutación y redes de difusión. Comunicaciones móviles e inalámbricas.",
+      "official_questions": {
+        "total": 60,
+        "recent_2023_2025": 21,
+        "by_year": {
+          "2015": 12,
+          "2016": 8,
+          "2018": 6,
+          "2019": 7,
+          "2021": 6,
+          "2023": 6,
+          "2024": 7,
+          "2025": 8
+        }
+      },
+      "exam_share_pct": 2.6,
+      "expected_questions_2027": {
+        "part1": 2.35,
+        "case_ii_iii": 0.0,
+        "case_ii_iv": 0.5,
+        "exercise": 2.6
+      },
+      "probability_2027": {
+        "level": "media",
+        "value": 0.905
+      },
+      "change_2026": null,
+      "change_note": null,
+      "effort_minutes": 25,
+      "yield_per_hour": 6.248,
+      "study_priority": 3,
+      "yield_rank": 9,
+      "justification": "≈2,6 preguntas esperadas en el ejercicio (2,6 %); 6,25 por hora de lectura; 21 de sus 60 preguntas oficiales son de 2023-2025."
+    },
+    {
+      "topic": "IV.7",
+      "block": "IV",
+      "title": "El modelo TCP/IP y el modelo de referencia de interconexión de sistemas abiertos (OSI) de ISO. Protocolos TCP/IP.",
+      "official_questions": {
+        "total": 126,
+        "recent_2023_2025": 42,
+        "by_year": {
+          "2015": 26,
+          "2016": 18,
+          "2018": 14,
+          "2019": 14,
+          "2021": 12,
+          "2023": 11,
+          "2024": 14,
+          "2025": 17
+        }
+      },
+      "exam_share_pct": 4.5,
+      "expected_questions_2027": {
+        "part1": 3.45,
+        "case_ii_iii": 0.0,
+        "case_ii_iv": 2.02,
+        "exercise": 4.46
+      },
+      "probability_2027": {
+        "level": "alta",
+        "value": 0.968
+      },
+      "change_2026": null,
+      "change_note": null,
+      "effort_minutes": 26,
+      "yield_per_hour": 10.282,
+      "study_priority": 5,
+      "yield_rank": 1,
+      "justification": "≈4,5 preguntas esperadas en el ejercicio (4,5 %); 10,28 por hora de lectura; 42 de sus 126 preguntas oficiales son de 2023-2025."
+    },
+    {
+      "topic": "IV.8",
+      "block": "IV",
+      "title": "Internet: arquitectura de red. Origen, evolución y estado actual. Principales servicios. Protocolos HTTP, HTTPS y SSL/TLS.",
+      "official_questions": {
+        "total": 54,
+        "recent_2023_2025": 20,
+        "by_year": {
+          "2015": 14,
+          "2016": 4,
+          "2018": 6,
+          "2019": 6,
+          "2021": 4,
+          "2023": 7,
+          "2024": 7,
+          "2025": 6
+        }
+      },
+      "exam_share_pct": 2.1,
+      "expected_questions_2027": {
+        "part1": 1.8,
+        "case_ii_iii": 0.0,
+        "case_ii_iv": 0.66,
+        "exercise": 2.13
+      },
+      "probability_2027": {
+        "level": "media",
+        "value": 0.835
+      },
+      "change_2026": null,
+      "change_note": null,
+      "effort_minutes": 77,
+      "yield_per_hour": 1.659,
+      "study_priority": 1,
+      "yield_rank": 33,
+      "justification": "≈2,1 preguntas esperadas en el ejercicio (2,1 %); 1,66 por hora de lectura; 20 de sus 54 preguntas oficiales son de 2023-2025."
+    },
+    {
+      "topic": "IV.9",
+      "block": "IV",
+      "title": "Seguridad y protección en redes de comunicaciones. Seguridad perimetral. Acceso remoto seguro a redes. Redes privadas virtuales (VPN). Seguridad en el puesto del usuario.",
+      "official_questions": {
+        "total": 75,
+        "recent_2023_2025": 36,
+        "by_year": {
+          "2015": 9,
+          "2016": 7,
+          "2018": 6,
+          "2019": 8,
+          "2021": 9,
+          "2023": 15,
+          "2024": 6,
+          "2025": 15
+        }
+      },
+      "exam_share_pct": 3.2,
+      "expected_questions_2027": {
+        "part1": 2.32,
+        "case_ii_iii": 0.0,
+        "case_ii_iv": 1.68,
+        "exercise": 3.16
+      },
+      "probability_2027": {
+        "level": "media",
+        "value": 0.902
+      },
+      "change_2026": null,
+      "change_note": null,
+      "effort_minutes": 65,
+      "yield_per_hour": 2.917,
+      "study_priority": 3,
+      "yield_rank": 23,
+      "justification": "≈3,2 preguntas esperadas en el ejercicio (3,2 %); 2,92 por hora de lectura; 36 de sus 75 preguntas oficiales son de 2023-2025."
+    },
+    {
+      "topic": "IV.10",
+      "block": "IV",
+      "title": "Redes locales. Tipología. Técnicas de transmisión. Métodos de acceso. Dispositivos de interconexión.",
+      "official_questions": {
+        "total": 27,
+        "recent_2023_2025": 16,
+        "by_year": {
+          "2015": 5,
+          "2016": 2,
+          "2018": 0,
+          "2019": 3,
+          "2021": 1,
+          "2023": 6,
+          "2024": 4,
+          "2025": 6
+        }
+      },
+      "exam_share_pct": 1.7,
+      "expected_questions_2027": {
+        "part1": 1.69,
+        "case_ii_iii": 0.0,
+        "case_ii_iv": 0.11,
+        "exercise": 1.75
+      },
+      "probability_2027": {
+        "level": "media",
+        "value": 0.815
+      },
+      "change_2026": null,
+      "change_note": null,
+      "effort_minutes": 49,
+      "yield_per_hour": 2.137,
+      "study_priority": 1,
+      "yield_rank": 30,
+      "justification": "≈1,7 preguntas esperadas en el ejercicio (1,7 %); 2,14 por hora de lectura; 16 de sus 27 preguntas oficiales son de 2023-2025."
+    }
+  ]
+}

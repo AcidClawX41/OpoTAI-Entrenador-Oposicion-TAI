@@ -185,12 +185,14 @@ export default function PracticePage() {
   const theory = useMemo(() => new Map((theoryIndex.data ?? []).map((t) => [t.topic, t])), [theoryIndex.data]);
 
   const officialIds = (catalog?.banks ?? []).filter((b) => b.kind === "official").map((b) => b.id);
-  const practiceIds = (catalog?.banks ?? []).filter((b) => b.kind === "practice").map((b) => b.id);
+  // El banco de inglés técnico (fuera del temario TAI) se practica desde su propio módulo.
+  const practiceIds = (catalog?.banks ?? []).filter((b) => b.kind === "practice" && !b.technical_english).map((b) => b.id);
   const hasBothAccesses = new Set((catalog?.banks ?? []).map((b) => b.access).filter(Boolean)).size > 1;
   /** Bancos según el tipo (oficiales/práctica) y la convocatoria (libre/interna); vacío = todos. */
   const bankIdsFor = (kind: "all" | "official" | "practice", acc: "all" | Access): string[] => {
     if (kind === "all" && acc === "all") return [];
     return (catalog?.banks ?? [])
+      .filter((b) => !b.technical_english)
       .filter((b) => kind === "all" || b.kind === kind)
       .filter((b) => acc === "all" || b.access === acc)
       .map((b) => b.id);

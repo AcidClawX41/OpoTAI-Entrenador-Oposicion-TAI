@@ -1,6 +1,6 @@
 {
   "topic": "II.2",
-  "summary": "Periféricos y su conectividad y administración (USB, USB PD, Thunderbolt, cargador común USB-C de la UE, controladores), elementos de impresión (tecnologías, lenguajes y protocolos como IPP, impresión 3D), almacenamiento (HDD, SSD, interfaces, RAID, óptico, cinta y redes de almacenamiento) y visualización y digitalización (pantallas, resoluciones, interfaces de vídeo, escáneres y conceptos de imagen digital).",
+  "summary": "Periféricos y su conectividad y administración (USB, USB PD, Thunderbolt, cargador común USB-C de la UE, controladores), elementos de impresión (tecnologías, lenguajes y protocolos como IPP, impresión 3D), almacenamiento (HDD, SSD, interfaces, RAID, óptico, cinta y redes de almacenamiento) y visualización y digitalización (pantallas, resoluciones, interfaces de vídeo, escáneres y conceptos de imagen digital), y elementos de videoconferencia (cámaras, micrófonos y cancelación de eco, códecs, H.323, SIP, RTP y WebRTC, y arquitecturas multipunto con MCU y SFU).",
   "key_points": [
     "USB 2.0 = 480 Mbit/s; USB 3.2 Gen 1, Gen 2 y Gen 2x2 = 5, 10 y 20 Gbit/s; USB4 = 40 Gbit/s y USB4 versión 2.0 = 80 Gbit/s; USB-C es un conector, no una versión.",
     "USB Power Delivery llega a 100 W (20 V x 5 A) y, con la revisión 3.1 (rango extendido EPR), a 240 W.",
@@ -11,7 +11,8 @@
     "SSD: memoria flash NAND no volátil sin partes móviles; interfaces SATA (6 Gbit/s), SAS y NVMe sobre PCIe; formato M.2; precio por GB mayor que el HDD.",
     "RAID 0 sin redundancia, RAID 1 espejo, RAID 5 mínimo 3 discos y tolera 1 fallo, RAID 6 mínimo 4 y tolera 2, RAID 10 mínimo 4; RAID 4 con un único disco de paridad.",
     "Resoluciones: HD 1280x720, Full HD 1920x1080, WQHD 2560x1440, 4K UHD 3840x2160, 8K UHD 7680x4320; paneles LCD TN, IPS y VA; HDMI 2.1 = 48 Gbit/s (2.2 = 96 Gbit/s).",
-    "Digitalización: muestreo (Nyquist) y cuantificación; resolución en ppp o ppi; 1 bit por píxel = 2 colores; modelos RGB (aditivo), CMYK (sustractivo) y HSB (tono, saturación y brillo)."
+    "Digitalización: muestreo (Nyquist) y cuantificación; resolución en ppp o ppi; 1 bit por píxel = 2 colores; modelos RGB (aditivo), CMYK (sustractivo) y HSB (tono, saturación y brillo).",
+    "Videoconferencia (nuevo en 2026): H.323 (UIT-T, gatekeeper) y SIP (IETF, textual, puertos 5060/5061) señalizan; RTP sobre UDP transporta y SRTP cifra; WebRTC funciona en el navegador con DTLS-SRTP obligatorio. La MCU mezcla y recodifica; la SFU reenvía sin descodificar."
   ],
   "sources": [
     { "title": "USB-IF: USB4", "url": "https://www.usb.org/usb4" },
@@ -19,7 +20,9 @@
     { "title": "Directiva (UE) 2022/2380, cargador común", "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32022L2380" },
     { "title": "Real Decreto 188/2016, modificado por el RD 442/2024", "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2016-4444" },
     { "title": "HDMI Forum: especificación HDMI 2.2", "url": "https://www.hdmi.org/spec/hdmi2" },
-    { "title": "RFC 8011, Internet Printing Protocol/1.1", "url": "https://www.rfc-editor.org/rfc/rfc8011" }
+    { "title": "RFC 8011, Internet Printing Protocol/1.1", "url": "https://www.rfc-editor.org/rfc/rfc8011" },
+    { "title": "RFC 3261, SIP (IETF)", "url": "https://www.rfc-editor.org/rfc/rfc3261" },
+    { "title": "W3C: WebRTC", "url": "https://www.w3.org/TR/webrtc/" }
   ],
-  "updated": "2026-10-11"
+  "updated": "2026-12-21"
 }

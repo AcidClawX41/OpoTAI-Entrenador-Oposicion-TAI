@@ -57,7 +57,7 @@ export function TopicHeatmap({ temario, byTopic, onSelect }: Props) {
                     >
                       <span>
                         <span className="block text-[11px] font-semibold">{t.id}</span>
-                        <span className={cn("mt-1 block text-[10.5px] tabular-nums", has ? "opacity-90" : "text-fg-subtle")}>
+                        <span className={cn("mt-1 block text-[10.5px] tabular-nums", has ? "" : "text-fg-subtle")}>
                           {has ? formatPercent(s.accuracy) : "—"}
                         </span>
                       </span>

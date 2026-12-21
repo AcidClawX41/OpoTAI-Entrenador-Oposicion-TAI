@@ -544,3 +544,47 @@ fn case_mode_and_images() {
             .is_some_and(|n| n.contains("data:image/png;base64,"))
     );
 }
+
+#[test]
+fn official_format_simulacros_use_only_official_banks() {
+    let (mut engine, _, profile) = engine_with_profile();
+    let from_practice = |paper: &tai_core::api::ExamPaper| {
+        question_ids(paper)
+            .into_iter()
+            .filter(|id| id.starts_with("practica-test-"))
+            .collect::<Vec<_>>()
+    };
+    // A medida y Freestyle: aunque se pidan todas, ninguna del banco de práctica.
+    let all = engine
+        .start_exam(&profile, simulacro(500, true, Some(5)))
+        .expect("simulacro");
+    assert!(from_practice(&all).is_empty(), "{:?}", from_practice(&all));
+    assert!(!all.sections[0].questions.is_empty());
+    for number in 1..=30 {
+        let paper = engine
+            .start_exam(
+                &profile,
+                ExamSpec::Numbered {
+                    number,
+                    feedback: FeedbackMode::End,
+                    timed: true,
+                },
+            )
+            .expect("numerado");
+        assert!(from_practice(&paper).is_empty(), "n.º {number}");
+        assert!(paper.sections.iter().all(|s| !s.experimental));
+    }
+    // El Simulacro 2027 necesita el banco experimental (aquí no hay): error claro.
+    let err = engine
+        .start_exam(
+            &profile,
+            ExamSpec::Simulacro2027 {
+                feedback: FeedbackMode::End,
+                timed: true,
+                prefer_unseen: true,
+                seed: Some(1),
+            },
+        )
+        .expect_err("sin esquema ni banco experimental");
+    assert!(err.to_string().contains("Simulacro 2027"), "{err}");
+}

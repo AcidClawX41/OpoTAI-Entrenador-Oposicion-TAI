@@ -46,6 +46,7 @@ export function withRunMode(spec: ExamSpec, mode: ExamRunMode): ExamSpec {
     case "numbered":
     case "random":
     case "case":
+    case "simulacro_2027":
       return { ...spec, timed, feedback };
     case "simulacro":
       return {

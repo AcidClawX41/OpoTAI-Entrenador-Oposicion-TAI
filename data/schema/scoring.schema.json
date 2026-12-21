@@ -30,7 +30,17 @@
         "value": { "type": "number", "exclusiveMinimum": 0 },
         "penalty_divisor": { "type": ["number", "null"], "exclusiveMinimum": 0 },
         "cases_offered": { "type": ["integer", "null"], "minimum": 1 },
-        "cases_to_choose": { "type": ["integer", "null"], "minimum": 1 }
+        "cases_to_choose": { "type": ["integer", "null"], "minimum": 1 },
+        "case_blocks": {
+          "type": "array",
+          "description": "Bloques del programa de cada supuesto ofrecido, en orden (2026: [[\"II\", \"III\"], [\"II\", \"IV\"]]). Vacío o ausente = un supuesto del bloque III y otro del IV.",
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "enum": ["I", "II", "III", "IV"] }
+          }
+        }
       }
     },
     "unit": {

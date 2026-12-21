@@ -62,6 +62,10 @@ fn matches_filters(r: &QuestionRef<'_>, opts: &PracticeOptions<'_>) -> bool {
     if !opts.bank_ids.is_empty() && !opts.bank_ids.contains(&r.bank.id) {
         return false;
     }
+    // Inglés técnico (fuera del temario TAI): solo si se pide su banco expresamente.
+    if r.question.is_technical_english() && !opts.bank_ids.contains(&r.bank.id) {
+        return false;
+    }
     if opts.blocks.is_empty() && opts.topics.is_empty() {
         return true;
     }
@@ -117,7 +121,12 @@ pub(super) fn build_practice(
     let sections = group_sections(&refs);
     let scheme = derived_scheme(ctx, &sections);
 
+    // Práctica del módulo de inglés técnico (fuera del temario TAI): título propio.
+    let english = refs.iter().all(|r| r.question.is_technical_english());
     let mut subtitle = vec![format!("{} preguntas", fmt_int(refs.len() as u64))];
+    if english {
+        subtitle.push("Aena y ENAIRE · no oficial".to_string());
+    }
     if !opts.blocks.is_empty() {
         let names: Vec<&str> = opts.blocks.iter().map(|b| b.as_str()).collect();
         subtitle.push(format!("bloques {}", names.join(", ")));
@@ -135,7 +144,11 @@ pub(super) fn build_practice(
     Ok(StoredPaper {
         version: PAPER_FORMAT_VERSION,
         mode: ExamMode::Practice,
-        title: "Test de práctica".to_string(),
+        title: if english {
+            "Inglés técnico".to_string()
+        } else {
+            "Test de práctica".to_string()
+        },
         subtitle: Some(subtitle.join(" · ")),
         scheme,
         duration_minutes: optional_duration(opts.duration_minutes),
@@ -165,7 +178,8 @@ pub(super) fn build_review(
         let Some(r) = ctx.catalog.question(&stat.question_id) else {
             continue;
         };
-        if !r.question.is_gradable() {
+        // El inglés técnico se repasa desde su módulo, no en el repaso del temario.
+        if !r.question.is_gradable() || r.question.is_technical_english() {
             continue;
         }
         let is_due = stat.srs_due_at.is_none_or(|d| d < ctx.due_limit);

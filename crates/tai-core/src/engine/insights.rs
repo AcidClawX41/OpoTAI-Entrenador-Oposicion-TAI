@@ -9,7 +9,7 @@ use crate::api::{
     CalculatorResult, DestinationSimulation, ExamMode, GradeResult, ManualGradeInput, Prediction,
     ProfileStats, ReviewBlockCount, ReviewSummary, Settings,
 };
-use crate::defaults::READINESS_ATTEMPTS;
+use crate::defaults::{self, READINESS_ATTEMPTS};
 use crate::error::{CoreError, CoreResult};
 use crate::model::{BlockId, ScoringScheme};
 use crate::prediction::{self, DestinationRequest, ObservedPart, PredictionRequest};
@@ -60,7 +60,18 @@ impl Engine {
             })
             .cloned();
         let official_ratios = prediction::official_ratios(scheme, conv.as_ref());
-        let ctx = self.prediction_context(settings.target_convocatoria.as_deref());
+        let mut ctx = self.prediction_context(settings.target_convocatoria.as_deref());
+        // Esquema de otra convocatoria sin cortes oficiales (p. ej. el Simulacro 2027 con
+        // `tai-li-2026` y el perfil apuntando a promoción interna): se estima con la predicción
+        // de su propia convocatoria.
+        if ctx.scheme.id != scheme.id && official_ratios.iter().any(Option::is_none) {
+            if let Some(own) = conv.as_ref().map(|c| c.id.clone()) {
+                let alt = self.prediction_context(Some(&own));
+                if alt.scheme.id == scheme.id {
+                    ctx = alt;
+                }
+            }
+        }
         let estimated_ratios = if ctx.scheme.id == scheme.id {
             let target_estimates = ctx.estimated_cutoff_ratios();
             scheme
@@ -224,19 +235,41 @@ impl Engine {
                 .unwrap_or_else(|| self.catalog.default_scheme()),
         );
         let mut breakdown = Breakdown::with_penalty_divisor(divisor);
+        // Preguntas de bancos experimentales (no oficiales): aparte, para no mezclarlas con el
+        // acierto en preguntas de exámenes reales.
+        let mut experimental = Tally::default();
+        // Inglés técnico (fuera del temario TAI): estadística propia, sin repaso ni bloque/tema.
+        let mut english = Tally::default();
         for s in &history {
             let tally = Tally {
                 correct: s.correct,
                 wrong: s.wrong,
                 blank: s.blank,
             };
-            totals.correct += s.correct;
-            totals.wrong += s.wrong;
-            totals.blank += s.blank;
             if s.seen > 0 {
                 distinct += 1;
             }
             let r = self.catalog.question(&s.question_id);
+            if r.as_ref()
+                .is_some_and(|r| r.question.is_technical_english())
+            {
+                english.correct += s.correct;
+                english.wrong += s.wrong;
+                english.blank += s.blank;
+                continue;
+            }
+            if r.as_ref().is_some_and(|r| r.bank.experimental) {
+                experimental.correct += s.correct;
+                experimental.wrong += s.wrong;
+                experimental.blank += s.blank;
+                if s.srs_box > 0 && s.srs_due_at.is_none_or(|d| d < due_limit) {
+                    review_due += 1;
+                }
+                continue;
+            }
+            totals.correct += s.correct;
+            totals.wrong += s.wrong;
+            totals.blank += s.blank;
             if s.srs_box > 0 && r.is_some() && s.srs_due_at.is_none_or(|d| d < due_limit) {
                 review_due += 1;
             }
@@ -288,6 +321,26 @@ impl Engine {
             weakest_topics,
             review_due,
             readiness,
+            experimental: (experimental.total() > 0).then(|| {
+                stats::block_stat(
+                    "experimental".to_string(),
+                    None,
+                    None,
+                    "Experimental · no oficial".to_string(),
+                    experimental,
+                    divisor,
+                )
+            }),
+            technical_english: (english.total() > 0).then(|| {
+                stats::block_stat(
+                    defaults::TECHNICAL_ENGLISH_TAG.to_string(),
+                    None,
+                    None,
+                    "Inglés técnico".to_string(),
+                    english,
+                    divisor,
+                )
+            }),
         })
     }
 
@@ -305,6 +358,14 @@ impl Engine {
         };
         let mut blocks: BTreeMap<u8, ReviewBlockCount> = BTreeMap::new();
         for s in &history {
+            // El inglés técnico (fuera del temario TAI) se repasa desde su propio módulo.
+            if self
+                .catalog
+                .question(&s.question_id)
+                .is_some_and(|r| r.question.is_technical_english())
+            {
+                continue;
+            }
             if s.wrong > 0 {
                 summary.total_failed += 1;
             }

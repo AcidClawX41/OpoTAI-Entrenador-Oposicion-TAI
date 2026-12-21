@@ -9,6 +9,7 @@ garantizar que los exámenes oficiales y la teoría se trasladan a la app sin er
 | Auditoría de contenido | `tools/qa/audit_contenido.py` | estructura frente al esquema oficial (80+5, 20+5…), anuladas, reparto A/B/C/D, figuras sin imagen, restos de PDF, opciones duplicadas, cobertura de teoría | [auditoria-contenido.md](auditoria-contenido.md) |
 | Fidelidad de la transcripción | `tools/qa/fidelidad_pdf.py` | cada enunciado y cada opción aparece literalmente en el cuadernillo oficial del INAP | [fidelidad-pdf.md](fidelidad-pdf.md) |
 | Respuestas oficiales | `tools/qa/plantillas.py` | cada respuesta (y cada anulada) coincide con la plantilla definitiva, o la provisional si aún no hay definitiva | [plantillas.md](plantillas.md) |
+| Antivirus de los binarios | VirusTotal y ClamAV | los avisos de la 1.0.1 son falsos positivos; se explica por qué | [auditoria-antivirus-v1.0.1.md](auditoria-antivirus-v1.0.1.md) |
 
 ```bash
 cd tools

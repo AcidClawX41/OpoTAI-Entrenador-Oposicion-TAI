@@ -3,6 +3,7 @@
 /** Navegación por el examen: pestañas, supuestos y lista de preguntas. Funciones puras. */
 import type { ExamPaper, PaperSection } from "@/api/types";
 import { ordinalFem } from "@/lib/format";
+import { partName } from "./structure";
 import type { ExamState, NavEntry, TabKey } from "./model";
 
 export function theorySections(paper: ExamPaper): PaperSection[] {
@@ -66,11 +67,16 @@ export function locate(paper: ExamPaper, questionId: string): { tab: TabKey; vie
   return index < 0 ? null : { tab, viewedCase, index };
 }
 
+/** «Cuestionario» / «Supuesto práctico» («Textos de comprensión» si el examen es solo de inglés técnico). */
+export function tabName(paper: Pick<ExamPaper, "technical_english">, tab: TabKey): string {
+  return partName(tab, paper.technical_english);
+}
+
 /** «1.ª parte · Cuestionario» / «2.ª parte · Supuesto práctico». */
 export function tabLabel(paper: ExamPaper, tab: TabKey): string {
   const section = tab === "theory" ? theorySections(paper)[0] : caseSections(paper)[0];
   const part = section?.part ?? (tab === "theory" ? 1 : 2);
-  return `${ordinalFem(part)} parte · ${tab === "theory" ? "Cuestionario" : "Supuesto práctico"}`;
+  return `${ordinalFem(part)} parte · ${tabName(paper, tab)}`;
 }
 
 /** Número que se muestra para una pregunta («12», «R1»). */

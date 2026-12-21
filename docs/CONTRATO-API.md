@@ -52,7 +52,9 @@
 | `calculate_grade` | `profile_id \| null, input: ManualGradeInput` | `CalculatorResult` | Calculadora de nota + predicción (usa ajustes del perfil si se da). |
 | `draw_random_exam` | `profile_id` | `RandomDraw` | **Simulacro sorpresa** al abrir la app: el núcleo sortea (aleatoriedad del SO, sin semilla) entre exámenes oficiales completos y simulacros numerados; el usuario no elige. |
 | `get_theory_index` | — | `TheorySummary[]` | Temas con teoría (orden del temario). Vacío si no hay datos. |
-| `get_theory` | `topic_id` | `TheoryTopic` | Markdown completo de un tema. `not_found` si no existe. |
+| `get_extra_index` | `module_id` | `ExtraModule` | Índice de un módulo de teoría extra, fuera del temario TAI (`"ingles-tecnico"`): capítulos, banco de práctica instalado y su número de preguntas. `not_found` si no existe (`CONTRATO-DATOS.md` §9). |
+| `get_extra_chapter` | `module_id, chapter_id` | `ExtraChapter` | Markdown completo de un capítulo, con su número, el total y los ids del anterior y el siguiente. `not_found` si no existe. |
+| `get_theory` | `topic_id` | `TheoryTopic` | Markdown completo de un tema. `not_found` si no existe. `priority` (en ambos comandos): prioridad de estudio del tema si existe `meta/prioridad-temas.json` (`CONTRATO-DATOS.md` §8), si no `null`. |
 
 ## Semántica del generador de exámenes (`start_exam`)
 
@@ -60,17 +62,39 @@
   final de su sección (`display_number` "R1"…). Si el esquema tiene supuestos a elegir,
   `requires_case_choice = true`. Las preguntas anuladas se muestran igualmente (como en el
   examen real) y se excluyen al corregir, sustituidas por reservas por orden.
-- **simulacro**: esquema `scheme_id` o `default_scheme`. Parte 1: `part1_questions` (o las del
-  esquema) preguntas no anuladas de las secciones `theory` de todos los bancos, estratificadas por
+- **simulacro**: esquema `scheme_id` o `default_scheme`. **Solo preguntas de exámenes oficiales**
+  (los bancos de práctica y experimentales no entran). Parte 1: `part1_questions` (o las del
+  esquema) preguntas no anuladas de las secciones `theory` de los bancos oficiales, estratificadas por
   bloque según el reparto de la 1.ª parte del examen oficial más reciente con temas asignados
   (si no hay temas, muestreo uniforme), evitando duplicados y priorizando no vistas si
-  `prefer_unseen`. Parte 2 (si `include_case`): `cases_offered` supuestos (uno de bloque III y otro
-  de bloque IV si existen; preferir no vistos) con sus preguntas (sin reservas);
+  `prefer_unseen`. Parte 2 (si `include_case`): `cases_offered` supuestos, uno por cada combinación
+  de `case_blocks` del esquema (hasta 2025, uno del bloque III y otro del IV; con el formato 2026
+  —II + III y II + IV— no hay supuestos oficiales mixtos y se usa uno oficial del bloque dominante,
+  III o IV, avisándolo en el subtítulo); preferir no vistos; con sus preguntas (sin reservas);
   `requires_case_choice = true`. Solo entran supuestos con tantas preguntas como pide el esquema
   (20 en ingreso libre, 12 en promoción interna…) para que la nota sea comparable; lo mismo en los
   simulacros numerados. Duración: la del esquema salvo `duration_minutes`.
   Preguntas `outdated` se evitan salvo que falten. `freestyle = true` («Simulacro Freestyle») solo
-  cambia título y subtítulo: formato real completo con preguntas de todas las convocatorias.
+  cambia título y subtítulo: formato real completo con preguntas de todas las convocatorias
+  oficiales (libre e interna de cualquier año).
+- **simulacro_2027**: «Simulacro 2027 · experimental (no oficial)», con el esquema `tai-li-2026`
+  (`defaults::SIMULACRO_2027_SCHEME`; error `invalid` si no hay banco experimental y `not_found`
+  si falta el esquema). Parte 1 (80 preguntas, `builder::plan_2027`):
+  1. cuota por bloque = media de la 1.ª parte de los 3 exámenes oficiales de ingreso libre más
+     recientes (uno por año: 2025, 2024 y 2023), con el peso de un bloque con temas nuevos
+     multiplicado por temas actuales / anteriores (bloque II × 6/5 por el II.6) → I 19, II 17,
+     III 23, IV 21;
+  2. 12,5 % (10) de preguntas **experimentales de los temas nuevos o ampliados**
+     (`temario.previous.changes`; peso 2 el nuevo y 1 los ampliados, resto mayor → II.6 3, I.7 2,
+     I.8 2, II.2 1, III.9 1, IV.3 1), dentro de la cuota de su bloque;
+  3. 5 % (4) de preguntas no oficiales «probables» de temas sin cambios (bancos experimentales);
+  4. el resto, de exámenes oficiales del bloque (no vistas primero si `prefer_unseen`, vigentes
+     antes que desactualizadas).
+  Parte 2: un supuesto por combinación de `case_blocks` (II + III y II + IV, hoy solo en el banco
+  experimental), a elegir uno. `timed` (por defecto `true`) pone los 120 minutos oficiales. Se
+  corrige con `tai-li-2026`: sin cortes oficiales, con los estimados por la predicción de la
+  convocatoria 2026 (los reales de 2025, 24/80 y 9,67/20, con el ruido del modelo como
+  incertidumbre); si la convocatoria objetivo del perfil es otra, se estima con la de su esquema.
 - **practice**: filtro por bloques/temas/bancos y `source` (`unseen`, `failed` = falladas alguna vez,
   `flagged` = marcadas como dudosas), `count` preguntas al azar (semilla opcional). Si
   `include_cases`, admite preguntas sueltas de supuestos mostrando su enunciado.
@@ -78,8 +102,9 @@
   completando con falladas en seguimiento hasta `count`.
 - **case**: un supuesto concreto (enunciado + preguntas, sin reservas).
 - **numbered**: «Simulacro OpoTAI n.º N» (N = 1…30). Formato completo del esquema por defecto
-  (p. ej. 80 preguntas + 2 supuestos a elegir), composición **fija** para cada N: semilla derivada
-  de N, preferencia por preguntas oficiales no anuladas ni desactualizadas, estratificación por
+  (`tai-li-2025`: 80 preguntas + 2 supuestos a elegir), composición **fija** para cada N: semilla
+  derivada de N, **solo preguntas y supuestos de exámenes oficiales** no anulados (las
+  desactualizadas, al final), estratificación por
   bloque, sin repetir preguntas dentro del simulacro y repartiendo supuestos distintos entre
   números consecutivos.
 - **random** / `draw_random_exam`: bolsa = bancos oficiales completos (1.ª parte + supuestos) +
@@ -106,6 +131,21 @@
   convocatoria y la suma de las duraciones; entra en el sorteo. `BankSummary.companion_bank_id`
   enlaza ambos bancos y `BankSummary.complete_exam` indica si la réplica de ese banco es el examen
   completo (el secundario puede hacerse suelto, pero no se sortea).
+- **Bancos experimentales y supuestos mixtos**: `BankSummary.experimental`,
+  `PaperQuestion.experimental`, `PaperSection.experimental` y `ReviewItem.experimental` marcan lo
+  que procede de un banco experimental (no oficial); la interfaz lo señala con la insignia
+  «Experimental · no oficial». `SectionSummary.blocks` y `PaperSection.blocks` dan los bloques que
+  combina un supuesto (`["II", "III"]`), o `[block]` si es de uno solo.
+- **Inglés técnico (fuera del temario TAI)**: las preguntas con la etiqueta `ingles-tecnico`
+  (`BankSummary.technical_english` marca su banco) solo entran en `practice` si `bank_ids` incluye
+  su banco; nunca en `practice` sin bancos o con otros, `simulacro` (también Freestyle),
+  `simulacro_2027`, `numbered`, `random` ni `review`. Tampoco cuentan en `AttemptResult.by_block` y
+  `by_topic` (sin grupo «Sin clasificar»), ni en los totales, `by_block`, `by_topic`,
+  `experimental`, `review_due` y `get_review_summary`: van en `ProfileStats.technical_english`
+  («Inglés técnico»). Sus falladas se repasan con `practice` de su banco y `source: "failed"`.
+  `ExamPaper.technical_english` y `AttemptResult.technical_english` son `true` cuando todas las
+  preguntas del examen son de inglés técnico: la interfaz llama a la 2.ª parte «Textos de
+  comprensión» y «Repasar mis fallos» lanza ese repaso.
 - **Estructura del examen**: los exámenes completos (`official` de un banco completo, `simulacro`
   con `include_case`, `numbered` y el sorteo) tienen dos partes que se califican por separado con
   la escala y el mínimo oficiales de cada una (`GradeResult.parts`): la 1.ª parte (cuestionario) y
@@ -147,18 +187,34 @@ Monte Carlo determinista (K = 4000, semilla derivada de la entrada para resultad
    k = plazas de la objetivo dentro de la distribución de la referencia (notas de aptos
    convertidas a ratio de directa: `D = M + (g−50)/50·(N−M)`), con `max(suelo, ·)` y ruido
    Normal(0, 0,03) truncado al suelo. Si la objetivo tiene más plazas que aptos tuvo la referencia,
-   el corte es el suelo. Con calificación por partes, el mismo criterio por parte.
-3. **Aprobado**: todas las unidades ≥ corte. **Puesto**: `#(ratios referencia > ratio usuario) + 1`
-   escalado por presentados objetivo/referencia (1 si se desconoce). **Plaza**: aprobado y
-   puesto ≤ plazas.
+   el corte es el suelo. Con calificación por partes, el mismo criterio por parte. Si la
+   referencia se califica igual que la objetivo (mismas unidades, máximo y aprobado) y publica
+   el corte de cada unidad, el corte estimado de cada parte es el **real de la referencia**
+   (2026: los de 2025, 24/80 y 9,67/20), con el mismo ruido.
+3. **Aprobado**: todas las unidades ≥ corte. **Puesto**: con esa referencia de la misma escala
+   (`ReferenceDistribution::grade_ranking`), `#(notas reales de sus aptos > nota del usuario con
+   los cortes de la referencia) + 1`, y detrás de todos sus aptos si no habría superado esos
+   cortes (2026: los 904 aptos del turno general de 2025; con 52,38, puesto 841). Si no,
+   `#(ratios referencia > ratio usuario) + 1`. En ambos casos, escalado por presentados
+   objetivo/referencia (1 si se desconoce). **Plaza**: aprobado y puesto ≤ plazas (en ingreso
+   libre, las del turno general).
 4. **Destinos**: posición relativa `q = puesto/plazas` → índice `j = ceil(q · total_ref)` en el
-   dataset de destinos de la referencia; un tier/localidad está disponible si existe alguna
+   dataset de destinos más reciente del mismo acceso (2026: los de 2024, porque los de 2025 aún
+   no se han publicado; los supuestos lo dicen); un tier/localidad está disponible si existe alguna
    adjudicación de ese tier/localidad con `order ≥ j`. Probabilidad = media sobre las muestras
    (0 si no hay plaza). `share_of_plazas` = reparto histórico.
 5. **Salida**: `p_pass`, `p_plaza`, cuantiles del puesto (p10/p50/p90), percentil, nota esperada,
    tiers, 8 ciudades con más plazas, localidades preferidas, veredicto, razonamiento y supuestos.
    `data_quality`: `real` si hay notas de aptos y destinos; `partial` si falta alguno;
    `synthetic` si no hay datos y se usan valores por defecto documentados.
+6. **Valoración en lenguaje claro** (`Prediction.outlook` y `DestinationSimulation.outlook`, con
+   las mismas muestras, así que coinciden): «Con tu nota: plaza **probable**» si `p_plaza ≥ 0,7`,
+   **dudosa** si `≥ 0,3` e **improbable** si no; `rank_text` con el puesto estimado (p50, p10–p90)
+   frente a las plazas por las que compites (2026: 920 de acceso general); la nota del último con
+   plaza de la referencia (`reference_*`: 2025, puesto 844 con 52,38) comparada con la tuya; y
+   `destinations_text` con las ciudades que podrías elegir si obtienes plaza (probabilidad
+   condicionada ≥ 0,5, hasta 5) y el año de los destinos usados (2024, avisando de que los de
+   2025 no se han publicado). `null` si no se conocen las plazas.
 
 ## Ajustes por defecto
 

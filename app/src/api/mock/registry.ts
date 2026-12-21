@@ -17,10 +17,10 @@ import type {
 } from "../types";
 import { ordinalFem } from "@/lib/format";
 import { rewriteAssetRefs } from "./assets";
-import type { BankFile, BankMedia, BankQuestion, BankSection } from "./bankTypes";
+import { isTechnicalEnglish, isTechnicalEnglishBank, sectionBlocks, type BankFile, type BankMedia, type BankQuestion, type BankSection } from "./bankTypes";
 import { DEMO_ASSETS, DEMO_BANK, DEMO_BANK_ID } from "./demoBank";
 import { DEMO_DEFAULT_SCHEME, DEMO_SCHEMES, DEMO_TEMARIO } from "./demoMeta";
-import { DEV_DATA_ENDPOINT, type DevData } from "./devData";
+import { DEV_DATA_ENDPOINT, type DevCutoff, type DevData, type DevTopicChange } from "./devData";
 import type { SkeletonQuestion } from "./store";
 
 export interface IndexedQuestion {
@@ -43,6 +43,12 @@ export class Registry {
   readonly schemes: ScoringScheme[];
   readonly defaultScheme: string;
   readonly realData: boolean;
+  /** Cambios del temario respecto al programa anterior (`temario.json` → `previous.changes`). */
+  readonly temarioChanges: DevTopicChange[];
+  /** Cortes por partes y último con plaza por convocatoria. */
+  readonly cutoffs: Record<string, DevCutoff>;
+  /** Plazas de acceso general por convocatoria. */
+  readonly generalPlazas: Record<string, number>;
   private readonly index = new Map<string, IndexedQuestion>();
 
   constructor(dev: DevData | null) {
@@ -57,6 +63,9 @@ export class Registry {
       : DEMO_BANK;
     this.banks = [...realBanks, demo].map((b) => prepareBank(b, resolve));
     this.temario = dev?.temario ?? DEMO_TEMARIO;
+    this.temarioChanges = dev?.temario_changes ?? [];
+    this.cutoffs = dev?.cutoffs ?? {};
+    this.generalPlazas = dev?.general_plazas ?? {};
 
     const schemes: ScoringScheme[] = [...(dev?.schemes ?? [])];
     for (const s of DEMO_SCHEMES) if (!schemes.some((x) => x.id === s.id)) schemes.push(s);
@@ -157,7 +166,9 @@ export class Registry {
   sourceLabel(entry: IndexedQuestion): string {
     const label = this.bankLabel(entry.bank);
     const where =
-      entry.section.kind === "case" ? `supuesto ${entry.caseNumber ?? 1}` : `${ordinalFem(entry.section.part)} parte`;
+      entry.section.kind === "case"
+        ? `${isTechnicalEnglish(entry.question) ? "texto" : "supuesto"} ${entry.caseNumber ?? 1}`
+        : `${ordinalFem(entry.section.part)} parte`;
     const num = entry.isReserve ? `reserva ${entry.reserveIndex}` : `n.º ${entry.question.number}`;
     return `${label} · ${where} · ${num}`;
   }
@@ -181,6 +192,7 @@ export class Registry {
       block: this.blockOf(entry),
       media: q.media.map((m) => this.media(m)),
       source_label: this.sourceLabel(entry),
+      experimental: Boolean(entry.bank.experimental),
     };
   }
 
@@ -192,6 +204,7 @@ export class Registry {
       kind: s.kind,
       title: s.title,
       block: s.block,
+      blocks: sectionBlocks(s),
       question_count: s.questions.length,
       reserve_count: s.reserve.length,
       statement: s.statement,
@@ -199,6 +212,8 @@ export class Registry {
     return {
       id: bank.id,
       kind: bank.kind,
+      experimental: Boolean(bank.experimental),
+      technical_english: isTechnicalEnglishBank(bank),
       title: bank.title,
       description: bank.description,
       access: bank.access,

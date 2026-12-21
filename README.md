@@ -9,8 +9,8 @@
 Aplicación de escritorio **gratuita y de código abierto** para preparar la oposición de
 **Técnicos Auxiliares de Informática de la Administración del Estado (TAI · AGE)**: exámenes
 oficiales reales corregidos como lo hace el tribunal, una explicación para cada fallo, la teoría
-de los 33 temas y una estimación, con datos oficiales, de tu nota, tus posibilidades de plaza y
-el destino que podrías elegir.
+de los 34 temas del programa de 2026 y una estimación, con datos oficiales, de tu nota, tus
+posibilidades de plaza y el destino que podrías elegir.
 
 Desarrollada por **[Eric Valls Gramunt](https://www.linkedin.com/in/eric-valls-gramunt-9238b3b7)**.
 
@@ -28,9 +28,15 @@ Desarrollada por **[Eric Valls Gramunt](https://www.linkedin.com/in/eric-valls-g
 
 </div>
 
-> **🆕 Novedades de la 1.0.1:** el supuesto se muestra «Sin corregir» (con su nota orientativa) cuando
-> no se supera la 1.ª parte, y el **Bloque I se ha revisado pregunta a pregunta contra el BOE**
-> (24 explicaciones corregidas o actualizadas). Detalles en el [CHANGELOG](CHANGELOG.md).
+> **🆕 Novedades de la 2.0.0:** preparada para la **convocatoria 2026** (1.103 plazas, examen
+> previsto en 2027): **temario de 34 temas** con el nuevo **II.6 de IA e inteligencia de negocio**,
+> **Simulacro 2027 · experimental (no oficial)** con el formato nuevo (supuestos **II + III** y
+> **II + IV**), resultados reales de 2025 (cortes 24/80 y 9,67/20; último con plaza, 52,38) y un
+> simulador que te dice **«Con tu nota: plaza probable, dudosa o improbable»** frente a las 920
+> plazas de acceso general, **120 preguntas probables de 2027** con la prioridad de cada tema
+> (plan de estudio), el módulo **Inglés técnico (AENA/ENAIRE, no oficial)** y el modo oscuro
+> revisado. Detalles en el [CHANGELOG](CHANGELOG.md) y en las
+> [notas de la 2.0.0](docs/notas-version/v2.0.0.md).
 
 ---
 
@@ -40,6 +46,8 @@ Desarrollada por **[Eric Valls Gramunt](https://www.linkedin.com/in/eric-valls-g
 - [Qué ofrece](#-qué-ofrece)
 - [Capturas](#️-capturas)
 - [Exámenes incluidos](#-exámenes-incluidos)
+- [Banco experimental 2027 (no oficial)](#-banco-experimental-2027-no-oficial)
+- [Inglés técnico (AENA/ENAIRE, no oficial)](#-inglés-técnico-aenaenaire-no-oficial)
 - [Cómo corrige y cómo estima tu plaza](#-cómo-corrige-y-cómo-estima-tu-plaza)
 - [Privacidad](#-privacidad)
 - [Preguntas frecuentes](#-preguntas-frecuentes)
@@ -77,17 +85,25 @@ oficiales van incluidos en la app.
 ### ⏱️ Simulacros como el día del examen
 
 - **Examen en dos partes**, como el real: **1.ª parte** (cuestionario de teoría) y **2.ª parte**
-  (**supuesto práctico** a elegir entre dos, de los bloques III y IV). Cada parte se califica con
-  su escala y su mínimo oficiales; para aprobar hay que superar las dos.
+  (**supuesto práctico** a elegir entre dos: hasta 2025, de los bloques III y IV; desde la
+  convocatoria 2026, **II + III o II + IV**). Cada parte se califica con su escala y su mínimo
+  oficiales; para aprobar hay que superar las dos.
 - **Dos modos** para cada examen:
   - **Aprendizaje**: sin límite de tiempo, con la corrección y la explicación en cada pregunta.
   - **Examen real**: cronómetro con el tiempo oficial (de 90 a 180 minutos según la convocatoria),
     avisos a 10 y 1 minuto y entrega automática al agotarse.
 - **Simulacro sorpresa** al abrir la app: OpoTAI sortea un examen oficial o uno de los
-  **30 simulacros numerados** de composición fija, priorizando los que aún no has hecho.
+  **30 simulacros numerados** de composición fija (formato oficial de 2025 y solo preguntas
+  oficiales), priorizando los que aún no has hecho.
+- **🧪 Simulacro 2027 · experimental (no oficial)**: el examen de la convocatoria 2026 con sus
+  reglas. 1.ª parte de 80 preguntas con el reparto por bloques de los exámenes de 2023-2025
+  ajustado al temario de 34 temas (I 19, II 17, III 23, IV 21): 66 de exámenes oficiales, 10
+  experimentales de los temas nuevos o ampliados (IA, Reglamento europeo de IA, CCN-STIC 800,
+  videoconferencia, metodologías ágiles e integración continua, cloud) y 4 «probables»; 2.ª parte
+  con un supuesto **II + III** y otro **II + IV**. Se corrige con los cortes estimados para 2026.
 - **Simulacro Freestyle**: el examen real completo (80 preguntas + supuesto de 20, con o sin
-  cronómetro y la corrección oficial) con una **batería al azar de ingreso libre y promoción
-  interna de cualquier año**, para repasar de forma general.
+  cronómetro y la corrección oficial de 2025) con una **batería al azar de ingreso libre y
+  promoción interna de cualquier año**, solo con preguntas de exámenes oficiales.
 - **Simulacros a medida** con el formato vigente o el de cualquier convocatoria anterior, completos
   o en versión rápida, con preguntas repartidas por bloques como en el examen real.
 
@@ -109,8 +125,11 @@ oficiales van incluidos en la app.
 
 ### 🎯 Tu nota real, tus posibilidades de plaza y tu destino
 
-- **Probabilidad de aprobar y de obtener plaza** en la próxima convocatoria (modelo Monte Carlo
-  con las notas de corte y los aprobados reales de convocatorias anteriores).
+- **Probabilidad de aprobar y de obtener plaza** en la convocatoria 2026 (modelo Monte Carlo con
+  las notas reales de los 904 aptos de 2025 y sus cortes por partes) y, en lenguaje claro,
+  **«Con tu nota: plaza probable / dudosa / improbable»**: tu puesto estimado frente a las 920
+  plazas de acceso general, la nota del último con plaza en 2025 (52,38, puesto 844) y dónde
+  podrías elegir destino (con los destinos de 2024 hasta que se publiquen los de 2025).
 - **🗺️ Simulador de destinos** con un **mapa 2.5D de España** con las capitales de provincia y
   de comunidad autónoma: con tu nota, OpoTAI repite las convocatorias de 2019, 2021, 2023 y 2024
   con sus notas y destinos reales publicados en el BOE. Te dice tu **número de orden**, qué
@@ -119,20 +138,27 @@ oficiales van incluidos en la app.
 
 ### 📚 Teoría, práctica y progreso
 
-- **Teoría de los 33 temas** del programa oficial vigente, con nivel de manual y **42 diagramas**
-  (capas OSI y TCP/IP, RAID, cifrado, UML, E/R y normalización, Scrum, poderes del Estado…):
-  esquemas, tablas, ejemplos y supuestos resueltos, normativa clave, lo que más cae en el examen,
-  trampas habituales y repaso rápido.
+- **Teoría de los 34 temas** del programa de la convocatoria 2026 (con el nuevo **II.6**: IA, uso
+  responsable, inteligencia de negocio, OLTP y OLAP), con nivel de manual y **52 diagramas**
+  (capas OSI y TCP/IP, RAID, cifrado, UML, E/R y normalización, Scrum, OLAP…): esquemas, tablas,
+  ejemplos y supuestos resueltos, normativa clave, lo que más cae en el examen, trampas habituales
+  y repaso rápido. Cada tema muestra su **prioridad de estudio** («Cae ~X preguntas por examen») y
+  el índice se puede ordenar por prioridad.
 - **Práctica por temas y bloques** (o **libre al azar**, filtrando por ingreso libre o promoción
   interna), **supuestos prácticos** sueltos y **repaso espaciado de fallos** (sistema de cajas).
-- **Estadísticas**: evolución de tu nota, precisión por bloque y tema, temas débiles y actividad.
-- **Calculadora de nota** para cualquier convocatoria, con su simulador de destinos.
+- **Estadísticas**: evolución de tu nota, precisión por bloque y tema, temas débiles y actividad
+  (las preguntas experimentales y las de inglés técnico se cuentan aparte).
+- **🇬🇧 Inglés técnico (AENA/ENAIRE, no oficial)**: un módulo aparte, fuera del temario TAI, con
+  teoría y 100 preguntas de práctica ([más abajo](#-inglés-técnico-aenaenaire-no-oficial)).
+- **Calculadora de nota** para cualquier convocatoria (por defecto, la de 2026), con su simulador
+  de destinos.
 
 ### 👥 Para ti y para tu grupo de estudio
 
 - **Perfiles** con nombre o alias y avatar (un emoji o **tu propia imagen**), cada uno con su
   progreso. Ideal para estudiar en grupo en el mismo ordenador.
-- Tema **claro y oscuro**, **sonidos** discretos (desactivables) y **atajos de teclado**.
+- Tema **claro y oscuro** (revisado pantalla a pantalla con contraste AA), **sonidos** discretos
+  (desactivables) y **atajos de teclado**.
 - **Sin conexión, sin cuentas y sin telemetría**: tus datos no salen de tu equipo.
 
 ## 🖼️ Capturas
@@ -151,7 +177,7 @@ oficiales van incluidos en la app.
 | Simulacro sorpresa: estructura y modo | Revisión con explicaciones |
 |---|---|
 | ![Simulacro sorpresa](docs/capturas/v1/sorteo.png) | ![Revisión](docs/capturas/v1/resultados-revision.png) |
-| **Teoría de los 33 temas** | **Un tema por dentro** |
+| **Teoría de los 34 temas** | **Un tema por dentro** |
 | ![Teoría](docs/capturas/v1/teoria.png) | ![Tema de teoría](docs/capturas/v1/teoria-tema.png) |
 | **Estadísticas** | **Exámenes oficiales** |
 | ![Estadísticas](docs/capturas/v1/estadisticas.png) | ![Exámenes oficiales](docs/capturas/v1/oficiales.png) |
@@ -170,8 +196,8 @@ Más capturas en [`docs/capturas/v1/`](docs/capturas/v1/).
 
 | Convocatoria (OEP) | Examen | Acceso | Estructura | Preguntas (con reservas) | Plantilla |
 |---|---|---|---|---|---|
-| 2025 | 23/05/2026 | Libre | 80 + supuesto de 20 (1 de 2) | 135 | provisional |
-| 2025 (llamamiento extraordinario) | 24/07/2026 | Libre | 80 + supuesto de 20 (1 de 2) | 135 | provisional |
+| 2025 | 23/05/2026 | Libre | 80 + supuesto de 20 (1 de 2) | 135 | definitiva |
+| 2025 (llamamiento extraordinario) | 24/07/2026 | Libre | 80 + supuesto de 20 (1 de 2) | 135 | definitiva |
 | 2025 | 23/05/2026 | Promoción interna | 50 + supuesto de 12 (1 de 2) | 85 | definitiva |
 | 2024 | 14/12/2024 | Libre | 80 + supuesto de 20 (1 de 2) | 135 | definitiva |
 | 2024 | 14/12/2024 | Promoción interna | 50 + supuesto de 12 (1 de 2) | 85 | definitiva |
@@ -189,6 +215,55 @@ Más capturas en [`docs/capturas/v1/`](docs/capturas/v1/).
 
 Fuera de alcance o no disponibles: los procesos anteriores a la OEP 2015 y la promoción interna de
 la OEP 2016 (sin copia pública). Detalle en [`docs/datos/examenes-oficiales.md`](docs/datos/examenes-oficiales.md).
+
+## 🧪 Banco experimental 2027 (no oficial)
+
+La convocatoria 2026 (BOE-A-2026-24839, examen previsto en 2027) cambia el temario y el supuesto, y
+todavía no hay ningún examen oficial con ese formato. Para entrenarlo, OpoTAI incluye bancos de
+**elaboración propia, marcados como experimentales y no oficiales**:
+
+- **Banco experimental 2027** (`data/banks/practica/opotai-experimental-2027.json`): 80 + 5
+  preguntas de la 1.ª parte centradas en los temas nuevos o ampliados (II.6 IA y BI, I.7 Reglamento
+  europeo de IA con el Ómnibus 2026/1744, I.8 guías CCN-STIC 800, II.2 videoconferencia, III.9
+  metodologías e integración continua, IV.3 cloud) y **4 supuestos de 20 + 5** con el formato
+  nuevo: dos de **bloques II + III** y dos de **II + IV**, con sus diagramas. Cada pregunta tiene
+  la respuesta, la explicación y por qué falla cada opción, revisadas contra el BOE a 21/12/2026.
+- **Preguntas probables 2027** (`opotai-probables-2027.json`): **120 preguntas** no oficiales de
+  los 34 temas, repartidas según las preguntas esperadas y la **prioridad de estudio** de cada
+  tema, con más peso en los clásicos que más caen. El **plan de estudio** (prioridad 1-5,
+  preguntas por hora de lectura y reglas prácticas) está en
+  [`docs/datos/prediccion-2027.md`](docs/datos/prediccion-2027.md).
+
+Cómo se usan:
+
+- Solo entran en el **Simulacro 2027**, en la práctica por temas y en los supuestos sueltos. El
+  Freestyle, los simulacros a medida y los numerados usan **solo exámenes oficiales**.
+- Llevan la insignia **«Experimental · no oficial»** en el examen, la revisión y los resultados, y
+  sus aciertos **se cuentan aparte** en las estadísticas.
+- En el formato de datos, el banco lleva `experimental: true` y cada supuesto mixto
+  `blocks: ["II", "III"]` o `["II", "IV"]` ([contrato de datos](docs/CONTRATO-DATOS.md)).
+
+No proceden del INAP ni de ningún tribunal: son una anticipación razonada del examen, útil para
+practicar, no una predicción de lo que saldrá.
+
+## 🇬🇧 Inglés técnico (AENA/ENAIRE, no oficial)
+
+Un módulo **fuera del temario TAI**, de elaboración propia, para quien también prepara las plazas
+de informática del Grupo Aena o de ENAIRE:
+
+- **Aena · Técnico/a de Informática TIC (IIIJ05)**: su examen trae **20 preguntas de inglés
+  técnico** sobre la traducción de un texto del inglés al español, **eliminatorias**, de **3
+  opciones** (+0,5 por acierto y −0,2 por error). Las de OpoTAI tienen 4.
+- **Titulados de Aena y ENAIRE**: piden **inglés B2**.
+
+Incluye **5 capítulos de teoría** (vocabulario y siglas, *false friends* y verbos frasales,
+gramática de documentación técnica, mensajes de error y RFC, y cómo son las pruebas) y **100
+preguntas**: 75 de vocabulario, siglas, *false friends*, verbos frasales y gramática, y 5 textos
+técnicos con 5 preguntas cada uno. Tiene su sección en la barra lateral, con **«Practicar»** y
+**«Repasar fallos»** solo con su banco. Sus preguntas **no se mezclan** con el TAI: no entran en la
+práctica por temas, Freestyle, los simulacros ni el repaso, y su acierto va aparte en las
+estadísticas («Inglés técnico»). Fuentes y bases consultadas en
+[`docs/datos/aena-enaire.md`](docs/datos/aena-enaire.md).
 
 ## 🧮 Cómo corrige y cómo estima tu plaza
 
@@ -239,6 +314,12 @@ Privacidad y datos*). Puedes borrar un perfil desde la app o desinstalar y borra
 La app no lleva un certificado de firma comercial (cuestan dinero cada año). Sigue los pasos de
 la tabla de [descargas](#️-descargar-e-instalar): es seguro y el código está aquí para revisarlo.
 
+**Mi antivirus marca la 1.0.1 como troyano.**
+Los avisos de la 1.0.1 son falsos positivos; se explica por qué en la
+[auditoría antivirus de la v1.0.1](docs/calidad/auditoria-antivirus-v1.0.1.md) (texto de estudio
+incrustado que coincide por casualidad con firmas genéricas y un ejecutable nuevo sin firma ni
+reputación).
+
 ## 🛠️ Para desarrolladores
 
 ```text
@@ -276,7 +357,8 @@ cd app && pnpm tauri build     # instaladores locales
 
 Documentación técnica: [arquitectura](docs/ARQUITECTURA.md) · [contrato de datos](docs/CONTRATO-DATOS.md)
 · [API interna](docs/CONTRATO-API.md) · [diseño de la interfaz](docs/DISENO-UI.md)
-· [exámenes y pipeline](docs/datos/examenes-oficiales.md) · [lanzamiento](docs/LANZAMIENTO.md)
+· [exámenes y pipeline](docs/datos/examenes-oficiales.md) · [auditoría antivirus](docs/calidad/auditoria-antivirus-v1.0.1.md)
+· [lanzamiento](docs/LANZAMIENTO.md)
 · [historial de versiones](CHANGELOG.md).
 
 ## ☕ Apoya el proyecto

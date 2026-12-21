@@ -1,4 +1,4 @@
-# I.7 · Protección de datos personales y derechos digitales
+# I.7 · Protección de datos personales, derechos digitales y Reglamento europeo de IA
 
 La protección de datos personales es un **derecho fundamental autónomo**. Su régimen jurídico descansa en dos normas que se aplican conjuntamente:
 
@@ -6,6 +6,8 @@ La protección de datos personales es un **derecho fundamental autónomo**. Su r
 - la **Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD)**, en vigor desde el **7‑12‑2018**. Adapta y completa el RGPD y, en su título X, reconoce un catálogo de **derechos digitales**.
 
 El tema pide dominar los **principios**, los **derechos** de los interesados, las **obligaciones** de responsables y encargados (con el delegado de protección de datos), el papel de la **Agencia Española de Protección de Datos (AEPD)**, el **régimen sancionador** y los **derechos digitales**. Entre 2021 y 2025 han caído **19 preguntas**, la mayoría sobre artículos concretos de la LOPDGDD: plazos, edades y la lista de derechos digitales.
+
+Desde la convocatoria de 2026 el tema incluye además el «**Reglamento europeo de inteligencia artificial y su adaptación al ordenamiento jurídico español**» (apartado 11): el **Reglamento (UE) 2024/1689**, modificado en julio de 2026 por el **Reglamento (UE) 2026/1744** («Ómnibus digital sobre IA»), y la **AESIA**. Nunca se ha preguntado en un examen TAI, y sus fechas cambiaron en 2026, así que hay que estudiarlo con el calendario actualizado.
 
 ## 1. Fundamento y marco normativo
 
@@ -369,6 +371,165 @@ La adoptó el Gobierno en **julio de 2021**. **No tiene carácter normativo**: r
 
 > **Trampa clásica**: el «derecho a la igualdad y a la no discriminación en el entorno digital» está en la **Carta**, **no** en el título X de la LOPDGDD.
 
+## 11. El Reglamento europeo de inteligencia artificial
+
+> **Revisión normativa: 21‑12‑2026.** Es la parte del temario que más cambia. El texto de este apartado se ha comprobado con el Reglamento (UE) 2024/1689 y con el Reglamento (UE) 2026/1744 publicados en el BOE (secciones DOUE‑L‑2024‑81079 y DOUE‑L‑2026‑81147). El examen se rige por la normativa vigente el día en que se celebre: conviene comprobar si ha habido cambios.
+
+El programa de 2026 añade al tema el «**Reglamento europeo de inteligencia artificial y su adaptación al ordenamiento jurídico español**». Los fundamentos técnicos de la IA y su uso responsable están en el tema **II.6**.
+
+### 11.1 Normas y fechas
+
+| Norma | Contenido |
+|---|---|
+| **Reglamento (UE) 2024/1689**, de 13 de junio de 2024, de Inteligencia Artificial (RIA o *AI Act*) | Primera ley general de IA del mundo. Publicado en el DOUE el **12‑7‑2024**; en vigor a los veinte días, el **1‑8‑2024** (art. 113). Es un **reglamento**: se aplica directamente en todos los Estados, sin transposición. Basado en el art. 114 TFUE (mercado interior) y, para la biometría policial, en el art. 16 (protección de datos) |
+| **Reglamento (UE) 2026/1744**, de 8 de julio de 2026, «**Ómnibus digital sobre IA**» | Modifica el RIA (y los reglamentos de aviación civil 2018/1139 y de máquinas 2023/1230) para **simplificar** su aplicación. Publicado en el DOUE el **24‑7‑2026**; en vigor a los tres días, el **27‑7‑2026** |
+
+**Calendario de aplicación** (art. 113, en la redacción del Ómnibus):
+
+| Fecha | Qué se aplica |
+|---|---|
+| **1‑8‑2024** | Entrada en vigor del RIA |
+| **2‑2‑2025** | Capítulos I y II: disposiciones generales, **alfabetización en IA** (art. 4) y **prácticas prohibidas** (art. 5) |
+| **2‑8‑2025** | Autoridades notificantes y organismos notificados, **modelos de IA de uso general** (capítulo V), **gobernanza** (capítulo VII), **sanciones** (capítulo XII, salvo el art. 101) y confidencialidad (art. 78) |
+| **2‑8‑2026** | **Fecha general de aplicación** (se mantiene), por ejemplo para las obligaciones de **transparencia** del art. 50 |
+| **27‑7‑2026** | Entra en vigor el Ómnibus; sus nuevos arts. 102 a 110 se aplican desde ese día |
+| **2‑12‑2026** | **Nuevas prácticas prohibidas** del Ómnibus (art. 5.1, letras b bis y b ter). Fin del plazo para que los generadores de contenido sintético comercializados antes del 2‑8‑2026 marquen sus resultados (art. 50.2, por el art. 111.4) |
+| **2‑8‑2027** | Cada Estado debe tener operativo **al menos un espacio controlado de pruebas** (*sandbox*) nacional (art. 57.1). Los modelos de uso general comercializados antes del 2‑8‑2025 deben cumplir (art. 111.3) |
+| **2‑12‑2027** | Requisitos de **alto riesgo** para los sistemas del **anexo III** (art. 6.2). Antes del Ómnibus era el 2‑8‑2026 |
+| **2‑8‑2028** | Requisitos de **alto riesgo** para los sistemas del **anexo I** (art. 6.1: componentes de seguridad de productos regulados). Antes era el 2‑8‑2027 |
+| **2‑8‑2030** | Plazo máximo para que los sistemas de alto riesgo **destinados a autoridades públicas** que ya estuvieran en el mercado cumplan íntegramente (art. 111.2). Esta fecha ya estaba en el texto original; el Ómnibus la mantiene y la refiere a la nueva fecha de aplicación del capítulo III |
+| **31‑12‑2030** | Sistemas de IA que forman parte de los **grandes sistemas informáticos** de la UE en materia de libertad, seguridad y justicia (anexo X) (art. 111.1) |
+
+![Línea temporal del Reglamento de IA: publicación el 12-7-2024; entrada en vigor el 1-8-2024; prohibiciones y alfabetización el 2-2-2025; modelos de uso general, gobernanza y sanciones el 2-8-2025; entrada en vigor del Ómnibus el 27-7-2026; aplicación general y transparencia el 2-8-2026; nuevas prohibiciones el 2-12-2026; sandbox nacional el 2-8-2027; alto riesgo del anexo III el 2-12-2027; alto riesgo del anexo I el 2-8-2028; y sistemas de autoridades públicas ya en el mercado el 2-8-2030](diagramas/I.7-calendario-ria.svg)
+
+*Figura: calendario del RIA tras el Ómnibus de 2026. Las fechas de alto riesgo que daban los manuales anteriores (2‑8‑2026 y 2‑8‑2027) ya no valen.*
+
+### 11.2 Objeto, ámbito y conceptos
+
+- **Objeto** (art. 1): mejorar el funcionamiento del mercado interior y promover una IA **centrada en el ser humano y fiable**, garantizando un elevado nivel de protección de la salud, la seguridad y los **derechos fundamentales**, y apoyando la innovación.
+- **Ámbito** (art. 2): proveedores que comercialicen sistemas o modelos en la UE, estén donde estén; responsables del despliegue establecidos en la UE; y operadores de terceros países cuando los resultados de salida se usen en la UE. **No se aplica**, entre otros casos, a los sistemas con fines exclusivamente **militares, de defensa o de seguridad nacional**, a la **investigación y el desarrollo científicos**, a las actividades **personales no profesionales** ni, con excepciones, a los componentes con **licencias libres y de código abierto**.
+- **Definiciones** (art. 3):
+
+| Concepto | Definición resumida |
+|---|---|
+| **Sistema de IA** | Sistema basado en una máquina, con distintos niveles de autonomía y posible adaptación tras el despliegue, que **infiere** de la entrada cómo generar resultados de salida (predicciones, contenidos, recomendaciones o decisiones) que pueden influir en entornos físicos o virtuales |
+| **Riesgo** | Combinación de la **probabilidad** de un perjuicio y su **gravedad** |
+| **Proveedor** | Quien **desarrolla** un sistema o modelo de IA (o lo encarga) y lo introduce en el mercado o lo pone en servicio **con su nombre o marca**. Puede ser una autoridad pública |
+| **Responsable del despliegue** (*deployer*) | Quien **utiliza** un sistema de IA **bajo su propia autoridad**, salvo en una actividad personal no profesional. Una Administración que usa un sistema es responsable del despliegue |
+| Otros operadores | Representante autorizado, importador y distribuidor |
+| **Modelo de IA de uso general** | Modelo con gran generalidad, capaz de realizar con competencia una amplia variedad de tareas y de integrarse en otros sistemas (los grandes modelos de lenguaje) |
+| **Ultrasuplantación** (*deepfake*) | Imagen, audio o vídeo generado o manipulado que se parece a personas, objetos, lugares o hechos reales y puede inducir a pensar que es auténtico |
+
+- **Alfabetización en IA** (art. 4). El texto original obligaba a proveedores y responsables del despliegue a «garantizar que, en la mayor medida posible», su personal tuviera un **nivel suficiente** de alfabetización. Tras el Ómnibus, deben **adoptar medidas para apoyar la promoción** de esa alfabetización, y el artículo aclara que **no se exige garantizar un nivel específico** de ninguna persona: es una **obligación de medios, no de resultado**. La Comisión publicará ejemplos prácticos y el Consejo de IA adoptará recomendaciones.
+- **Sesgos y datos sensibles** (art. 4 bis, nuevo): permite, **excepcionalmente** y con garantías estrictas, tratar **categorías especiales de datos personales** cuando sea estrictamente necesario para **detectar y corregir sesgos**.
+
+### 11.3 El enfoque basado en el riesgo
+
+El RIA no regula la tecnología en sí, sino sus **usos**, con obligaciones proporcionales al riesgo. Didácticamente se presenta como una **pirámide de cuatro niveles**, más un régimen aparte para los modelos de uso general.
+
+![Pirámide de riesgos del Reglamento de IA. En la cúspide, riesgo inaceptable: prácticas prohibidas del artículo 5, como la puntuación social o la manipulación; debajo, alto riesgo: artículo 6 y anexos I y III, con requisitos, evaluación de la conformidad y supervisión humana; después, riesgo de transparencia del artículo 50: chatbots, contenido sintético y ultrasuplantaciones; en la base, riesgo mínimo, sin obligaciones específicas y con códigos voluntarios. Al lado, los modelos de uso general de los artículos 51 a 55, con un régimen propio y más obligaciones si tienen riesgo sistémico](diagramas/I.7-piramide-riesgos.svg)
+
+*Figura: cuanto mayor es el riesgo, más obligaciones; el riesgo inaceptable se prohíbe.*
+
+| Nivel | Qué incluye | Consecuencia |
+|---|---|---|
+| **Riesgo inaceptable** | **Prácticas prohibidas** (art. 5) | Prohibidas desde el 2‑2‑2025 (las nuevas, desde el 2‑12‑2026) |
+| **Alto riesgo** | Art. 6: componentes de seguridad de productos del **anexo I** y usos del **anexo III** | Requisitos estrictos, evaluación de la conformidad, marcado CE y registro |
+| **Riesgo de transparencia** (limitado) | Sistemas que interactúan con personas, generan contenido sintético, reconocen emociones o crean ultrasuplantaciones (art. 50) | Obligaciones de **información** |
+| **Riesgo mínimo** | El resto: filtros de spam, videojuegos, recomendadores corrientes | Sin obligaciones específicas; **códigos de conducta voluntarios** (art. 95) |
+
+**Prácticas prohibidas** (art. 5.1). Se prohíbe introducir en el mercado, poner en servicio o utilizar sistemas de IA que:
+
+- a) usen **técnicas subliminales**, manipuladoras o engañosas que alteren sustancialmente el comportamiento y causen perjuicios considerables;
+- b) **exploten vulnerabilidades** derivadas de la **edad**, la **discapacidad** o una situación social o económica específica;
+- **b bis)** (Ómnibus, desde el **2‑12‑2026**) **generen o manipulen imágenes, vídeos o audios realistas de las partes íntimas** de una persona identificable, o de esta en actividades **sexualmente explícitas**, **sin su consentimiento** libre, específico, informado, inequívoco y explícito (las aplicaciones de «desnudar» o *nudifiers*);
+- **b ter)** (Ómnibus, desde el **2‑12‑2026**) generen o manipulen **material de abuso sexual de menores** (art. 2, letras c y e, de la Directiva 2011/93/UE);
+- c) hagan **puntuación social** (*social scoring*) que provoque un trato perjudicial injustificado o en contextos ajenos a aquel en que se recogieron los datos;
+- d) evalúen el **riesgo de que una persona cometa un delito** basándose **únicamente** en su perfil o en rasgos de su personalidad (salvo como apoyo a una valoración humana basada en hechos objetivos);
+- e) creen o amplíen **bases de datos de reconocimiento facial** mediante la **extracción no selectiva** de imágenes de internet o de **CCTV**;
+- f) **infieran las emociones** de una persona en el **lugar de trabajo** o en **centros educativos**, salvo por motivos **médicos o de seguridad**;
+- g) hagan **categorización biométrica** para deducir **raza**, opiniones políticas, afiliación sindical, convicciones religiosas o filosóficas, vida sexual u orientación sexual;
+- h) usen la **identificación biométrica remota «en tiempo real»** en espacios de acceso público **con fines policiales**, salvo excepciones tasadas: búsqueda selectiva de **víctimas** de secuestro, trata o explotación sexual y de **personas desaparecidas**; prevención de una **amenaza** específica, importante e inminente para la vida o de un **atentado terrorista**; y localización de **sospechosos** de delitos graves del anexo II castigados con al menos **cuatro años** de prisión. Exige **autorización previa** judicial o de una autoridad administrativa independiente.
+
+**Sistemas de alto riesgo** (art. 6):
+
+- **Anexo I** (art. 6.1): el sistema es un **componente de seguridad** de un producto, o es él mismo un producto, regulado por la legislación de armonización de la UE (máquinas, juguetes, productos sanitarios, ascensores…) y sujeto a una **evaluación de la conformidad por terceros**.
+- **Anexo III** (art. 6.2): **ocho ámbitos**:
+  1. **biometría** (identificación remota, categorización, reconocimiento de emociones);
+  2. **infraestructuras críticas** (componentes de seguridad del tráfico, el agua, el gas, la electricidad…);
+  3. **educación y formación profesional** (admisión, evaluación, vigilancia en exámenes);
+  4. **empleo** y gestión de los trabajadores (selección, ascensos, despidos);
+  5. **acceso a servicios privados esenciales y a servicios y prestaciones públicos esenciales** (por ejemplo, que una autoridad decida si alguien tiene derecho a una prestación, la **solvencia crediticia**, los seguros de vida y salud o la clasificación de llamadas de **emergencia**);
+  6. **garantía del cumplimiento del Derecho** (policía);
+  7. **migración, asilo y control fronterizo**;
+  8. **administración de justicia y procesos democráticos**.
+- **Excepción** (art. 6.3): un sistema del anexo III **no** es de alto riesgo si no plantea un riesgo importante porque solo hace una **tarea de procedimiento limitada**, **mejora** el resultado de una actividad humana ya hecha, **detecta patrones** sin sustituir la valoración humana o hace una **tarea preparatoria**. Pero **siempre** es de alto riesgo si **elabora perfiles** de personas. El proveedor que aplique la excepción debe **documentarla** y **registrar** el sistema.
+
+**Requisitos de los sistemas de alto riesgo** (capítulo III, sección 2):
+
+| Art. | Requisito |
+|---|---|
+| 9 | **Sistema de gestión de riesgos** durante todo el ciclo de vida |
+| 10 | **Datos y gobernanza de datos**: conjuntos de entrenamiento, validación y prueba pertinentes, representativos y, en lo posible, sin errores; examen de los **sesgos** |
+| 11 | **Documentación técnica** |
+| 12 | **Conservación de registros** (*logs*) generados automáticamente |
+| 13 | **Transparencia** e información a los responsables del despliegue (instrucciones de uso) |
+| 14 | **Supervisión humana**: las personas deben poder entender, vigilar, no fiarse en exceso, desatender o **detener** el sistema |
+| 15 | **Precisión, solidez y ciberseguridad** |
+
+**Obligaciones de los operadores**:
+
+- **Proveedores** (arts. 16–17 y 43–49): sistema de **gestión de la calidad**, documentación, **evaluación de la conformidad**, **declaración UE de conformidad**, **marcado CE**, **registro** en la **base de datos de la UE** (art. 49), vigilancia poscomercialización (art. 72) y notificación de **incidentes graves** (art. 73).
+- **Responsables del despliegue** (art. 26): usar el sistema según las instrucciones; encomendar la **supervisión humana** a personas con **competencia, formación y autoridad**; controlar que los datos de entrada sean pertinentes; vigilar el funcionamiento; **conservar los registros**; **informar a los trabajadores** y a sus representantes antes de usarlo en el trabajo; y, si son **autoridades públicas**, **registrar** su uso (art. 49).
+- **Evaluación de impacto relativa a los derechos fundamentales** (art. 27): antes de desplegar un sistema de alto riesgo del anexo III, la deben hacer los **organismos de Derecho público** y las **entidades privadas que prestan servicios públicos**, así como quienes evalúen la **solvencia** o fijen precios de **seguros de vida y salud**. Se exceptúan las infraestructuras críticas. Tras el Ómnibus puede remitirse a la **evaluación de impacto de protección de datos** (art. 35 RGPD) ya hecha, y la Oficina de IA elaborará un cuestionario modelo.
+- **Derecho a explicación** (art. 86): quien se vea afectado por una decisión basada en un sistema de alto riesgo del anexo III con efectos jurídicos o significativos tiene derecho a obtener del responsable del despliegue explicaciones **claras y significativas** sobre el papel del sistema en la decisión.
+
+**Obligaciones de transparencia** (art. 50):
+
+| Apartado | Obligado | Obligación |
+|---|---|---|
+| 50.1 | Proveedor | Diseñar los sistemas que **interactúan con personas** (chatbots) de modo que sepan que hablan con una IA, salvo que sea evidente |
+| 50.2 | Proveedor | **Marcar** el contenido sintético (audio, imagen, vídeo, texto) en un **formato legible por máquina** y detectable como artificial |
+| 50.3 | Responsable del despliegue | Informar a las personas expuestas a un sistema de **reconocimiento de emociones** o de **categorización biométrica** |
+| 50.4 | Responsable del despliegue | **Hacer público** que una **ultrasuplantación** es artificial, y que un texto publicado para **informar sobre asuntos de interés público** se ha generado con IA (salvo revisión humana o control editorial). En obras manifiestamente creativas, satíricas, artísticas o de ficción basta con hacer pública su existencia de forma que no dificulte la exhibición o el disfrute de la obra |
+
+La información se da de forma **clara y distinguible**, como tarde en la **primera interacción o exposición**.
+
+**Modelos de IA de uso general** (capítulo V, arts. 51–55):
+
+- **Todos** los proveedores (art. 53): **documentación técnica**, información a los proveedores que integran el modelo, **política de respeto de los derechos de autor** y un **resumen suficientemente detallado del contenido** usado para entrenarlo. Los modelos con licencia libre y de código abierto quedan exentos de parte de estas obligaciones.
+- **Con riesgo sistémico** (art. 51): los que tienen **capacidades de gran impacto**. Se **presume** cuando el cálculo acumulado de entrenamiento supera **10^25 operaciones de coma flotante** (FLOP), o lo decide la Comisión. Obligaciones adicionales (art. 55): **evaluación** del modelo con **pruebas adversariales**, evaluación y mitigación de riesgos sistémicos, notificación de **incidentes graves** y **ciberseguridad** adecuada.
+- Los **códigos de buenas prácticas** (art. 56) sirven para demostrar el cumplimiento.
+
+### 11.4 Gobernanza y sanciones
+
+| Órgano | Papel |
+|---|---|
+| **Oficina de IA** (art. 64) | En la **Comisión Europea**. Supervisa los **modelos de uso general** y, tras el Ómnibus, tiene competencia exclusiva sobre los sistemas basados en modelos de uso general del mismo proveedor y la IA integrada en plataformas y buscadores de muy gran tamaño (art. 75 y nuevos arts. 75 bis a 75 *quinquies*) |
+| **Consejo Europeo de Inteligencia Artificial** (art. 65) | Un representante por Estado; asesora y coordina. Participan, sin voto, el **Supervisor Europeo de Protección de Datos** y la Oficina de IA |
+| **Foro consultivo** y **grupo de expertos científicos independientes** | Asesoramiento de la sociedad civil, la industria y la academia, y alertas técnicas sobre los modelos |
+| **Autoridades nacionales competentes** (art. 70) | Cada Estado designa al menos una **autoridad notificante** y una **autoridad de vigilancia del mercado**, con un punto de contacto único |
+| **Espacios controlados de pruebas** (*sandboxes*, art. 57) | Entorno supervisado para desarrollar y probar IA innovadora; al menos uno nacional operativo el **2‑8‑2027**. La Oficina de IA puede crear uno a escala de la UE |
+
+**Sanciones** (art. 99). Las fijan los Estados, con estos máximos:
+
+| Infracción | Multa máxima |
+|---|---|
+| **Prácticas prohibidas** (art. 5) | **35 millones €** o el **7 %** del volumen de negocios mundial del ejercicio anterior, **la cifra mayor** |
+| Otras obligaciones de los operadores y organismos notificados (proveedores, representantes, importadores, distribuidores, responsables del despliegue, transparencia del art. 50) | **15 millones €** o el **3 %** |
+| **Información inexacta**, incompleta o engañosa a las autoridades | **7,5 millones €** o el **1 %** |
+| **Pymes** y empresas emergentes | La **menor** de las dos cifras (el Ómnibus lo extiende a las **pequeñas empresas de mediana capitalización**) |
+| Proveedores de **modelos de uso general** (art. 101) | Los impone la **Comisión**: hasta **15 millones €** o el **3 %** |
+
+### 11.5 La adaptación al ordenamiento jurídico español
+
+- El RIA es **directamente aplicable**: no necesita ley de transposición. Pero obliga a los Estados a designar autoridades, regular las **sanciones** y crear los *sandboxes*.
+- **AESIA**, Agencia Española de Supervisión de la Inteligencia Artificial. Su Estatuto se aprobó por el **Real Decreto 729/2023, de 22 de agosto**. Es una **agencia estatal** con sede en **A Coruña** (edificio La Terraza), presentada por el Gobierno como la primera autoridad de supervisión de la IA creada en la UE. Está adscrita al ministerio competente en transformación digital a través de la **Secretaría de Estado de Digitalización e Inteligencia Artificial**, cuyo titular ostenta su **presidencia**. Sus fines son supervisar, asesorar, concienciar y formar y, conforme a la normativa europea, **inspeccionar y sancionar**.
+- **Sandbox** español: el **Real Decreto 817/2023, de 8 de noviembre**, creó un entorno controlado de pruebas para ensayar el cumplimiento del RIA, anterior a su aplicación.
+- **Proyecto de Ley Orgánica para el buen uso y la gobernanza de la inteligencia artificial**: el Gobierno lo presentó al Congreso el **28‑5‑2026** (expediente 121/000096). Regulaba la gobernanza y el régimen sancionador español del RIA, los espacios de pruebas y el buen uso de la IA en el sector público estatal. **Caducó** el **6‑10‑2026** con la **disolución de las Cortes** por el **Real Decreto 806/2026, de 5 de octubre**, que convocó elecciones generales para el **29‑11‑2026**. **A fecha de esta revisión no hay ley española de IA**: se aplica directamente el Reglamento, y la AESIA es la autoridad de supervisión. Si las nuevas Cortes aprueban una ley antes del examen, habrá que estudiarla.
+- **Otras normas españolas que tocan la IA**: el art. 23 de la **Ley 15/2022**, de igualdad de trato (algoritmos con minimización de sesgos, transparencia y rendición de cuentas en las Administraciones); el art. 41 de la **Ley 40/2015** (actuación administrativa automatizada); la **Carta de Derechos Digitales** (no normativa); y la **Guía para la adopción ética de la IA en las Administraciones públicas** (Ministerio para la Transformación Digital y de la Función Pública, noviembre de 2026), que orienta a los organismos para aplicar el RIA según su papel de proveedor, responsable del despliegue o distribuidor.
+- **Relación con el RGPD**: el RIA **no desplaza** la protección de datos. Si un sistema trata datos personales se aplican a la vez el RGPD y la LOPDGDD, en particular el **art. 22 RGPD** (decisiones individuales automatizadas) y la **evaluación de impacto** (art. 35).
+
 ## Normativa y estándares clave
 
 | Norma | Qué regula | Artículos o puntos clave |
@@ -381,6 +542,9 @@ La adoptó el Gobierno en **julio de 2021**. **No tiene carácter normativo**: r
 | **Ley 11/2023** | Reforma de la LOPDGDD | Actuaciones previas de 18 meses; régimen del art. 77 |
 | **Ley 10/2025** | Atención a la clientela | Art. 23.1 LOPDGDD (exclusión publicitaria) |
 | **Carta de Derechos Digitales** (julio de 2021) | Marco no normativo | 28 apartados en 6 bloques |
+| **Reglamento (UE) 2024/1689** (RIA) | Inteligencia artificial | Art. 3 (definiciones); **art. 4** (alfabetización); **art. 5** (prohibiciones); art. 6 y anexos I y III (alto riesgo); arts. 9–15 (requisitos); art. 26 (responsables del despliegue); **art. 27** (evaluación de impacto en derechos fundamentales); **art. 50** (transparencia); arts. 51–55 (uso general, 10^25 FLOP); art. 57 (*sandboxes*); **art. 99** (35 M€/7 %, 15 M€/3 %, 7,5 M€/1 %); art. 113 (calendario) |
+| **Reglamento (UE) 2026/1744** (Ómnibus digital sobre IA) | Modificación del RIA | En vigor el 27‑7‑2026; alto riesgo el 2‑12‑2027 (anexo III) y el 2‑8‑2028 (anexo I); nuevas prohibiciones (art. 5.1 b bis y b ter) desde el 2‑12‑2026; art. 4 como obligación de medios; art. 4 bis (sesgos) |
+| **RD 729/2023** | Estatuto de la AESIA | Agencia estatal con sede en A Coruña |
 
 ## Lo que más cae en el examen
 
@@ -403,6 +567,14 @@ La adoptó el Gobierno en **julio de 2021**. **No tiene carácter normativo**: r
 
 ## Trampas habituales
 
+- **Fechas del RIA**: las obligaciones de **alto riesgo** ya **no** empiezan el 2‑8‑2026: tras el Ómnibus son el **2‑12‑2027** (anexo III) y el **2‑8‑2028** (anexo I). Las prohibiciones y la alfabetización rigen desde el **2‑2‑2025**; los modelos de uso general, desde el **2‑8‑2025**.
+- **Alfabetización en IA** (art. 4): desde el Ómnibus es una obligación de **medios** (adoptar medidas para promoverla), no de garantizar un nivel concreto. El art. 15 es «precisión, solidez y ciberseguridad», no el 4.
+- **Proveedor** desarrolla y comercializa con su nombre; **responsable del despliegue** usa el sistema bajo su autoridad. Una Administración que usa un sistema de IA es responsable del despliegue.
+- **Reconocimiento de emociones**: prohibido en el **trabajo** y en la **educación** (salvo motivos médicos o de seguridad); en otros ámbitos es de **alto riesgo** o tiene obligaciones de transparencia.
+- **Identificación biométrica remota en tiempo real** con fines policiales: prohibida salvo excepciones tasadas y con **autorización previa**. Un *chatbot* no es de alto riesgo: tiene una obligación de **transparencia** (art. 50).
+- **Multas del RIA**: **35 M€ o 7 %** por prácticas prohibidas (frente a los 20 M€ o 4 % del RGPD); para las pymes se aplica la cifra **menor**.
+- **Riesgo sistémico** de un modelo de uso general: se presume por encima de **10^25 FLOP** de entrenamiento.
+- **AESIA**: sede en **A Coruña**, RD **729/2023**; no confundir con la AEPD (Madrid, Justicia) ni con el BSC‑CNS (ALIA). **No hay ley española de IA** vigente: el proyecto caducó con la disolución de las Cortes en 2026.
 - **Edad del consentimiento**: **14 años** en España (no 13 ni 16). El RGPD fija **16** y permite bajar hasta **13**.
 - **Plazos de los derechos**: **1 mes**, prorrogable **2 meses** más (no «30 días hábiles»). El acceso es **repetitivo** si se ejerce más de una vez en **6 meses**.
 - **Brechas**: a la autoridad, en **72 horas** (si es posible). A los afectados, solo si hay **alto riesgo**. Notificar **tarde o de forma defectuosa** es **leve**; **no notificar** es **grave**.
@@ -426,6 +598,11 @@ La adoptó el Gobierno en **julio de 2021**. **No tiene carácter normativo**: r
 
 ## Repaso rápido
 
+- RIA (Reglamento 2024/1689): en vigor el 1‑8‑2024; prohibiciones y alfabetización el 2‑2‑2025; uso general y sanciones el 2‑8‑2025; aplicación general el 2‑8‑2026.
+- Ómnibus (Reglamento 2026/1744): en vigor el 27‑7‑2026; nuevas prohibiciones (*nudifiers* y material de abuso infantil) el 2‑12‑2026; alto riesgo el 2‑12‑2027 (anexo III) y el 2‑8‑2028 (anexo I); autoridades públicas, como tarde, el 2‑8‑2030.
+- Pirámide de riesgo: inaceptable (art. 5), alto (art. 6, anexos I y III), transparencia (art. 50) y mínimo; régimen propio de los modelos de uso general (arts. 51–55).
+- Alto riesgo: gestión de riesgos, datos, documentación, registros, transparencia, supervisión humana y precisión, solidez y ciberseguridad (arts. 9–15); evaluación de impacto en derechos fundamentales para organismos públicos (art. 27).
+- Multas: 35 M€/7 %, 15 M€/3 % y 7,5 M€/1 %. AESIA en A Coruña (RD 729/2023); sin ley española de IA.
 - Fundamento: art. 18.4 CE (STC 292/2000), art. 8 de la Carta de la UE y art. 16 TFUE.
 - RGPD: aplicable desde el 25‑5‑2018; deroga la Directiva 95/46/CE.
 - LOPDGDD: en vigor el 7‑12‑2018; deroga la LO 15/1999; los fines penales se rigen por la LO 7/2021.
@@ -454,3 +631,9 @@ La adoptó el Gobierno en **julio de 2021**. **No tiene carácter normativo**: r
 - [Agencia Española de Protección de Datos: herramientas (Facilita RGPD y otras)](https://www.aepd.es/guias-y-herramientas/herramientas)
 - [Carta de Derechos Digitales (Gobierno de España, 2021)](https://digital.gob.es/content/dam/portal-mtdfp/avance-digital/ministerio/programas/programas-para-avance-digital/espana_digital/carta_derechos_digitales_redes_140721.pdf)
 - [Constitución Española, art. 18 (BOE)](https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229)
+- [Reglamento (UE) 2024/1689, de Inteligencia Artificial (BOE, DOUE‑L‑2024‑81079)](https://www.boe.es/buscar/doc.php?id=DOUE-L-2024-81079)
+- [Reglamento (UE) 2026/1744, Ómnibus digital sobre IA (BOE, DOUE‑L‑2026‑81147)](https://www.boe.es/buscar/doc.php?id=DOUE-L-2026-81147)
+- [Real Decreto 729/2023, Estatuto de la AESIA (BOE)](https://www.boe.es/buscar/act.php?id=BOE-A-2023-18911)
+- [Real Decreto 817/2023, entorno controlado de pruebas de IA (BOE)](https://www.boe.es/buscar/doc.php?id=BOE-A-2023-22767)
+- [Proyecto de Ley Orgánica para el buen uso y la gobernanza de la IA, 121/000096 (Congreso de los Diputados)](https://www.congreso.es/es/proyectos-de-ley)
+- [Guía para la adopción ética de la IA en las Administraciones públicas, nota de prensa del MTDFP (19‑11‑2026)](https://digital.gob.es/comunicacion/notas-prensa/secretaria-digitalizacion-e-inteligencia-artificial/2026/11/publicada-la--guia-para-la-adopcion-etica-de-la-inteligencia-art)

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 456" width="880" height="456" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Cuadro de mando de explotación de CLASIFICA (semana 14)</title>
+  <desc id="descripcion">Ocho indicadores en tarjetas. Uso medio de GPU en entrenamiento: 87 %. Peticiones por segundo a la API de inferencia: 42 (pico 65). Latencia p95: 1,8 s, con objetivo de 2 s o menos, en verde. Tasa de errores 5xx: 0,4 %, objetivo menor del 1 %, en verde. Disponibilidad del mes: 99,82 %, con SLA del 99,5 %, en verde. Exactitud en el conjunto de validación semanal: 91,2 %, la semana 10 era 95,0 %, en ámbar. Deriva de datos (índice PSI): 0,31, umbral de alerta 0,25, en rojo. Espacio libre en Lustre: 12 %, umbral 15 %, en rojo.</desc>
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#64748b"/></marker>
+  </defs>
+  <rect x="1" y="1" width="878" height="454" rx="14" fill="#ffffff" stroke="#d1d5db" stroke-width="1.5"/>
+  <g font-family="Inter, system-ui, sans-serif" font-size="14" fill="#1f2937">
+    <text x="30" y="36" font-size="17" text-anchor="start" fill="#1f2937" font-weight="700">CLASIFICA · cuadro de mando de explotación (semana 14)</text>
+    <text x="850" y="36" font-size="13" text-anchor="end" fill="#475569">Grafana</text>
+    <rect x="30" y="60" width="196" height="160" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="44" y="88" font-size="14" text-anchor="start" fill="#1f2937" font-weight="600">Uso medio de GPU</text>
+    <text x="44" y="146" font-size="34" text-anchor="start" fill="#1f2937" font-weight="700">87 %</text>
+    <text x="44" y="176" font-size="13" text-anchor="start" fill="#475569">entrenamiento</text>
+    <rect x="238" y="60" width="196" height="160" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="252" y="88" font-size="14" text-anchor="start" fill="#1f2937" font-weight="600">Peticiones / s</text>
+    <text x="252" y="146" font-size="34" text-anchor="start" fill="#1f2937" font-weight="700">42</text>
+    <text x="252" y="176" font-size="13" text-anchor="start" fill="#475569">pico: 65</text>
+    <rect x="446" y="60" width="196" height="160" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+    <text x="460" y="88" font-size="14" text-anchor="start" fill="#1f2937" font-weight="600">Latencia p95</text>
+    <text x="460" y="146" font-size="34" text-anchor="start" fill="#1f2937" font-weight="700">1,8 s</text>
+    <text x="460" y="176" font-size="13" text-anchor="start" fill="#475569">objetivo ≤ 2 s</text>
+    <rect x="460" y="188" width="34" height="22" rx="11" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+    <text x="468" y="204" font-size="13" text-anchor="start" fill="#059669" font-weight="700">OK</text>
+    <rect x="654" y="60" width="196" height="160" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+    <text x="668" y="88" font-size="14" text-anchor="start" fill="#1f2937" font-weight="600">Errores 5xx</text>
+    <text x="668" y="146" font-size="34" text-anchor="start" fill="#1f2937" font-weight="700">0,4 %</text>
+    <text x="668" y="176" font-size="13" text-anchor="start" fill="#475569">objetivo &lt; 1 %</text>
+    <rect x="668" y="188" width="34" height="22" rx="11" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+    <text x="676" y="204" font-size="13" text-anchor="start" fill="#059669" font-weight="700">OK</text>
+    <rect x="30" y="240" width="196" height="160" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+    <text x="44" y="268" font-size="14" text-anchor="start" fill="#1f2937" font-weight="600">Disponibilidad (mes)</text>
+    <text x="44" y="326" font-size="34" text-anchor="start" fill="#1f2937" font-weight="700">99,82 %</text>
+    <text x="44" y="356" font-size="13" text-anchor="start" fill="#475569">SLA: 99,5 %</text>
+    <rect x="44" y="368" width="34" height="22" rx="11" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+    <text x="52" y="384" font-size="13" text-anchor="start" fill="#059669" font-weight="700">OK</text>
+    <rect x="238" y="240" width="196" height="160" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="252" y="268" font-size="14" text-anchor="start" fill="#1f2937" font-weight="600">Exactitud (validación)</text>
+    <text x="252" y="326" font-size="34" text-anchor="start" fill="#1f2937" font-weight="700">91,2 %</text>
+    <text x="252" y="356" font-size="13" text-anchor="start" fill="#475569">semana 10: 95,0 %</text>
+    <rect x="252" y="368" width="79" height="22" rx="11" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+    <text x="260" y="384" font-size="13" text-anchor="start" fill="#d97706" font-weight="700">VIGILAR</text>
+    <rect x="446" y="240" width="196" height="160" rx="10" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+    <text x="460" y="268" font-size="14" text-anchor="start" fill="#1f2937" font-weight="600">Deriva de datos (PSI)</text>
+    <text x="460" y="326" font-size="34" text-anchor="start" fill="#1f2937" font-weight="700">0,31</text>
+    <text x="460" y="356" font-size="13" text-anchor="start" fill="#475569">umbral de alerta: 0,25</text>
+    <rect x="460" y="368" width="70" height="22" rx="11" fill="#ffffff" stroke="#e11d48" stroke-width="1.5"/>
+    <text x="468" y="384" font-size="13" text-anchor="start" fill="#e11d48" font-weight="700">ALERTA</text>
+    <rect x="654" y="240" width="196" height="160" rx="10" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+    <text x="668" y="268" font-size="14" text-anchor="start" fill="#1f2937" font-weight="600">Espacio libre Lustre</text>
+    <text x="668" y="326" font-size="34" text-anchor="start" fill="#1f2937" font-weight="700">12 %</text>
+    <text x="668" y="356" font-size="13" text-anchor="start" fill="#475569">umbral: 15 %</text>
+    <rect x="668" y="368" width="70" height="22" rx="11" fill="#ffffff" stroke="#e11d48" stroke-width="1.5"/>
+    <text x="676" y="384" font-size="13" text-anchor="start" fill="#e11d48" font-weight="700">ALERTA</text>
+    <text x="440" y="436" font-size="13" text-anchor="middle" fill="#475569">Verde: dentro del objetivo · Ámbar: vigilar · Rojo: alerta activa en Alertmanager</text>
+  </g>
+</svg>

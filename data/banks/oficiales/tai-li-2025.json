@@ -21,6 +21,12 @@
         "sha256": "68b7942718e9c3f3bd9c39a1d6414afec09f79306efff4b0a70a1c1f4a038f7a"
       },
       {
+        "kind": "plantilla_definitiva",
+        "title": "Plantilla definitiva modelo A (escaneada; transcrita a mano)",
+        "url": "https://sede.inap.gob.es/sites/sede/files/public/2026-10/PlantillarespuestasDefTAI-L-A_G4WN8WY1M8_154AB89SD658.pdf",
+        "sha256": "2535da974513214a63f18aeea58055a1e28139df0e6716981237546fe7afac9d"
+      },
+      {
         "kind": "plantilla_provisional",
         "title": "Plantilla provisional modelo A (actualizada)",
         "url": "https://sede.inap.gob.es/sites/sede/files/public/2026-05/Plantilla%20respuestas%20TAI-L-A_act.pdf",
@@ -40,14 +46,14 @@
       },
       {
         "kind": "otro",
-        "title": "Plantilla provisional modelo B (actualizada; solo verificación cruzada)",
-        "url": "https://sede.inap.gob.es/sites/sede/files/public/2026-05/Plantilla%20respuestas%20TAI-L-B_act.pdf",
-        "sha256": "db4e16416e494ce6ecea1f3f2ddd6bd20e76e6f856ae19e781e49bd474138049"
+        "title": "Plantilla definitiva modelo B (escaneada; solo verificación cruzada)",
+        "url": "https://sede.inap.gob.es/sites/sede/files/public/2026-10/PlantillarespuestasDefTAI-L-B_35JU78W1JX_154AB89SD658.pdf",
+        "sha256": "32724afbe77505dee78f937ccec91ec55bd0d56e76912598f0aaeebefacdfbad"
       }
     ],
-    "answer_key": "provisional",
-    "retrieved": "2026-10-11",
-    "notes": "Convocatoria: Resolución de 18 de diciembre de 2025 de la Secretaría de Estado de Función Pública (BOE 22/12/2025). Transcripción del cuadernillo modelo A con la plantilla PROVISIONAL modelo A (versión «actualizada» publicada por el INAP); a 11/10/2026 no se ha publicado la plantilla definitiva: las respuestas pueden cambiar y deben revisarse cuando se publique. El bloque de cada supuesto se asigna por su contenido (bloque III: desarrollo de sistemas; bloque IV: sistemas y comunicaciones), de acuerdo con las normas de la convocatoria (se ofrecen dos supuestos, uno de cada bloque). Verificado contra el modelo B con su plantilla provisional. Ninguna pregunta anulada en la plantilla provisional."
+    "answer_key": "definitiva",
+    "retrieved": "2026-12-21",
+    "notes": "Convocatoria: Resolución de 18 de diciembre de 2025 de la Secretaría de Estado de Función Pública (BOE 22/12/2025). Transcripción del cuadernillo modelo A con la plantilla DEFINITIVA modelo A (publicada el 29/10/2026). Las plantillas definitivas son escaneos sin capa de texto: sus letras están transcritas a mano en la configuración («transcription») y se cotejan con la plantilla provisional, que sí tiene texto; solo cambian dos entradas, ambas anuladas. Por la regla del anexo V (las reservas se valoran «por su orden»), la reserva 1 de la primera parte sustituye a la pregunta anulada. El bloque de cada supuesto se asigna por su contenido (bloque III: desarrollo de sistemas; bloque IV: sistemas y comunicaciones), de acuerdo con las normas de la convocatoria (se ofrecen dos supuestos, uno de cada bloque). Verificado contra el modelo B con su plantilla definitiva (B-17 = A-20). Anuladas en la plantilla definitiva: p1-020, p2-s1-r2. Cambios respecto a la plantilla provisional: p1-020: provisional C → definitiva ANULADA; p2-s1-r2: provisional C → definitiva ANULADA."
   },
   "sections": [
     {
@@ -679,10 +685,10 @@
             "Los registros telemáticos realizarán y anotarán entradas y salidas de escritos y comunicaciones en días inhábiles, aunque no compute a efectos de los plazos.",
             "En lo que respecta a registros telemáticos referentes a trámites cuya instrucción y resolución corresponda a órganos cuya competencia esté territorialmente delimitada a una comunidad autónoma, provincia o municipio, serán días inhábiles los así declarados en el ámbito territorial correspondiente."
           ],
-          "answer": "C",
-          "annulled": false,
+          "answer": null,
+          "annulled": true,
           "topic": "I.8",
-          "explanation": "El precepto citado es en realidad el **art. 18 del RD 772/1999**, que **añadió el RD 209/2003** (art. 3.1); el RD 209/2003 no tiene art. 18. Regulaba el cómputo de plazos de los registros telemáticos: a) solo son inhábiles los días declarados para todo el territorio nacional, más los del ámbito territorial cuando el órgano tenga competencia delimitada a una comunidad autónoma, provincia o municipio; b) lo recibido en día inhábil se entiende presentado en la primera hora del primer día hábil siguiente; y c) «los registros telemáticos **no realizarán ni anotarán salidas** de escritos y comunicaciones en días inhábiles». Por eso **C** es la incorrecta. Ojo: la pregunta (examen de 2026) cita una norma que **ya no estaba vigente**: el RD 1671/2009 derogó ese artículo en 2009. Hoy la regla está en el **art. 31.2 de la Ley 39/2015**.",
+          "explanation": "El precepto citado es en realidad el **art. 18 del RD 772/1999**, que **añadió el RD 209/2003** (art. 3.1); el RD 209/2003 no tiene art. 18. Regulaba el cómputo de plazos de los registros telemáticos: a) solo son inhábiles los días declarados para todo el territorio nacional, más los del ámbito territorial cuando el órgano tenga competencia delimitada a una comunidad autónoma, provincia o municipio; b) lo recibido en día inhábil se entiende presentado en la primera hora del primer día hábil siguiente; y c) «los registros telemáticos **no realizarán ni anotarán salidas** de escritos y comunicaciones en días inhábiles». Por eso la plantilla provisional daba **C** como incorrecta. Ojo: la pregunta (examen de 2026) cita una norma que **ya no estaba vigente**: el RD 1671/2009 derogó ese artículo en 2009. Hoy la regla está en el **art. 31.2 de la Ley 39/2015**. **Anulada en la plantilla definitiva** (29/10/2026; es la B-17 del modelo B): la CPS no da el motivo, aunque lo más probable es la norma derogada. En su lugar puntúa la **reserva 1** de la primera parte.",
           "option_notes": [
             "Es correcta: así lo dispone el art. 18 del RD 772/1999.",
             "Es correcta: así lo dispone el art. 18 del RD 772/1999 (y hoy el art. 31.2 de la Ley 39/2015).",
@@ -3472,10 +3478,10 @@
             "Implementar un LifecycleListener y registrarlo en el elemento `<server>` del fichero \"server.xml\".",
             "Definir en Tomcat una Valve personalizada en el elemento `<Server>` con el método de limpieza."
           ],
-          "answer": "C",
-          "annulled": false,
+          "answer": null,
+          "annulled": true,
           "topic": "III.5",
-          "explanation": "Tomcat notifica los eventos del ciclo de vida de sus componentes (*Server*, *Service*, *Engine*…) a las clases que implementan **`LifecycleListener`**. Registrada con `<Listener className=\"…\"/>` dentro de **`<Server>`** en `server.xml`, recibe el evento **`after_stop`** cuando **Catalina se ha detenido por completo**, aún dentro de la JVM. **Aviso**: esta misma pregunta se **anuló** en la plantilla definitiva de promoción interna 2025 (la provisional daba C), así que podría anularse también aquí; un posible defecto es que la opción C escribe `<server>` en minúsculas, y XML distingue mayúsculas.",
+          "explanation": "Tomcat notifica los eventos del ciclo de vida de sus componentes (*Server*, *Service*, *Engine*…) a las clases que implementan **`LifecycleListener`**. Registrada con `<Listener className=\"…\"/>` dentro de **`<Server>`** en `server.xml`, recibe el evento **`after_stop`** cuando **Catalina se ha detenido por completo**, aún dentro de la JVM. **Anulada en la plantilla definitiva** (29/10/2026), igual que esta misma pregunta en la de promoción interna 2025 (en ambas la provisional daba C). La CPS no da el motivo; un posible defecto es que la opción C escribe `<server>` en minúsculas, y XML distingue mayúsculas.",
           "option_notes": [
             "Un shutdown hook pertenece a la JVM: los hooks se ejecutan en paralelo y sin orden garantizado, así que no aseguran que Catalina ya se haya detenido.",
             "@PreDestroy se invoca al destruir un componente de la aplicación (al parar su contexto), antes de que Catalina termine de detenerse.",
@@ -3493,7 +3499,7 @@
           "media": [],
           "outdated": false,
           "outdated_note": null,
-          "needs_review": true
+          "needs_review": false
         },
         {
           "id": "tai-li-2025-p2-s1-r3",

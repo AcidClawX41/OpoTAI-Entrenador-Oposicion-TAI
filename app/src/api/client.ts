@@ -22,6 +22,8 @@ import type {
   DestinationSimulation,
   ExamPaper,
   ExamSpec,
+  ExtraChapter,
+  ExtraModule,
   Letter,
   LocalityInfo,
   ManualGradeInput,
@@ -130,6 +132,10 @@ export const api = {
   // Teoría
   getTheoryIndex: () => call<TheorySummary[]>("get_theory_index"),
   getTheory: (topic_id: string) => call<TheoryTopic>("get_theory", { topic_id }),
+
+  // Teoría extra, fuera del temario TAI (p. ej. inglés técnico)
+  getExtraIndex: (module_id: string) => call<ExtraModule>("get_extra_index", { module_id }),
+  getExtraChapter: (module_id: string, chapter_id: string) => call<ExtraChapter>("get_extra_chapter", { module_id, chapter_id }),
 };
 
 export type Api = typeof api;

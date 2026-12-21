@@ -22,6 +22,9 @@ function engine(): MockEngine {
   const dev = {
     banks: [json<BankFile>("banks/oficiales/tai-li-2018.json"), json<BankFile>("banks/oficiales/tai-li-2018-ej2.json")],
     temario: null,
+    temario_changes: [],
+    cutoffs: {},
+    general_plazas: {},
     schemes: scoring.schemes.filter((s) => s.id === "tai-li-2018"),
     default_scheme: null,
     convocatorias: [],
@@ -33,6 +36,7 @@ function engine(): MockEngine {
     tiers: [],
     localities: [],
     theory: [],
+    priorities: [],
     license: null,
   } as DevData;
   return new MockEngine(new Registry(dev));

@@ -15,6 +15,7 @@ import { DATA_QUALITY_LABEL } from "@/lib/labels";
 import { Badge } from "@/components/ui/Badge";
 import { Collapsible, Tooltip } from "@/components/ui/overlays";
 import { Progress } from "@/components/ui/misc";
+import { OutlookBanner } from "./OutlookBanner";
 import { RankRange, TIER_ICON, TierMeters } from "./parts";
 
 function probabilityTone(p: number): "success" | "warning" | "danger" {
@@ -86,6 +87,8 @@ export function PredictionPanel({ prediction: p, showObserved = true, className 
           </Badge>
         </Tooltip>
       </header>
+
+      {p.outlook ? <OutlookBanner outlook={p.outlook} className="mx-6 mt-5" /> : null}
 
       <div className="grid gap-x-8 gap-y-6 p-6 @4xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div className="min-w-0 space-y-5">

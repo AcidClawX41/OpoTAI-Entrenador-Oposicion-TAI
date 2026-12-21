@@ -36,13 +36,15 @@ const joint: ScoringScheme = {
 };
 
 function section(id: string, kind: "theory" | "case", questions: number, reserve: number): SectionSummary {
-  return { id, part: kind === "case" ? 2 : 1, kind, title: id, block: kind === "case" ? "III" : null, question_count: questions, reserve_count: reserve, statement: null };
+  return { id, part: kind === "case" ? 2 : 1, kind, title: id, block: kind === "case" ? "III" : null, blocks: kind === "case" ? ["III"] : [], question_count: questions, reserve_count: reserve, statement: null };
 }
 
 function bank(over: Partial<BankSummary>): BankSummary {
   return {
     id: "b",
     kind: "official",
+    experimental: false,
+    technical_english: false,
     title: "TAI",
     description: null,
     access: "libre",

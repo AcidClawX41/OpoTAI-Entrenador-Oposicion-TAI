@@ -12,11 +12,15 @@
 //!    distribución de referencia (plazas = las del turno general en ingreso libre, porque las del
 //!    cupo de discapacidad desiertas no se le acumulan), nunca por debajo del suelo y con ruido Normal(0; 0,03)
 //!    truncado al suelo. Si hay más plazas que aptos tuvo la referencia, el corte es el suelo.
-//!    Con calificación por partes, la 1.ª parte actúa de filtro amplio (en 2025, 3.090 aptos):
-//!    su corte estimado es el suelo; las demás partes usan el corte por ranking
+//!    Si la referencia se califica igual que la objetivo y publica sus cortes por partes (2025
+//!    para 2026: 24/80 y 9,67/20), el corte estimado de cada parte es el real de la referencia.
+//!    Si no, con calificación por partes la 1.ª parte actúa de filtro amplio: su corte estimado
+//!    es el suelo; las demás partes usan el corte por ranking
 //!    (`docs/investigacion/modelo-plazas-destinos.md` §1). Las partes son eliminatorias.
-//! 3. **Aprobado**: todas las unidades ≥ corte. **Puesto**: `#(ratios de referencia > ratio
-//!    del usuario) + 1`, escalado por presentados objetivo/referencia. **Plaza**: aprobado y
+//! 3. **Aprobado**: todas las unidades ≥ corte. **Puesto**: con una referencia de la misma
+//!    escala (2025 → 2026), `#(notas reales de sus aptos > nota del usuario con los cortes de
+//!    la referencia) + 1`; si no, `#(ratios de referencia > ratio del usuario) + 1`. En ambos
+//!    casos, escalado por presentados objetivo/referencia. **Plaza**: aprobado y
 //!    puesto ≤ plazas.
 //! 4. **Destinos**: `q = puesto/plazas` → índice `j = ceil(q · total_ref)`; una zona o
 //!    localidad está disponible si hubo alguna adjudicación allí con orden ≥ `j`.
@@ -35,12 +39,14 @@ pub use destinations::{
     DestinationContext, DestinationRequest, category_of, simulate as simulate_destinations,
 };
 pub use reference::{
-    DestinationModel, LocalityIndex, LocalityStat, ReferenceDistribution, ReferenceKind,
-    build_destinations, build_reference,
+    DestinationModel, GradeRanking, LocalityIndex, LocalityStat, ReferenceDistribution,
+    ReferenceKind, build_destinations, build_reference,
 };
 pub use sampling::inverse_normal_cdf;
 
-use crate::api::{CityProbability, DataQuality, Prediction, RankEstimate, TierProbability};
+use crate::api::{
+    CityProbability, DataQuality, PlazaOutlook, Prediction, RankEstimate, TierProbability,
+};
 use crate::catalog::Catalog;
 use crate::defaults::{CUTOFF_NOISE_SD, DEFAULT_TURNOUT, MONTE_CARLO_SAMPLES};
 use crate::model::{Access, Convocatoria, Locality, ScoringScheme, TierDef, TierId};
@@ -95,6 +101,17 @@ pub struct PredictionContext {
     pub localities: Vec<Locality>,
     pub data_quality: DataQuality,
     pub seed: u64,
+    /// Último puesto con plaza de la convocatoria de referencia (2025: puesto 844 con 52,38).
+    pub last_place: Option<LastPlace>,
+}
+
+/// Último aspirante con plaza de una convocatoria (`cutoff.last_rank` y `cutoff.last_grade`).
+#[derive(Debug, Clone, PartialEq)]
+pub struct LastPlace {
+    pub convocatoria: String,
+    pub year: i32,
+    pub rank: u32,
+    pub grade: f64,
 }
 
 /// Origen del número de presentados de la convocatoria objetivo.
@@ -220,7 +237,21 @@ impl PredictionContext {
         let reserved_plazas = target
             .and_then(|c| Some(c.plazas.total()?.saturating_sub(plazas?)))
             .filter(|r| *r > 0);
+        let last_place = reference
+            .convocatoria
+            .as_deref()
+            .and_then(|id| catalog.convocatoria(id))
+            .and_then(|c| {
+                let cut = c.cutoff.as_ref()?;
+                Some(LastPlace {
+                    convocatoria: c.id.clone(),
+                    year: c.year,
+                    rank: cut.last_rank?,
+                    grade: cut.last_grade?,
+                })
+            });
         PredictionContext {
+            last_place,
             reserved_plazas,
             target_label: target
                 .map(target_label)
@@ -268,6 +299,8 @@ impl PredictionContext {
 
     /// Corte estimado sin ruido (ratio) de la unidad `index` sin corte oficial.
     ///
+    /// - Referencia con la misma calificación que la objetivo y cortes oficiales por unidad
+    ///   (2025 para 2026): el corte real de esa unidad en la referencia.
     /// - Sin datos de notas (referencia sintética): el suelo.
     /// - Calificación por partes: la 1.ª unidad es un filtro amplio → suelo; las demás, el
     ///   ratio del puesto `k_ref` en la referencia.
@@ -275,6 +308,15 @@ impl PredictionContext {
     ///
     /// Si `k_ref` supera los aptos de la referencia, el suelo.
     fn estimated_ratio(&self, index: usize, floor: f64) -> f64 {
+        // Referencia calificada igual que la objetivo (2025 → 2026): su corte real por unidad.
+        if let Some(r) = self
+            .reference
+            .grade_ranking
+            .as_ref()
+            .and_then(|g| g.unit_cut_ratios.get(index))
+        {
+            return r.max(floor);
+        }
         let multi = self.scheme.grading.units.len() > 1;
         if self.reference.kind == ReferenceKind::Synthetic || (multi && index == 0) {
             return floor;
@@ -601,7 +643,27 @@ impl<'a> Sampler<'a> {
         });
         let user_ratio = if wsum > 0.0 { rsum / wsum } else { 0.0 };
         let mut rank_ref = ctx.reference.rank_of(user_ratio) as f64;
-        if let Some(directs) = &self.by_parts {
+        if let Some(gr) = &ctx.reference.grade_ranking {
+            // Nota con los cortes reales de la referencia, comparada con las de sus aptos.
+            let (ref_grade, ref_pass) = units.iter().zip(&gr.unit_cut_ratios).fold(
+                (0.0, true),
+                |(sum, ok), (unit, ratio)| {
+                    let (d, n) = part_direct
+                        .iter()
+                        .filter(|(part, _, _, _)| unit.parts.contains(part))
+                        .fold((0.0, 0.0), |acc, (_, d, n, _)| (acc.0 + d, acc.1 + n));
+                    let (g, passed) = transform(d, n, ratio * n, unit.pass_grade, unit.max_grade);
+                    (sum + g, ok && passed)
+                },
+            );
+            let behind_all = (gr.len() + 1) as f64;
+            rank_ref = if all_pass && ref_pass {
+                gr.rank_of_grade(ref_grade) as f64
+            } else {
+                // Quien no habría superado los cortes de la referencia queda detrás de sus aptos.
+                rank_ref.max(behind_all)
+            };
+        } else if let Some(directs) = &self.by_parts {
             let (better, passers) = self.rank_by_parts(directs, &unit_cuts, grade_sum);
             rank_ref = if all_pass {
                 (better + 1) as f64
@@ -842,10 +904,62 @@ pub fn predict(ctx: &PredictionContext, req: &PredictionRequest<'_>) -> Predicti
         verdict: text::verdict(&summary),
         reasoning: text::reasoning(&summary),
         assumptions: text::assumptions(&summary),
+        outlook: text::outlook(
+            ctx,
+            &text::OutlookInput {
+                p_pass,
+                p_plaza,
+                rank,
+                observed_grade: req.observed_grade,
+                // Probabilidad de poder elegir cada ciudad si se obtiene plaza.
+                cities: top_cities
+                    .iter()
+                    .map(|c| {
+                        let conditional = if p_plaza > 0.0 {
+                            (c.probability / p_plaza).min(1.0)
+                        } else {
+                            0.0
+                        };
+                        (c.locality.clone(), conditional)
+                    })
+                    .collect(),
+            },
+        ),
         tiers,
         p_big_city_outside_madrid,
         top_cities,
         preferred: preferred_out,
         data_quality: ctx.data_quality,
     }
+}
+
+/// Valoración de la plaza a partir de las muestras (`cities`: probabilidad de poder elegir cada
+/// localidad si se obtiene plaza) (la misma en la predicción y en el simulador).
+pub(crate) fn outlook_from_samples(
+    ctx: &PredictionContext,
+    sampler: &Sampler<'_>,
+    samples: &[Sample],
+    observed_grade: f64,
+    cities: Vec<(String, f64)>,
+) -> Option<PlazaOutlook> {
+    let kf = samples.len().max(1) as f64;
+    let p_pass = samples.iter().filter(|s| s.all_pass).count() as f64 / kf;
+    let p_plaza = samples.iter().filter(|s| sampler.has_plaza(s)).count() as f64 / kf;
+    let mut ranks: Vec<f64> = samples.iter().map(|s| s.rank).collect();
+    ranks.sort_by(f64::total_cmp);
+    let rank = RankEstimate {
+        p10: quantile_sorted(&ranks, 0.10).round(),
+        p50: quantile_sorted(&ranks, 0.50).round(),
+        p90: quantile_sorted(&ranks, 0.90).round(),
+    };
+    text::outlook(
+        ctx,
+        &text::OutlookInput {
+            p_pass,
+            p_plaza,
+            rank,
+            observed_grade,
+            cities,
+        },
+    )
 }

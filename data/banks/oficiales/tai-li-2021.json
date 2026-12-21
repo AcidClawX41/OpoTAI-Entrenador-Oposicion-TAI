@@ -3136,7 +3136,7 @@
           ],
           "answer": "A",
           "annulled": false,
-          "topic": "III.2",
+          "topic": "II.6",
           "explanation": "**Keras** es una biblioteca de Python de alto nivel para **aprendizaje automático y redes neuronales (*deep learning*)**; desde TensorFlow 2 es su API principal (`tf.keras`), y Keras 3 funciona también sobre JAX y PyTorch. Otras bibliotecas de *machine learning* en Python: scikit-learn, TensorFlow y PyTorch. Las demás opciones tienen otros fines.",
           "option_notes": [
             null,

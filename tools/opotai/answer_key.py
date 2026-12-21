@@ -11,6 +11,10 @@ Las plantillas del INAP son listas ``N. letra`` repartidas en columnas, con cabe
 4. asigna cada entrada a la sección/reserva vigente según las cabeceras.
 
 Resultado: ``{section_id: {"questions": {n: Entry}, "reserve": {n: Entry}}}``.
+
+Las plantillas **escaneadas sin capa de texto** (p. ej. las definitivas de TAI-L 2025) no se pueden
+leer así: la configuración las transcribe a mano en ``transcription`` (una letra por pregunta y
+``-`` para ANULADA) y :func:`load_answer_key` comprueba que el PDF de verdad no tiene texto.
 """
 
 from __future__ import annotations
@@ -218,3 +222,47 @@ def compile_markers(spec: list[dict]) -> list[KeyMarker]:
         KeyMarker(pattern=re.compile(m["pattern"]), section=m.get("section"), reserve=m.get("reserve"))
         for m in spec
     ]
+
+
+def key_from_letters(spec: dict, allow_annulled: bool = False) -> AnswerKey:
+    """``{"p1": {"questions": "ABCD…", "reserve": "AB-"}, …}`` → plantilla (espacios ignorados).
+
+    Con ``allow_annulled`` el guion ``-`` marca una pregunta ANULADA.
+    """
+    valid = "ABCD-" if allow_annulled else "ABCD"
+    key = AnswerKey()
+    for sid, parts in spec.items():
+        key.sections[sid] = {"questions": {}, "reserve": {}}
+        key.order.append(sid)
+        for name in ("questions", "reserve"):
+            letters = re.sub(r"\s+", "", parts.get(name, ""))
+            for i, ch in enumerate(letters, 1):
+                if ch not in valid:
+                    allowed = "A-D ni -" if allow_annulled else "A-D"
+                    raise ValueError(f"{sid}/{name} #{i}: {ch!r} no es {allowed}")
+                annulled = ch == "-"
+                key.sections[sid][name][i] = Entry(
+                    number=i, answer=None if annulled else ch, annulled=annulled, raw=ch
+                )
+    return key
+
+
+def has_text_layer(pdf_path: Path) -> bool:
+    doc = pymupdf.open(pdf_path)
+    return any(page.get_text("text").strip() for page in doc)
+
+
+def load_answer_key(pdf_path: Path, spec: dict) -> AnswerKey:
+    """Plantilla según su configuración: leída del PDF o, si es un escaneo, de ``transcription``."""
+    if spec.get("transcription"):
+        if has_text_layer(pdf_path):
+            raise ValueError(
+                f"{pdf_path.name}: tiene capa de texto; léela con «markers» en lugar de «transcription»"
+            )
+        return key_from_letters(spec["transcription"], allow_annulled=True)
+    return read_answer_key(
+        pdf_path,
+        compile_markers(spec["markers"]),
+        column_gap=spec.get("column_gap", 60.0),
+        segment_gap=spec.get("segment_gap", 25.0),
+    )

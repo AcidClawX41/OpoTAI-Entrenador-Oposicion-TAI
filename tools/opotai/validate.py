@@ -13,7 +13,7 @@ Comprueba:
 
 * Esquemas: bancos (``data/banks/**``), ``meta/scoring.json``, ``meta/convocatorias.json``,
   ``meta/temario.json``, ``meta/localidades.json``, ``meta/destinos/*.json`` y
-  ``teoria/index.json`` (si existen).
+  ``teoria/index.json`` y ``extra/<módulo>/index.json`` (si existen).
 * Bancos: id = nombre de fichero; ids de banco/sección/pregunta únicos y con el patrón
   ``<bank-id>-<sección>-<NNN>`` / ``-r<k>`` coherente con ``number``; 4 opciones no vacías y
   distintas; ``answer`` no nulo salvo anuladas; nº de preguntas por sección frente al esquema de
@@ -27,6 +27,11 @@ Comprueba:
   imagen, tabla Markdown ni bloque de código que lo acompañe.
 * Teoría: ``teoria/index.json`` (esquema, ficheros ``.md`` existentes, temas del temario) e
   imágenes de los temas (solo ``diagramas/<tema>-<nombre>.svg``, existentes, seguros y con alt).
+* Teoría extra, fuera del temario TAI (``extra/<módulo>/index.json``, p. ej. inglés técnico):
+  esquema ``extra.schema.json``, ``id`` igual a la carpeta, capítulos sin repetir con su ``.md``
+  existente (y aviso por ``.md`` sin citar), y banco de práctica existente cuyas preguntas llevan
+  la etiqueta del módulo, sin tema del temario (así quedan fuera de la práctica general, los
+  simulacros y las estadísticas por bloque y tema).
 * Referencias cruzadas entre ficheros de ``meta/``.
 """
 
@@ -163,6 +168,8 @@ def validate_bank(
             res.warn(where, f"id de banco oficial fuera de la convención tai-<li|pi>-<año>[-sufijo]: {bid}")
         if not (bank.get("source") or {}).get("documents"):
             res.warn(where, "banco oficial sin documentos de origen")
+        if bank.get("experimental"):
+            res.error(where, "un banco oficial no puede ser experimental (experimental: true)")
     scheme = None
     if bank.get("scoring_scheme"):
         if scoring is None:
@@ -203,6 +210,11 @@ def validate_bank(
             case_sections[sec.get("part")] += 1
             if not sec.get("statement"):
                 res.warn(swhere, "supuesto sin enunciado (statement)")
+        if sec.get("blocks"):
+            if sec.get("kind") != "case":
+                res.error(swhere, "blocks (bloques combinados) solo vale en un supuesto")
+            elif sec.get("block") and sec["block"] not in sec["blocks"]:
+                res.error(swhere, f"el bloque dominante {sec['block']} no está en blocks {sec['blocks']}")
         if sec.get("statement"):
             check_text(sec["statement"], swhere, res, "enunciado del supuesto")
             _check_markdown_images(sec["statement"], swhere, res, data_dir, "enunciado del supuesto")
@@ -473,6 +485,16 @@ def validate_data(data_dir: Path = DATA_DIR) -> Result:
             res.error("meta/scoring.json", "default_scheme no existe")
         for s in scoring.get("schemes", []):
             parts = {p.get("part") for p in s.get("parts", [])}
+            for p in s.get("parts", []):
+                cb = p.get("case_blocks") or []
+                if cb and p.get("kind") != "case":
+                    res.error("meta/scoring.json", f"{s.get('id')}: case_blocks fuera de un supuesto")
+                elif cb and p.get("cases_offered") and len(cb) != p["cases_offered"]:
+                    res.error(
+                        "meta/scoring.json",
+                        f"{s.get('id')}: case_blocks describe {len(cb)} supuestos y cases_offered es "
+                        f"{p['cases_offered']}",
+                    )
             for u in s.get("grading", {}).get("units", []):
                 missing = set(u.get("parts", [])) - parts
                 if missing:
@@ -517,6 +539,7 @@ def validate_data(data_dir: Path = DATA_DIR) -> Result:
                 validate_bank(p, bank, res, data_dir, scoring, topics, conv_ids, seen_qids, seen_banks)
         _orphan_assets(banks_dir, res)
     validate_theory(data_dir, res, topics)
+    validate_extra(data_dir, res, seen_banks)
     return res
 
 
@@ -590,6 +613,76 @@ def validate_theory(data_dir: Path, res: Result, topics: set[str] | None) -> Non
         if isinstance(f, str) and not (tdir / f).is_file():
             res.error(where, f"{tid}: no existe teoria/{f}")
     _validate_theory_images(tdir, res)
+
+
+def validate_extra(data_dir: Path, res: Result, banks: dict[str, str]) -> None:
+    """``extra/<módulo>/index.json``: teoría fuera del temario TAI y su banco de práctica."""
+    edir = data_dir / "extra"
+    if not edir.is_dir():
+        return
+    for mdir in sorted(p for p in edir.iterdir() if p.is_dir() and not p.name.startswith(".")):
+        where = f"extra/{mdir.name}/index.json"
+        index_path = mdir / "index.json"
+        if not index_path.is_file():
+            res.error(f"extra/{mdir.name}", "falta index.json")
+            continue
+        index = _load(index_path, res)
+        if index is None:
+            continue
+        res.checked["módulos de teoría extra"] += 1
+        _schema(index, "extra.schema.json", where, res, data_dir / "schema")
+        if not isinstance(index, dict):
+            continue
+        if index.get("id") != mdir.name:
+            res.error(where, f"el id «{index.get('id')}» no coincide con la carpeta «{mdir.name}»")
+        seen: set[object] = set()
+        cited: set[str] = set()
+        for c in index.get("chapters", []) or []:
+            if not isinstance(c, dict):
+                continue
+            cid = c.get("id")
+            if cid in seen:
+                res.error(where, f"capítulo repetido: {cid}")
+            seen.add(cid)
+            f = c.get("file")
+            if isinstance(f, str):
+                cited.add(f)
+                if not (mdir / f).is_file():
+                    res.error(where, f"{cid}: no existe extra/{mdir.name}/{f}")
+        for md in sorted(mdir.glob("*.md")):
+            if md.name not in cited:
+                res.warn(f"extra/{mdir.name}/{md.name}", "capítulo que no cita el índice")
+        bank_id = index.get("practice_bank")
+        if bank_id is None:
+            continue
+        if bank_id not in banks:
+            res.error(where, f"no existe el banco de práctica {bank_id}")
+            continue
+        # `banks` guarda dónde está cada banco relativo al padre de data/ (o la ruta absoluta).
+        bank_where = banks[bank_id]
+        bank_path = Path(bank_where) if Path(bank_where).is_absolute() else data_dir.parent / bank_where
+        _validate_extra_bank(bank_path, mdir.name, bool(index.get("experimental")), bank_where, res)
+
+
+def _validate_extra_bank(path: Path, tag: str, experimental: bool, where: str, res: Result) -> None:
+    """Banco de un módulo extra: práctica, experimental si el módulo lo es y todas sus preguntas con la
+    etiqueta del módulo y sin tema del temario TAI."""
+    try:
+        bank = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return  # el error ya se ha informado al validar los bancos
+    if not isinstance(bank, dict):
+        return
+    if bank.get("kind") != "practice":
+        res.error(where, f"el banco del módulo extra «{tag}» debe ser de práctica")
+    if experimental and not bank.get("experimental"):
+        res.error(where, f"el módulo extra «{tag}» es experimental y su banco no")
+    for _, _, _, q in iter_questions(bank):
+        qid = q.get("id")
+        if tag not in (q.get("tags") or []):
+            res.error(where, f"{qid}: falta la etiqueta «{tag}» del módulo extra")
+        if q.get("topic") is not None:
+            res.error(where, f"{qid}: una pregunta del módulo extra «{tag}» no lleva tema del temario TAI")
 
 
 def _validate_theory_images(tdir: Path, res: Result) -> None:

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 600" width="880" height="600" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Arquitectura híbrida del servicio AULA-RED tras la migración a la nube</title>
+  <desc id="descripcion">A la izquierda, el CPD del organismo (red 10.20.0.0/16) con las salas de videoconferencia (equipos SIP y H.323), la pasarela SIP-WebRTC y el directorio activo. En el centro, un túnel VPN IPsec de sitio a sitio y la conexión a Red SARA. A la derecha, la nube pública con la VPC 10.50.0.0/16 y cuatro subredes: pública 10.50.1.0/24 (balanceador de capa 7 con terminación TLS y servidores TURN), medios 10.50.10.0/23 (SFU en grupo de autoescalado de 2 a 12 instancias), aplicación 10.50.20.0/24 (servicio de aplicaciones PaaS) y datos 10.50.30.0/24 (PostgreSQL gestionado). Fuera de la VPC, el almacenamiento de objetos para las grabaciones. Arriba, los participantes acceden desde Internet con el navegador (WebRTC). Abajo, correo y ofimática en SaaS.</desc>
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#64748b"/></marker>
+  </defs>
+  <rect x="1" y="1" width="878" height="598" rx="14" fill="#ffffff" stroke="#d1d5db" stroke-width="1.5"/>
+  <g font-family="Inter, system-ui, sans-serif" font-size="14" fill="#1f2937">
+    <text x="440" y="32" font-size="17" text-anchor="middle" fill="#1f2937" font-weight="700">AULA-RED · arquitectura híbrida</text>
+    <rect x="560" y="50" width="290" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="705.0" y="74.4" font-size="14" text-anchor="middle" fill="#1f2937" font-weight="600">Internet</text>
+    <text x="705.0" y="93.4" font-size="13" text-anchor="middle" fill="#475569">participantes con navegador (WebRTC)</text>
+    <rect x="20" y="130" width="250" height="330" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+    <text x="36" y="156" font-size="15" text-anchor="start" fill="#1f2937" font-weight="700">CPD del organismo</text>
+    <text x="36" y="176" font-size="13" text-anchor="start" fill="#475569">red 10.20.0.0/16</text>
+    <rect x="40" y="192" width="210" height="70" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="145.0" y="213.6" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="600">Salas de videoconferencia</text>
+    <text x="145.0" y="231.6" font-size="13" text-anchor="middle" fill="#475569">equipos SIP y H.323</text>
+    <text x="145.0" y="249.6" font-size="13" text-anchor="middle" fill="#475569">cámaras PTZ · PoE</text>
+    <rect x="40" y="278" width="210" height="60" rx="8" fill="#cffafe" stroke="#0891b2" stroke-width="1.5"/>
+    <text x="145.0" y="303.6" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="600">Pasarela SIP ↔ WebRTC</text>
+    <text x="145.0" y="321.6" font-size="13" text-anchor="middle" fill="#475569">10.20.5.10</text>
+    <rect x="40" y="354" width="210" height="52" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="145.0" y="375.6" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="600">Directorio activo</text>
+    <text x="145.0" y="393.6" font-size="13" text-anchor="middle" fill="#475569">identidades (SSO)</text>
+    <rect x="40" y="416" width="210" height="34" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="145.0" y="437.6" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="600">Router VPN</text>
+    <text x="300" y="404" font-size="13" text-anchor="middle" fill="#d97706" font-weight="600">VPN</text>
+    <text x="300" y="421" font-size="13" text-anchor="middle" fill="#d97706" font-weight="600">IPsec</text>
+    <rect x="40" y="476" width="210" height="38" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+    <text x="145.0" y="499.6" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="600">Red SARA</text>
+    <path d="M145 450L145 472" fill="none" stroke="#64748b" stroke-width="1.6"/>
+    <rect x="330" y="130" width="530" height="400" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="346" y="156" font-size="15" text-anchor="start" fill="#2563eb" font-weight="700">Nube pública · VPC 10.50.0.0/16</text>
+    <rect x="346" y="170" width="498" height="78" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+    <text x="356" y="190" font-size="13" text-anchor="start" fill="#1f2937" font-weight="600">Subred pública 10.50.1.0/24</text>
+    <rect x="360" y="198" width="220" height="42" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+    <text x="470.0" y="223.6" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="600">Balanceador L7 · TLS 443</text>
+    <rect x="600" y="198" width="230" height="42" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+    <text x="715.0" y="223.6" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="600">Servidores TURN · 3478 / 443</text>
+    <rect x="346" y="258" width="240" height="104" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="356" y="278" font-size="13" text-anchor="start" fill="#1f2937" font-weight="600">Subred de medios 10.50.10.0/23</text>
+    <rect x="360" y="288" width="212" height="64" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="466.0" y="315.6" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="600">SFU (servidor de medios)</text>
+    <text x="466.0" y="333.6" font-size="13" text-anchor="middle" fill="#475569">autoescalado 2–12 inst.</text>
+    <rect x="604" y="258" width="240" height="104" rx="8" fill="#cffafe" stroke="#0891b2" stroke-width="1.5"/>
+    <text x="614" y="278" font-size="13" text-anchor="start" fill="#1f2937" font-weight="600">Subred de aplicación 10.50.20.0/24</text>
+    <rect x="618" y="288" width="212" height="64" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="1.5"/>
+    <text x="724.0" y="315.6" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="600">Aplicación web (PaaS)</text>
+    <text x="724.0" y="333.6" font-size="13" text-anchor="middle" fill="#475569">Java · contenedores</text>
+    <rect x="346" y="372" width="498" height="70" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+    <text x="356" y="392" font-size="13" text-anchor="start" fill="#1f2937" font-weight="600">Subred de datos 10.50.30.0/24 (sin acceso desde Internet)</text>
+    <rect x="480" y="398" width="230" height="38" rx="8" fill="#ffffff" stroke="#e11d48" stroke-width="1.5"/>
+    <text x="595.0" y="421.6" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="600">PostgreSQL gestionado (PaaS)</text>
+    <rect x="604" y="456" width="240" height="60" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>
+    <text x="724.0" y="481.6" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="600">Almacenamiento de objetos</text>
+    <text x="724.0" y="499.6" font-size="13" text-anchor="middle" fill="#475569">grabaciones (HTTPS)</text>
+    <rect x="346" y="456" width="240" height="60" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="466.0" y="481.6" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="600">Pasarela VPN de la VPC</text>
+    <text x="466.0" y="499.6" font-size="13" text-anchor="middle" fill="#475569">IKEv2 · UDP 500 / 4500</text>
+    <path d="M715 108L715 194" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#flecha)"/>
+    <path d="M250 433L300 433L300 486L346 486" fill="none" stroke="#d97706" stroke-width="2.4"/>
+    <rect x="330" y="544" width="300" height="42" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="480.0" y="569.5" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="600">Correo y ofimática en SaaS</text>
+  </g>
+</svg>

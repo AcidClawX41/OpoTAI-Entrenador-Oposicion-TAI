@@ -251,41 +251,114 @@ fn real_data_deserializes_and_works_end_to_end() {
 }
 
 #[test]
-fn research_cutoffs_for_2025_are_reproduced() {
+fn prediction_for_2026_uses_the_real_2025_cohort() {
+    use tai_core::api::BlockId;
+    use tai_core::prediction::{ObservedPart, PredictionRequest, predict};
     let dir = data_dir();
     if !dir.join("meta").join("convocatorias.json").is_file() {
         eprintln!("data/meta sin convocatorias: se omite");
         return;
     }
     let catalog = Catalog::load_dir(&dir).expect("data/");
-    let Some(target) = catalog.convocatoria("li-2025") else {
-        eprintln!("sin li-2025 en los datos: se omite");
-        return;
-    };
-    if target
-        .cutoff
-        .as_ref()
-        .is_some_and(|c| c.part_ratio(2).is_some())
-    {
-        eprintln!("li-2025 ya tiene cortes oficiales: se omite la comprobación de la estimación");
+    if catalog.convocatoria("li-2026").is_none() {
+        eprintln!("sin li-2026 en los datos: se omite");
         return;
     }
-    let ctx = PredictionContext::build(&catalog, Some("li-2025"));
-    if ctx.reference.kind != ReferenceKind::Grades {
-        eprintln!("sin notas de aptos en la referencia: se omite");
-        return;
-    }
-    // docs/investigacion/modelo-plazas-destinos.md: k_ref = 844 · 5.261 / 8.790 ≈ 505 (plazas
-    // del turno general), 1.ª parte 0,30 (24/80) y 2.ª parte ≈ 0,40–0,42 (8/20).
-    let k = ctx.reference_rank_k().expect("plazas");
-    assert!((495..=515).contains(&k), "k_ref = {k}");
-    let cutoffs = ctx.base_cutoff_ratios();
-    assert!((cutoffs[0] - 0.30).abs() < 1e-9, "{cutoffs:?}");
-    assert!(cutoffs[1] > 0.34 && cutoffs[1] < 0.44, "{cutoffs:?}");
-    eprintln!(
-        "li-2025: referencia {:?}, k_ref = {k}, cortes estimados {:?}, destinos de {:?}",
-        ctx.reference.convocatoria, cutoffs, ctx.destinations.convocatoria
+    // La convocatoria objetivo por defecto es la de 2026 (BOE-A-2026-24839).
+    assert_eq!(catalog.target_convocatoria_id(), Some("li-2026"));
+    let ctx = PredictionContext::build(&catalog, None);
+    assert_eq!(ctx.target_id, "li-2026");
+    assert_eq!(ctx.scheme.id, "tai-li-2026");
+    assert_eq!(
+        ctx.plazas,
+        Some(920),
+        "compite por las plazas del turno general"
     );
+    assert_eq!(ctx.reserved_plazas, Some(183));
+    let case = ctx.scheme.case_part().expect("supuesto");
+    assert_eq!(
+        case.case_block_sets(),
+        vec![
+            vec![BlockId::II, BlockId::III],
+            vec![BlockId::II, BlockId::IV]
+        ]
+    );
+
+    // Cohorte de referencia: los 904 aptos reales del turno general de 2025, con sus cortes.
+    assert_eq!(ctx.reference.kind, ReferenceKind::Grades);
+    assert_eq!(ctx.reference.convocatoria.as_deref(), Some("li-2025"));
+    let gr = ctx.reference.grade_ranking.as_ref().expect("notas de 2025");
+    assert_eq!(gr.convocatoria, "li-2025");
+    assert_eq!(gr.len(), 904);
+    assert!((gr.unit_cut_ratios[0] - 24.0 / 80.0).abs() < 1e-9);
+    assert!(
+        (gr.unit_cut_ratios[1] - 9.67 / 20.0).abs() < 1e-9,
+        "corte de la 2.ª parte 9,67/20"
+    );
+    // El último puesto con plaza (844) tenía 52,38; los puestos 841 a 844 empatan.
+    assert_eq!(gr.rank_of_grade(52.38), 841);
+    assert_eq!(gr.count_at_least(52.38), 844);
+    assert!((gr.grades[843] - 52.38).abs() < 1e-9 && (gr.grades[844] - 52.35).abs() < 1e-9);
+
+    // Sin cortes oficiales de 2026: se estiman con los reales de 2025.
+    assert!(ctx.official_ratios.iter().all(Option::is_none));
+    let cuts = ctx.base_cutoff_ratios();
+    assert!((cuts[0] - 0.30).abs() < 1e-9, "{cuts:?}");
+    assert!((cuts[1] - 0.4835).abs() < 1e-9, "{cuts:?}");
+
+    // Los destinos de 2025 no se han publicado: el simulador usa los de 2024 y lo dice.
+    assert_eq!(ctx.destinations.convocatoria.as_deref(), Some("li-2024"));
+    let k = 1000.0;
+    let observed = [
+        ObservedPart {
+            part: 1,
+            correct: 50.0 * k,
+            wrong: 0.0,
+            blank: 30.0 * k,
+        },
+        ObservedPart {
+            part: 2,
+            correct: 14.0 * k,
+            wrong: 0.0,
+            blank: 6.0 * k,
+        },
+    ];
+    let pred = predict(
+        &ctx,
+        &PredictionRequest {
+            observed: &observed,
+            observed_grade: 0.0,
+            override_ratio: None,
+            preferred_localities: &[],
+        },
+    );
+    assert!(
+        pred.assumptions
+            .iter()
+            .any(|a| a.contains("destinos de li-2025 aún no se han publicado")),
+        "{:?}",
+        pred.assumptions
+    );
+    assert!(
+        pred.assumptions
+            .iter()
+            .any(|a| a.contains("li-2025") && a.contains("24/80 y 9,67/20")),
+        "{:?}",
+        pred.assumptions
+    );
+    // 50/80 y 14/20 sin errores: con los cortes de 2025, 25 + 25·26/56 + 25 + 25·4,33/10,33.
+    let expected: f64 = 25.0 + 25.0 * 26.0 / 56.0 + 25.0 + 25.0 * (14.0 - 9.67) / (20.0 - 9.67);
+    let rank = pred.estimated_rank.expect("puesto");
+    assert_eq!(
+        rank.p50 as usize,
+        gr.rank_of_grade(expected),
+        "nota {expected:.2}"
+    );
+    assert!(pred.p_plaza > 0.9, "{}", pred.p_plaza);
+
+    let pi = PredictionContext::build(&catalog, Some("pi-2026"));
+    assert_eq!(pi.plazas, Some(310));
+    assert_eq!(pi.scheme.id, "tai-pi-2026");
 }
 
 #[test]
@@ -1028,11 +1101,11 @@ fn block_and_topic_net_use_the_penalty_of_the_profile_target() {
 }
 
 #[test]
-fn ranking_for_2025_uses_the_2025_grade_by_parts() {
-    // Mismo ratio conjunto ponderado como en 2024 ((0,8 + 0,45)/2 = (0,55 + 0,7)/2), pero en
-    // 2025 cada parte se califica por separado sobre su corte (24/80 y ≈ 8,3/20): el supuesto
-    // pesa más y B (44/80 + 14/20, ≈ 71,1) supera a A (64/80 + 9/20, ≈ 69,4). El puesto debe
-    // seguir la nota de 2025 aplicada a la cohorte de 2024, no la suma ponderada.
+fn ranking_for_2025_follows_the_real_grades_by_parts() {
+    // A (64/80 + 10/20) tiene más directa conjunta que B (44/80 + 14/20): (0,8 + 0,5)/2 frente
+    // a (0,55 + 0,7)/2. Pero en 2025 cada parte se califica por separado sobre su corte real
+    // (24/80 y 9,67/20): el supuesto pesa más y B (≈ 69,4) supera a A (≈ 68,7). El puesto debe
+    // seguir esa nota comparada con las de los aptos reales de 2025, no la suma ponderada.
     use tai_core::prediction::{ObservedPart, PredictionRequest, predict};
     let dir = data_dir();
     let catalog = match Catalog::load_dir(&dir) {
@@ -1070,14 +1143,14 @@ fn ranking_for_2025_uses_the_2025_grade_by_parts() {
             },
         )
     };
-    let a = run(64.0, 9.0);
+    let a = run(64.0, 10.0);
     let b = run(44.0, 14.0);
     let (ra, rb) = (
         a.estimated_rank.expect("puesto A"),
         b.estimated_rank.expect("puesto B"),
     );
     eprintln!(
-        "A (64 + 9): nota {:.2}, puesto {}; B (44 + 14): nota {:.2}, puesto {}",
+        "A (64 + 10): nota {:.2}, puesto {}; B (44 + 14): nota {:.2}, puesto {}",
         a.expected_grade, ra.p50, b.expected_grade, rb.p50
     );
     assert!(b.expected_grade > a.expected_grade);
@@ -1138,4 +1211,557 @@ fn failed_first_part_leaves_the_case_ungraded_with_an_indicative_grade() {
     assert!(orientativa > 0.0 && orientativa < 25.0, "{orientativa}");
     assert!((g.total_grade - g.units[0].grade).abs() < 1e-9);
     assert!(!g.passed);
+}
+
+fn simulacro_2027(seed: u64) -> ExamSpec {
+    ExamSpec::Simulacro2027 {
+        feedback: FeedbackMode::End,
+        timed: true,
+        prefer_unseen: true,
+        seed: Some(seed),
+    }
+}
+
+#[test]
+fn simulacro_2027_has_the_2026_format_with_mixed_cases() {
+    use tai_core::api::{BlockId, CutoffSource, SectionKind};
+    let dir = data_dir();
+    if !has_banks(&dir) {
+        eprintln!("sin bancos reales: se omite");
+        return;
+    }
+    let catalog = Catalog::load_dir(&dir).expect("data/");
+    if !catalog.banks().iter().any(|b| b.experimental) {
+        eprintln!("sin banco experimental: se omite");
+        return;
+    }
+    // Plan de la 1.ª parte: 80 preguntas con el bloque II reforzado por el II.6, 10 de temas
+    // nuevos o ampliados (3 del II.6, el único nuevo) y 4 «probables».
+    let plan = tai_core::builder::plan_2027(&catalog, 80);
+    eprintln!("plan del Simulacro 2027: {plan:?}");
+    assert_eq!(plan.block_quotas.iter().map(|(_, n)| n).sum::<usize>(), 80);
+    assert_eq!(plan.reference_banks.len(), 3, "{:?}", plan.reference_banks);
+    assert!(plan.reference_banks.contains(&"tai-li-2025".to_string()));
+    assert_eq!(plan.new_topics(), 10);
+    assert_eq!(plan.probable, 4);
+    let ii6 = plan
+        .new_topic_quotas
+        .iter()
+        .find(|(t, _)| t == "II.6")
+        .map(|(_, n)| *n);
+    assert_eq!(ii6, Some(3), "{:?}", plan.new_topic_quotas);
+    let ii = plan
+        .block_quotas
+        .iter()
+        .find(|(b, _)| *b == BlockId::II)
+        .map(|(_, n)| *n)
+        .unwrap_or(0);
+    assert!((15..=19).contains(&ii), "bloque II: {ii}");
+
+    let (mut engine, _) = engine_with(catalog);
+    let profile = engine
+        .create_profile("Simulacro 2027", "#7c3aed", None)
+        .expect("perfil")
+        .id;
+    let paper = engine
+        .start_exam(&profile, simulacro_2027(7))
+        .expect("simulacro 2027");
+    assert_eq!(paper.title, "Simulacro 2027 · experimental (no oficial)");
+    assert_eq!(paper.scheme.id, "tai-li-2026");
+    assert_eq!(paper.duration_minutes, Some(120));
+    let p1 = &paper.sections[0];
+    assert_eq!(p1.kind, SectionKind::Theory);
+    assert_eq!(p1.questions.len(), 80);
+    let experimental: Vec<_> = p1.questions.iter().filter(|q| q.experimental).collect();
+    assert!(
+        (10..=14).contains(&experimental.len()),
+        "{} experimentales",
+        experimental.len()
+    );
+    assert!(
+        experimental
+            .iter()
+            .all(|q| q.id.starts_with("opotai-") && !q.source_label.starts_with("Oficial"))
+    );
+    assert!(
+        p1.questions
+            .iter()
+            .filter(|q| !q.experimental)
+            .all(|q| q.source_label.starts_with("Oficial TAI-")),
+        "el resto, de exámenes oficiales"
+    );
+    assert!(
+        p1.questions
+            .iter()
+            .filter(|q| q.topic.as_deref() == Some("II.6"))
+            .count()
+            >= 3
+    );
+    // Reparto por bloques del plan.
+    for (block, quota) in &plan.block_quotas {
+        let got = p1
+            .questions
+            .iter()
+            .filter(|q| q.block == Some(*block))
+            .count();
+        assert_eq!(got, *quota, "bloque {block:?}");
+    }
+    // 2.ª parte: un supuesto «II + III» y otro «II + IV», de 20 preguntas, a elegir.
+    let cases: Vec<_> = paper
+        .sections
+        .iter()
+        .filter(|s| s.kind == SectionKind::Case)
+        .collect();
+    assert_eq!(cases.len(), 2);
+    assert!(paper.requires_case_choice);
+    assert_eq!(cases[0].blocks, vec![BlockId::II, BlockId::III]);
+    assert_eq!(cases[1].blocks, vec![BlockId::II, BlockId::IV]);
+    assert!(
+        cases
+            .iter()
+            .all(|c| c.experimental && c.questions.len() == 20)
+    );
+    assert!(
+        cases
+            .iter()
+            .all(|c| c.questions.iter().all(|q| q.experimental))
+    );
+    assert!(
+        paper
+            .subtitle
+            .as_deref()
+            .is_some_and(|s| s.contains("II + III o II + IV")),
+        "{:?}",
+        paper.subtitle
+    );
+    // Misma semilla, mismo examen.
+    let again = engine
+        .start_exam(&profile, simulacro_2027(7))
+        .expect("simulacro 2027");
+    assert_eq!(question_ids(&again), question_ids(&paper));
+
+    // Corrección con las reglas de 2026: cortes estimados (los reales de 2025, 24/80 y 9,67/20).
+    let chosen = again
+        .sections
+        .iter()
+        .find(|s| s.kind == SectionKind::Case)
+        .map(|s| s.id.clone());
+    let progress = progress_with(&again, chosen.as_deref(), |id, _| {
+        correct_letter(&engine, id)
+    });
+    let result = engine.submit_exam(&progress).expect("entrega");
+    assert_eq!(result.grade.scheme_id, "tai-li-2026");
+    assert_eq!(result.grade.units.len(), 2);
+    assert!(
+        result
+            .grade
+            .units
+            .iter()
+            .all(|u| u.cutoff_source == CutoffSource::Estimated),
+        "{:?}",
+        result.grade.units
+    );
+    assert!((result.grade.units[0].cutoff_direct - 24.0).abs() < 0.01);
+    assert!((result.grade.units[1].cutoff_direct - 9.67).abs() < 0.01);
+    assert!(result.grade.passed);
+    assert!((result.grade.total_grade - 100.0).abs() < 1e-6);
+    let prediction = result.prediction.as_ref().expect("predicción");
+    assert_eq!(prediction.target_convocatoria, "li-2026");
+    assert_eq!(prediction.plazas, Some(920));
+    // La revisión marca lo experimental.
+    let review_exp = result
+        .review
+        .iter()
+        .filter(|r| r.experimental && r.status.is_counted())
+        .count();
+    assert_eq!(review_exp, experimental.len() + 20);
+    assert!(
+        result
+            .review
+            .iter()
+            .filter(|r| !r.experimental)
+            .all(|r| r.source_label.starts_with("Oficial TAI-"))
+    );
+    // Estadísticas: lo experimental va aparte y no se mezcla con el acierto en oficiales.
+    let stats = engine.get_stats(&profile).expect("estadísticas");
+    let exp_stat = stats
+        .experimental
+        .as_ref()
+        .expect("acierto experimental aparte");
+    assert_eq!(exp_stat.total as usize, review_exp);
+    assert_eq!(exp_stat.correct as usize, review_exp);
+    let official = 80 - experimental.len();
+    assert_eq!(stats.correct as usize, official);
+    assert_eq!(
+        stats
+            .by_block
+            .iter()
+            .map(|b| b.total as usize)
+            .sum::<usize>(),
+        official
+    );
+}
+
+#[test]
+fn official_format_simulacros_never_use_experimental_questions() {
+    use tai_core::api::SectionKind;
+    let dir = data_dir();
+    if !has_banks(&dir) {
+        eprintln!("sin bancos reales: se omite");
+        return;
+    }
+    let catalog = Catalog::load_dir(&dir).expect("data/");
+    let (mut engine, _) = engine_with(catalog);
+    let profile = engine
+        .create_profile("Formato oficial", "#7c3aed", None)
+        .expect("perfil")
+        .id;
+    let official_only = |paper: &tai_core::api::ExamPaper, what: &str| {
+        for s in &paper.sections {
+            assert!(!s.experimental, "{what}: supuesto experimental {}", s.id);
+            for q in &s.questions {
+                assert!(
+                    !q.experimental && q.source_label.starts_with("Oficial TAI-"),
+                    "{what}: {} ({})",
+                    q.id,
+                    q.source_label
+                );
+            }
+        }
+    };
+    for number in 1..=tai_core::defaults::NUMBERED_SIMULACROS {
+        let paper = engine
+            .start_exam(
+                &profile,
+                ExamSpec::Numbered {
+                    number,
+                    feedback: FeedbackMode::End,
+                    timed: true,
+                },
+            )
+            .expect("numerado");
+        official_only(&paper, &format!("numerado {number}"));
+    }
+    for (scheme, freestyle) in [
+        ("tai-li-2025", true),
+        ("tai-li-2025", false),
+        ("tai-li-2026", false),
+    ] {
+        for seed in 1..=4 {
+            let paper = engine
+                .start_exam(
+                    &profile,
+                    ExamSpec::Simulacro {
+                        scheme_id: Some(scheme.into()),
+                        part1_questions: None,
+                        include_case: true,
+                        duration_minutes: None,
+                        prefer_unseen: false,
+                        seed: Some(seed),
+                        feedback: FeedbackMode::End,
+                        freestyle,
+                    },
+                )
+                .expect("simulacro");
+            official_only(&paper, &format!("{scheme}/{freestyle}/{seed}"));
+            assert_eq!(paper.sections[0].questions.len(), 80);
+            let cases: Vec<_> = paper
+                .sections
+                .iter()
+                .filter(|s| s.kind == SectionKind::Case)
+                .collect();
+            assert_eq!(cases.len(), 2, "{scheme}/{seed}");
+            if scheme == "tai-li-2026" {
+                // Sin supuestos oficiales mixtos: uno oficial del III y otro del IV, avisándolo.
+                assert_eq!(cases[0].block, Some(tai_core::api::BlockId::III));
+                assert_eq!(cases[1].block, Some(tai_core::api::BlockId::IV));
+                assert!(
+                    paper
+                        .subtitle
+                        .as_deref()
+                        .is_some_and(|s| s.contains("aún no hay supuestos oficiales mixtos"))
+                );
+            }
+        }
+    }
+}
+
+#[test]
+fn calculator_2026_says_in_plain_words_whether_you_would_get_a_plaza() {
+    use tai_core::api::PlazaLevel;
+    let dir = data_dir();
+    if !has_banks(&dir) {
+        eprintln!("sin bancos reales: se omite");
+        return;
+    }
+    let catalog = Catalog::load_dir(&dir).expect("data/");
+    let (mut engine, _) = engine_with(catalog);
+    let grade = |engine: &mut Engine, c1: u32, w1: u32, c2: u32, w2: u32| {
+        engine
+            .calculate_grade(
+                None,
+                &ManualGradeInput {
+                    scheme_id: "tai-li-2026".into(),
+                    parts: vec![
+                        ManualPartInput {
+                            part: 1,
+                            correct: c1,
+                            wrong: w1,
+                            blank: 80 - c1 - w1,
+                        },
+                        ManualPartInput {
+                            part: 2,
+                            correct: c2,
+                            wrong: w2,
+                            blank: 20 - c2 - w2,
+                        },
+                    ],
+                    cutoff_override_ratio: None,
+                },
+            )
+            .expect("calculadora")
+    };
+    // Muy buena nota: plaza probable, con la referencia real de 2025 y los destinos de 2024.
+    let high = grade(&mut engine, 62, 10, 17, 2);
+    let p = &high.prediction;
+    assert_eq!(p.plazas, Some(920));
+    let o = p.outlook.as_ref().expect("valoración");
+    assert_eq!(o.level, PlazaLevel::Probable, "{o:?}");
+    assert_eq!(o.headline, "Con tu nota: plaza probable");
+    assert!(
+        o.rank_text.contains("920 plazas de acceso general"),
+        "{}",
+        o.rank_text
+    );
+    assert_eq!(o.reference_convocatoria.as_deref(), Some("li-2025"));
+    assert_eq!(o.reference_last_rank, Some(844));
+    assert_eq!(o.reference_last_grade, Some(52.38));
+    assert!(
+        o.reference_text
+            .as_deref()
+            .is_some_and(|t| t.contains("52,38"))
+    );
+    let dest = o.destinations_text.as_deref().expect("destinos");
+    assert!(
+        dest.contains("2024") && dest.contains("2025 aún no"),
+        "{dest}"
+    );
+    assert!(dest.contains("Madrid"), "{dest}");
+    // Cuadra con la predicción del núcleo: mismo umbral sobre p_plaza.
+    assert!(p.p_plaza >= 0.7);
+
+    // Por debajo del corte del supuesto: plaza improbable.
+    let low = grade(&mut engine, 40, 20, 8, 8);
+    let o = low.prediction.outlook.as_ref().expect("valoración");
+    assert_eq!(o.level, PlazaLevel::Improbable, "{o:?}");
+    assert!(low.prediction.p_plaza < 0.3);
+
+    // El simulador de destinos da la misma valoración (mismas muestras).
+    let sim = engine
+        .simulate_destinations(
+            None,
+            None,
+            Some(&ManualGradeInput {
+                scheme_id: "tai-li-2026".into(),
+                parts: vec![
+                    ManualPartInput {
+                        part: 1,
+                        correct: 62,
+                        wrong: 10,
+                        blank: 8,
+                    },
+                    ManualPartInput {
+                        part: 2,
+                        correct: 17,
+                        wrong: 2,
+                        blank: 1,
+                    },
+                ],
+                cutoff_override_ratio: None,
+            }),
+        )
+        .expect("simulador");
+    let so = sim.outlook.as_ref().expect("valoración del simulador");
+    let po = high.prediction.outlook.as_ref().expect("valoración");
+    assert_eq!(so.level, po.level);
+    assert_eq!(so.rank_text, po.rank_text);
+    assert_eq!(so.reference_text, po.reference_text);
+}
+
+#[test]
+fn theory_index_carries_the_optional_study_priority() {
+    let dir = data_dir();
+    if !has_banks(&dir) || !dir.join("meta/prioridad-temas.json").is_file() {
+        eprintln!("sin prioridad de temas: se omite");
+        return;
+    }
+    let catalog = Catalog::load_dir(&dir).expect("data/");
+    let (engine, _) = engine_with(catalog);
+    let index = engine.get_theory_index();
+    assert!(
+        index.iter().all(|t| t.priority.is_some()),
+        "todos los temas"
+    );
+    let ii6 = index.iter().find(|t| t.topic == "II.6").expect("II.6");
+    let p = ii6.priority.as_ref().expect("prioridad");
+    assert!((1..=5).contains(&p.study_priority));
+    assert_eq!(p.change.as_deref(), Some("nuevo"));
+    assert!(
+        p.frequency_text.starts_with("Cae ~") && p.frequency_text.contains("2023-2025"),
+        "{}",
+        p.frequency_text
+    );
+    let ii4 = index.iter().find(|t| t.topic == "II.4").expect("II.4");
+    let p4 = ii4.priority.as_ref().expect("prioridad");
+    assert!(
+        p4.frequency_text.ends_with(" % en 2023-2025)"),
+        "{}",
+        p4.frequency_text
+    );
+    let shares: f64 = index
+        .iter()
+        .filter_map(|t| t.priority.as_ref())
+        .map(|p| p.recent_share)
+        .sum();
+    assert!((shares - 1.0).abs() < 1e-9, "{shares}");
+}
+
+#[test]
+fn technical_english_module_is_isolated_from_the_tai_syllabus() {
+    let dir = data_dir();
+    if !has_banks(&dir) || !dir.join("extra/ingles-tecnico/index.json").is_file() {
+        eprintln!("sin módulo de inglés técnico: se omite");
+        return;
+    }
+    let catalog = Catalog::load_dir(&dir).expect("data/");
+    let (mut engine, _) = engine_with(catalog);
+    let profile = engine
+        .create_profile("Inglés técnico", "#7c3aed", None)
+        .expect("perfil")
+        .id;
+
+    // Teoría extra: índice con sus capítulos y banco de práctica asociado.
+    let index = engine.get_extra_index("ingles-tecnico").expect("índice");
+    assert!(index.experimental);
+    assert_eq!(index.chapters.len(), 5);
+    let bank = index.practice_bank.clone().expect("banco de práctica");
+    assert_eq!(index.question_count, 100);
+    for c in &index.chapters {
+        let chapter = engine
+            .get_extra_chapter("ingles-tecnico", &c.id)
+            .expect("capítulo");
+        assert!(chapter.content.len() > 1000, "{}", c.id);
+    }
+    let summary = engine.get_catalog();
+    let english: Vec<&str> = summary
+        .banks
+        .iter()
+        .filter(|b| b.technical_english)
+        .map(|b| b.id.as_str())
+        .collect();
+    assert_eq!(english, [bank.as_str()]);
+
+    let english_ids = |paper: &tai_core::api::ExamPaper| {
+        question_ids(paper)
+            .into_iter()
+            .filter(|id| id.starts_with(&bank))
+            .count()
+    };
+    // Práctica general, Freestyle, simulacros, numerados y Simulacro 2027: nunca inglés.
+    for seed in 0..5u64 {
+        let paper = engine
+            .start_exam(
+                &profile,
+                ExamSpec::Practice {
+                    blocks: vec![],
+                    topics: vec![],
+                    bank_ids: vec![],
+                    include_cases: true,
+                    source: tai_core::api::QuestionSource::All,
+                    count: 200,
+                    feedback: FeedbackMode::End,
+                    duration_minutes: None,
+                    seed: Some(seed),
+                },
+            )
+            .expect("práctica");
+        assert_eq!(english_ids(&paper), 0);
+        for freestyle in [false, true] {
+            let paper = engine
+                .start_exam(
+                    &profile,
+                    ExamSpec::Simulacro {
+                        scheme_id: None,
+                        part1_questions: None,
+                        include_case: true,
+                        duration_minutes: None,
+                        prefer_unseen: false,
+                        seed: Some(seed),
+                        feedback: FeedbackMode::End,
+                        freestyle,
+                    },
+                )
+                .expect("simulacro");
+            assert_eq!(english_ids(&paper), 0);
+        }
+        let paper = engine
+            .start_exam(
+                &profile,
+                ExamSpec::Simulacro2027 {
+                    feedback: FeedbackMode::End,
+                    timed: false,
+                    prefer_unseen: false,
+                    seed: Some(seed),
+                },
+            )
+            .expect("simulacro 2027");
+        assert_eq!(english_ids(&paper), 0);
+        let paper = engine
+            .start_exam(
+                &profile,
+                ExamSpec::Numbered {
+                    number: seed as u32 + 1,
+                    feedback: FeedbackMode::End,
+                    timed: false,
+                },
+            )
+            .expect("numerado");
+        assert_eq!(english_ids(&paper), 0);
+    }
+
+    // Práctica del módulo: las 100 preguntas, solo de inglés; estadística propia.
+    let paper = engine
+        .start_exam(
+            &profile,
+            ExamSpec::Practice {
+                blocks: vec![],
+                topics: vec![],
+                bank_ids: vec![bank.clone()],
+                include_cases: true,
+                source: tai_core::api::QuestionSource::All,
+                count: 200,
+                feedback: FeedbackMode::End,
+                duration_minutes: None,
+                seed: Some(1),
+            },
+        )
+        .expect("práctica de inglés");
+    assert_eq!(english_ids(&paper), 100);
+    assert_eq!(question_ids(&paper).len(), 100);
+    let result = engine
+        .submit_exam(&progress_with(&paper, None, |id, _| {
+            correct_letter(&engine, id)
+        }))
+        .expect("entrega");
+    assert!(result.by_block.is_empty() && result.by_topic.is_empty());
+    let stats = engine.get_stats(&profile).expect("estadísticas");
+    let english = stats.technical_english.as_ref().expect("inglés técnico");
+    assert_eq!((english.total, english.correct), (100, 100));
+    assert!(stats.experimental.is_none());
+    assert!(
+        stats
+            .by_block
+            .iter()
+            .all(|b| b.block.is_some() && b.key != "sin_clasificar")
+    );
 }

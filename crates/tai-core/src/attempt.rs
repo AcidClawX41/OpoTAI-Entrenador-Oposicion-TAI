@@ -289,6 +289,7 @@ pub fn review_items(catalog: &Catalog, evaluation: &Evaluation) -> Vec<ReviewIte
                 source_label: source_label(&r),
                 outdated: r.question.outdated,
                 outdated_note: r.question.outdated_note.clone(),
+                experimental: r.bank.experimental,
             })
         })
         .collect()

@@ -18,6 +18,7 @@ import { Markdown } from "@/components/ui/Markdown";
 import { ZoomableImage } from "@/components/ui/ImageLightbox";
 import { Collapsible, Tooltip } from "@/components/ui/overlays";
 import { Explanation } from "@/components/exam/Explanation";
+import { ExperimentalBadge } from "@/components/exam/ExperimentalBadge";
 import { OptionList } from "@/components/exam/OptionList";
 
 export type ReviewFilter = "wrong" | "blank" | "flagged" | "correct" | "all";
@@ -91,6 +92,7 @@ function ReviewCard({ item, temario, statement }: { item: ReviewItem; temario: T
               </Badge>
             ) : null}
             {item.block ? <Badge tone={BLOCK_TONE[item.block] ?? "neutral"}>Bloque {item.block}</Badge> : null}
+            {item.experimental ? <ExperimentalBadge /> : null}
             {item.topic ? (
               <Tooltip content={fullTopic ?? item.topic} className="min-w-0 max-w-[340px]">
                 <Badge tone="neutral" className="max-w-full">
@@ -126,6 +128,7 @@ function ReviewCard({ item, temario, statement }: { item: ReviewItem; temario: T
         <Explanation
           className="mt-4"
           tone="neutral"
+          showVerdict={item.status !== "not_counted"}
           chosen={item.chosen}
           correct={item.correct}
           annulled={item.status === "annulled"}

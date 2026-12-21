@@ -969,6 +969,19 @@ pub fn simulate(
          RD 2271/2004) y hay renuncias: es una estimación orientativa."
             .to_string(),
     ];
+    if let Some(reference) = ctx
+        .reference
+        .convocatoria
+        .as_deref()
+        .filter(|_| dctx.access == Access::Libre)
+    {
+        if dctx.latest.as_ref().is_some_and(|d| d.conv_id != reference) {
+            assumptions.push(format!(
+                "Los destinos de {reference} aún no se han publicado: el simulador sigue usando \
+                 los de {latest} hasta que salgan."
+            ));
+        }
+    }
     if dctx.access == Access::PromocionInterna {
         assumptions.push(
             "Promoción interna no publica destinos por número de orden: se usan los de ingreso \
@@ -981,7 +994,22 @@ pub fn simulate(
     } else {
         ctx.data_quality
     };
+    // Misma valoración que la predicción (mismas muestras) con los destinos de la proyección.
+    let cities: Vec<(String, f64)> = scenarios
+        .iter()
+        .find(|s| s.kind == ScenarioKind::Projection)
+        .map(|s| {
+            let mut list: Vec<&crate::api::LocalityAvailability> = s.localities.iter().collect();
+            list.sort_by_key(|l| std::cmp::Reverse(l.posts));
+            list.iter()
+                .take(8)
+                .map(|l| (l.locality.clone(), l.p_available))
+                .collect()
+        })
+        .unwrap_or_default();
+    let outlook = super::outlook_from_samples(ctx, &sampler, &samples, req.observed_grade, cities);
     DestinationSimulation {
+        outlook,
         observed_grade: req.observed_grade,
         target_convocatoria: ctx.target_id.clone(),
         target_label: ctx.target_label.clone(),

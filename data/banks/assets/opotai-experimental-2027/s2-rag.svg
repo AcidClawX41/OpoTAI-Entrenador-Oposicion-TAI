@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 560" width="880" height="560" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Arquitectura del asistente ARIA con generación aumentada por recuperación</title>
+  <desc id="descripcion">Arriba, la ingesta diaria: los documentos (fichas de procedimientos, preguntas frecuentes y normativa del BOE) se extraen y se trocean en fragmentos de unos 500 tokens con 50 de solape; un modelo de embeddings los convierte en vectores de 1024 dimensiones que se guardan en PostgreSQL con pgvector e índice HNSW. Abajo, la consulta en línea: el ciudadano escribe en el widget de la sede; la API en Python (FastAPI) calcula el embedding de la pregunta (1), busca los 5 fragmentos más similares por coseno (2), compone el prompt con instrucciones, contexto y pregunta (3), llama al LLM de uso general contratado en la nube con temperatura 0,2 (4) y aplica filtros de salida (5) antes de devolver la respuesta con citas por streaming. Todo queda en el registro y monitorización.</desc>
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#64748b"/></marker>
+  </defs>
+  <rect x="1" y="1" width="878" height="558" rx="14" fill="#ffffff" stroke="#d1d5db" stroke-width="1.5"/>
+  <g font-family="Inter, system-ui, sans-serif" font-size="14" fill="#1f2937">
+    <rect x="20" y="20" width="840" height="170" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="36" y="44" font-size="15" text-anchor="start" fill="#475569" font-weight="700">Ingesta (proceso diario)</text>
+    <rect x="40" y="64" width="170" height="104" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="125.0" y="92.4" font-size="14" text-anchor="middle" fill="#1f2937" font-weight="600">Documentos</text>
+    <text x="125.0" y="111.4" font-size="13" text-anchor="middle" fill="#475569">procedimientos</text>
+    <text x="125.0" y="130.4" font-size="13" text-anchor="middle" fill="#475569">preguntas frecuentes</text>
+    <text x="125.0" y="149.4" font-size="13" text-anchor="middle" fill="#475569">normativa (BOE)</text>
+    <path d="M210 116L244 116" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#flecha)"/>
+    <rect x="248" y="74" width="170" height="84" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="333.0" y="101.9" font-size="14" text-anchor="middle" fill="#1f2937" font-weight="600">Extracción y troceado</text>
+    <text x="333.0" y="120.9" font-size="13" text-anchor="middle" fill="#475569">fragmentos de 500 tokens</text>
+    <text x="333.0" y="139.9" font-size="13" text-anchor="middle" fill="#475569">solape de 50</text>
+    <path d="M418 116L452 116" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#flecha)"/>
+    <rect x="456" y="74" width="170" height="84" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="541.0" y="101.9" font-size="14" text-anchor="middle" fill="#1f2937" font-weight="600">Modelo de embeddings</text>
+    <text x="541.0" y="120.9" font-size="13" text-anchor="middle" fill="#475569">vectores de 1024</text>
+    <text x="541.0" y="139.9" font-size="13" text-anchor="middle" fill="#475569">dimensiones</text>
+    <path d="M626 116L660 116" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#flecha)"/>
+    <rect x="664" y="64" width="180" height="104" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+    <text x="754.0" y="92.4" font-size="14" text-anchor="middle" fill="#1f2937" font-weight="600">Base vectorial</text>
+    <text x="754.0" y="111.4" font-size="13" text-anchor="middle" fill="#475569">PostgreSQL + pgvector</text>
+    <text x="754.0" y="130.4" font-size="13" text-anchor="middle" fill="#475569">índice HNSW</text>
+    <text x="754.0" y="149.4" font-size="13" text-anchor="middle" fill="#475569">similitud coseno</text>
+    <rect x="20" y="206" width="840" height="290" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="36" y="230" font-size="15" text-anchor="start" fill="#475569" font-weight="700">Consulta (en línea)</text>
+    <rect x="40" y="300" width="150" height="90" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+    <text x="115.0" y="330.9" font-size="14" text-anchor="middle" fill="#1f2937" font-weight="600">Ciudadano</text>
+    <text x="115.0" y="349.9" font-size="13" text-anchor="middle" fill="#475569">widget de chat</text>
+    <text x="115.0" y="368.9" font-size="13" text-anchor="middle" fill="#475569">en la sede</text>
+    <path d="M190 330L240 330" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#flecha)"/>
+    <path d="M240 360L190 360" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#flecha)"/>
+    <rect x="200.1" y="374" width="29.8" height="18" fill="#ffffff"/>
+    <text x="215" y="386" font-size="13" text-anchor="middle" fill="#475569">SSE</text>
+    <rect x="244" y="268" width="200" height="150" rx="8" fill="#cffafe" stroke="#0891b2" stroke-width="1.5"/>
+    <text x="344.0" y="309.9" font-size="14" text-anchor="middle" fill="#1f2937" font-weight="600">Orquestador</text>
+    <text x="344.0" y="328.9" font-size="13" text-anchor="middle" fill="#475569">API REST · FastAPI</text>
+    <text x="344.0" y="347.9" font-size="13" text-anchor="middle" fill="#475569">Python 3.12</text>
+    <text x="344.0" y="366.9" font-size="13" text-anchor="middle" fill="#475569">límite: 30 peticiones/min</text>
+    <text x="344.0" y="385.9" font-size="13" text-anchor="middle" fill="#475569">por usuario</text>
+    <path d="M444 290L740 290L740 172" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#flecha)"/>
+    <text x="596" y="282" font-size="13" text-anchor="middle" fill="#475569">(1) embedding de la pregunta · (2) top-k = 5</text>
+    <rect x="520" y="320" width="200" height="76" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>
+    <text x="620.0" y="343.9" font-size="14" text-anchor="middle" fill="#1f2937" font-weight="600">LLM de uso general</text>
+    <text x="620.0" y="362.9" font-size="13" text-anchor="middle" fill="#475569">nube del proveedor</text>
+    <text x="620.0" y="381.9" font-size="13" text-anchor="middle" fill="#475569">temperatura 0,2</text>
+    <path d="M444 350L516 350" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#flecha)"/>
+    <text x="480" y="342" font-size="13" text-anchor="middle" fill="#475569">(3) prompt</text>
+    <path d="M620 396L620 457L520 457" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#flecha)"/>
+    <text x="630" y="440" font-size="13" text-anchor="start" fill="#475569">(4) respuesta</text>
+    <rect x="350" y="432" width="166" height="50" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+    <text x="433.0" y="452.6" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="600">Filtros de salida (5)</text>
+    <text x="433.0" y="470.6" font-size="13" text-anchor="middle" fill="#475569">guardarraíles</text>
+    <path d="M350 457L300 457L300 422" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#flecha)"/>
+    <rect x="740" y="320" width="106" height="76" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="793.0" y="344.6" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="600">Registro y</text>
+    <text x="793.0" y="362.6" font-size="13" text-anchor="middle" fill="#475569">monitorización</text>
+    <text x="793.0" y="380.6" font-size="13" text-anchor="middle" fill="#475569">logs · métricas</text>
+    <path d="M720 358L736 358" fill="none" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#flecha)"/>
+    <text x="440" y="526" font-size="13" text-anchor="middle" fill="#475569">Prompt (3) = instrucciones del sistema + fragmentos recuperados con su fuente + pregunta</text>
+    <text x="440" y="546" font-size="13" text-anchor="middle" fill="#475569">Respuesta: texto con enlaces a las fichas citadas, enviada por streaming (SSE)</text>
+  </g>
+</svg>

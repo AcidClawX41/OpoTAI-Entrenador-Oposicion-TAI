@@ -1,11 +1,12 @@
-# II.2 · Periféricos: conectividad, impresión, almacenamiento, visualización y digitalización
+# II.2 · Periféricos: conectividad, impresión, almacenamiento, visualización, digitalización y videoconferencia
 
 Los **periféricos** son los dispositivos que se conectan a la unidad central para **introducir, mostrar, almacenar o comunicar** información. Este tema estudia:
 
 - cómo se **conectan y administran**: interfaces, USB, Thunderbolt, controladores…;
 - los **elementos de impresión**: tecnologías, lenguajes y protocolos de impresión, impresión 3D;
 - los **elementos de almacenamiento**: discos duros, SSD, RAID, almacenamiento óptico y en cinta, redes de almacenamiento;
-- los **elementos de visualización y digitalización**: monitores, interfaces de vídeo, escáneres y conceptos de imagen digital.
+- los **elementos de visualización y digitalización**: monitores, interfaces de vídeo, escáneres y conceptos de imagen digital;
+- los **elementos de videoconferencia**, nuevos en el programa de 2026: cámaras, micrófonos y procesado de audio, códecs, protocolos (H.323, SIP, WebRTC) y arquitecturas multipunto (MCU y SFU).
 
 Es un tema muy **cambiante**. El tribunal pregunta por velocidades y versiones concretas: USB4, Thunderbolt 3, HDMI 2.1, USB‑PD. Conviene conocer las cifras vigentes en 2026 y también las que se daban por buenas en exámenes anteriores. Entre 2018 y 2025 han caído **31 preguntas**, incluidas 3 de reserva y 1 anulada.
 
@@ -508,6 +509,80 @@ Variantes: ‑ROM (solo lectura), ±R (una escritura) y ±RW o RE (regrabable).
 
 > «Solo TIFF y JPEG sirven para guardar una imagen digitalizada» es **falso** (PI 2024). En la Administración, la **NTI de digitalización** exige al menos **200 ppp** y formatos del catálogo de estándares (véase el tema I.8).
 
+## 6. Elementos de videoconferencia
+
+El programa de 2026 añade los «**Elementos de videoconferencia**». Una **videoconferencia** es una comunicación **bidireccional y en tiempo real** de audio y vídeo entre dos o más puntos, a menudo con contenido compartido (pantalla, presentación) y chat. Si la comunicación es en un solo sentido (una ponencia para muchos espectadores) se habla de ***webinar*** o *streaming*. Los protocolos de voz sobre IP se estudian también en el tema IV.6, y los códecs como formatos, en el II.3.
+
+**Modalidades**:
+
+- **Punto a punto** (dos extremos) o **multipunto** (tres o más).
+- **De sala** (*room systems*): equipo fijo en una sala de reuniones, con códec hardware, cámara motorizada y micrófonos de techo o de mesa.
+- **De escritorio o de software**: aplicación en el ordenador o el móvil con una cámara web y auriculares (Microsoft Teams, Cisco Webex, Zoom, Google Meet, **Jitsi Meet** de código abierto).
+- **Híbrida**: unos participantes en la sala y otros a distancia; exige que la sala capte bien a todos (encuadre automático, micrófonos de cobertura amplia).
+
+### 6.1 Elementos físicos
+
+| Elemento | Función y características |
+|---|---|
+| **Cámara** | **Cámara web** USB (UVC, sin controlador específico) en el puesto; en las salas, cámaras **PTZ** (*pan‑tilt‑zoom*: giro horizontal, inclinación y zoom motorizados), a menudo con **encuadre automático** (*auto‑framing*) y **seguimiento del orador** |
+| **Micrófonos** | **Omnidireccionales** (captan todo el entorno; salas pequeñas), **direccionales o cardioides** (captan sobre todo por delante) y **matrices de micrófonos** (*arrays*) con **conformación de haz** (*beamforming*), que se orientan electrónicamente hacia quien habla. De mesa, de techo o de solapa |
+| **Altavoces y auriculares** | Altavoces de sala o **barras de sonido**; en el puesto, auriculares con micrófono (*headset*), a ser posible con **cancelación de ruido** |
+| **Procesado de audio** (DSP) | **Cancelación de eco acústico** (AEC: evita que lo que sale por el altavoz vuelva por el micrófono), **supresión de ruido** y **control automático de ganancia** (AGC) |
+| **Pantallas** | Monitores o televisores de gran formato, a menudo dos: una para las personas y otra para el contenido; **pizarras digitales interactivas** |
+| **Códec** (equipo) | En los sistemas de sala, el equipo que **codifica y descodifica** el audio y el vídeo y gestiona la llamada. Hoy se integra en **barras de vídeo** «todo en uno» (cámara, micrófonos y altavoz) |
+| **Panel de control** | Tableta táctil para marcar, iniciar la reunión, mover la cámara o compartir contenido |
+| **Conectividad** | Red Ethernet (preferible al wifi), USB‑C o HDMI para compartir contenido, uso compartido inalámbrico |
+
+### 6.2 Códecs
+
+Un **códec** (codificador‑descodificador) **comprime** el audio y el vídeo para enviarlos por la red y los **descomprime** al recibirlos.
+
+| Tipo | Códec | Características |
+|---|---|---|
+| Vídeo | **H.264/AVC** (UIT‑T e ISO/IEC MPEG) | El más extendido e interoperable. Su extensión **SVC** (codificación escalable) envía capas de distinta calidad |
+| Vídeo | **H.265/HEVC** | Aproximadamente la mitad de ancho de banda que H.264 para la misma calidad, con más cálculo |
+| Vídeo | **VP8** y **VP9** (Google) | Libres; VP8 es, con H.264, obligatorio en **WebRTC** |
+| Vídeo | **AV1** (Alliance for Open Media) | Libre de regalías, más eficiente, cada vez más usado en videoconferencia |
+| Audio | **G.711** | PCM a **64 kbit/s**, banda estrecha (voz telefónica); ley A en Europa y ley μ en Norteamérica |
+| Audio | **G.722** | **Banda ancha** (hasta 7 kHz) a 64 kbit/s: voz «HD» |
+| Audio | **G.729** | Voz muy comprimida, a **8 kbit/s** |
+| Audio | **Opus** (IETF, RFC 6716) | Libre y adaptable (de 6 a 510 kbit/s), voz y música; obligatorio en **WebRTC** |
+
+### 6.3 Protocolos
+
+| Protocolo | Organismo | Papel |
+|---|---|---|
+| **H.323** | **UIT‑T** | Marco «paraguas» de comunicación multimedia por paquetes: **H.225.0** (señalización de la llamada y registro, admisión y estado, RAS) y **H.245** (control y negociación de capacidades). Componentes: **terminales**, ***gatekeeper*** (traducción de direcciones, control de admisión y de ancho de banda), ***gateway*** (pasarela a otras redes) y **MCU**. **H.239** permite enviar un segundo flujo con el contenido compartido |
+| **SIP** (RFC 3261) | **IETF** | Señalización **textual**, parecida a HTTP, para **iniciar, modificar y terminar sesiones**: `INVITE`, `ACK`, `BYE`, `CANCEL`, `REGISTER`, `OPTIONS`. Elementos: agentes de usuario, *proxy*, registrador y servidor de redirección. Puertos **5060** (UDP o TCP) y **5061** (TLS). Los medios se describen con **SDP** (RFC 8866) |
+| **RTP** y **RTCP** (RFC 3550) | IETF | **Transporte** del audio y el vídeo, normalmente sobre **UDP**, con número de secuencia y marca de tiempo; RTCP informa de la calidad (pérdidas, *jitter*). **SRTP** (RFC 3711) lo cifra |
+| **WebRTC** | **W3C** (API) e **IETF** (protocolos) | Videoconferencia **en el navegador sin complementos**: API `getUserMedia` (cámara y micrófono), `RTCPeerConnection` (conexión) y `RTCDataChannel` (datos). Atraviesa el NAT con **ICE**, **STUN** y **TURN**; el cifrado **DTLS‑SRTP** es **obligatorio**; la **señalización no está normalizada** (suele hacerse con WebSocket) |
+| **H.320** | UIT‑T | Videoconferencia sobre **RDSI**, histórica |
+
+En el perímetro de la red, un **SBC** (*session border controller*) protege y adapta el tráfico SIP; las **pasarelas de interoperabilidad** permiten que un equipo de sala H.323 o SIP se una a una reunión de Teams, Webex o Zoom.
+
+### 6.4 Arquitecturas multipunto: malla, MCU y SFU
+
+| Arquitectura | Cómo funciona | Ventajas | Inconvenientes |
+|---|---|---|---|
+| **Malla** (*mesh*, P2P) | Cada participante envía su flujo **directamente a todos los demás** | Sin servidor de medios, latencia mínima | El ancho de banda de subida y la CPU crecen con cada participante: solo sirve para grupos muy pequeños |
+| **MCU** (*multipoint control unit*) | El servidor **recibe, descodifica, mezcla y vuelve a codificar** todos los flujos en **uno compuesto** (mosaico) para cada participante | El cliente envía y recibe **un solo flujo**; puede **transcodificar** entre códecs y resoluciones (interoperabilidad con equipos antiguos) | Mucho cálculo en el servidor, más latencia y diseño de pantalla fijo |
+| **SFU** (*selective forwarding unit*) | El servidor **reenvía sin descodificar** los flujos que cada cliente necesita, a menudo con ***simulcast*** (cada cliente envía varias calidades) o **SVC** | **Escalable**, poca latencia y poco cálculo en el servidor; cada cliente compone su propia vista | El cliente recibe varios flujos (más ancho de banda de bajada); no transcodifica |
+
+La mayoría de las plataformas actuales (Teams, Zoom, Meet, Jitsi) usan **SFU**; las MCU se mantienen para integrar equipos de sala tradicionales.
+
+![Tres arquitecturas de videoconferencia multipunto con cuatro participantes. En malla, cada participante envía su vídeo directamente a los otros tres, sin servidor. Con MCU, cada participante envía un flujo al servidor, que descodifica, mezcla y devuelve un único mosaico a cada uno. Con SFU, cada participante envía un flujo, a veces en varias calidades, y el servidor reenvía sin descodificar los flujos de los demás, de modo que cada uno recibe tres flujos](diagramas/II.2-videoconferencia-multipunto.svg)
+
+*Figura: la MCU mezcla y recodifica; la SFU solo reenvía; en malla no hay servidor.*
+
+### 6.5 Calidad y seguridad
+
+- **Ancho de banda**: orientativamente, entre 1 y 2 Mbit/s por flujo de vídeo HD de 720p y entre 2 y 4 Mbit/s a 1080p con H.264, según el movimiento y el códec.
+- **Latencia**: la Recomendación **UIT‑T G.114** considera adecuado un retardo en un sentido de hasta **150 ms**; por encima de **400 ms** no es aceptable para la planificación de redes.
+- ***Jitter*** (variación del retardo), que se compensa con un ***buffer*** de reproducción, y **pérdida de paquetes**, que se mitiga con corrección de errores (FEC) y retransmisión.
+- **Calidad de servicio** (QoS): marcar el tráfico con **DSCP**, por ejemplo **EF** (46) para la voz y **AF41** para el vídeo interactivo, y priorizarlo en la red. La calidad percibida se mide con el **MOS** (*mean opinion score*, de 1 a 5).
+- **Seguridad**: señalización cifrada con **TLS** y medios con **SRTP**; **cifrado de extremo a extremo** cuando la plataforma lo ofrece; reuniones con **contraseña**, **sala de espera** y control del anfitrión para evitar intrusos (*zoombombing*); actualizaciones del *firmware* de los equipos de sala.
+- **Grabación**: si se graban personas, se tratan datos personales: hay que **informar** y tener una base jurídica (RGPD, tema I.7). En la Administración se aplican las medidas del **ENS** (tema I.8).
+
 ## Normativa y estándares clave
 
 | Norma o estándar | Qué regula | Puntos clave |
@@ -520,6 +595,9 @@ Variantes: ‑ROM (solo lectura), ±R (una escritura) y ±RW o RE (regrabable).
 | **IPP** (RFC 8010 y 8011) | Impresión en red | Puerto 631; base de la impresión sin controlador |
 | **ISO/ASTM 52900** | Fabricación aditiva | 7 categorías, entre ellas la inyección de aglutinante |
 | **LTO** | Cinta | LTO‑9: 18 TB; LTO‑10: 30 TB nativos |
+| **UIT‑T H.323**, **IETF SIP** (RFC 3261), **RTP** (RFC 3550), **SRTP** (RFC 3711), **WebRTC** (W3C e IETF) | Videoconferencia | Señalización, transporte de medios y videoconferencia en el navegador |
+| **H.264/AVC**, H.265/HEVC, VP8, AV1; **G.711**, G.722, G.729, **Opus** (RFC 6716) | Códecs de vídeo y audio | WebRTC exige VP8 y H.264 en vídeo, y Opus y G.711 en audio |
+| **UIT‑T G.114** | Retardo | Hasta 150 ms en un sentido es adecuado |
 
 ## Lo que más cae en el examen
 
@@ -546,6 +624,11 @@ Variantes: ‑ROM (solo lectura), ±R (una escritura) y ±RW o RE (regrabable).
 
 ## Trampas habituales
 
+- **MCU** mezcla y recodifica (el cliente recibe un único mosaico); **SFU** reenvía sin descodificar (el cliente recibe varios flujos). En **malla** no hay servidor.
+- **H.323** es de la **UIT‑T** (binario, con *gatekeeper*); **SIP** es del **IETF** (textual, como HTTP; puertos 5060 y 5061). Ninguno de los dos transporta el audio y el vídeo: eso lo hace **RTP** sobre UDP.
+- **WebRTC** funciona en el navegador **sin complementos**, cifra siempre con **DTLS‑SRTP** y **no** normaliza la señalización.
+- La **cancelación de eco** (AEC) evita que el sonido del altavoz vuelva por el micrófono; no es lo mismo que la supresión de ruido.
+- Cámara **PTZ** = giro, inclinación y zoom motorizados.
 - **Cifras que han cambiado**:
   - **USB4**: 40 Gbit/s en la v1 (respuesta de 2021) y **80 Gbit/s** en la v2.0;
   - **USB PD**: **100 W** hasta la revisión 3.0 (respuesta de 2018) y **240 W** con la 3.1 (EPR);
@@ -575,6 +658,7 @@ Variantes: ‑ROM (solo lectura), ±R (una escritura) y ±RW o RE (regrabable).
 
 ## Repaso rápido
 
+- Videoconferencia: cámara (web o PTZ), micrófonos (omnidireccionales, direccionales, matrices con *beamforming*), AEC, pantallas y códec; códecs H.264, VP8, AV1, G.711, G.722 y Opus; protocolos H.323 (UIT‑T), SIP (IETF) con SDP, RTP/RTCP y SRTP, y WebRTC; multipunto con malla, MCU o SFU; latencia de hasta 150 ms (G.114).
 - Periféricos de entrada, salida, entrada/salida, almacenamiento y comunicación. Cadena: dispositivo → controladora → controlador (*driver*).
 - USB: 1.1 (12 Mbit/s), 2.0 (480 Mbit/s), 3.2 Gen 1, 2 y 2x2 (5, 10 y 20 Gbit/s), USB4 (40 Gbit/s) y USB4 v2.0 (80 Gbit/s). Hasta 127 dispositivos; clases HID y de almacenamiento masivo.
 - USB‑C es un conector reversible. USB PD llega a 100 W, o a 240 W con la 3.1 EPR. El USB‑C es obligatorio en la UE desde el 28‑12‑2024, y en los portátiles desde el 28‑4‑2026 (RD 442/2024).
@@ -594,6 +678,10 @@ Variantes: ‑ROM (solo lectura), ±R (una escritura) y ±RW o RE (regrabable).
 
 ## Fuentes
 
+- [UIT‑T H.323, sistemas de comunicación multimedia por paquetes](https://www.itu.int/rec/T-REC-H.323)
+- [RFC 3261, SIP (IETF)](https://www.rfc-editor.org/rfc/rfc3261)
+- [W3C: WebRTC, comunicación en tiempo real en navegadores](https://www.w3.org/TR/webrtc/)
+- [UIT‑T G.114, tiempo de transmisión en un sentido](https://www.itu.int/rec/T-REC-G.114)
 - [USB‑IF: USB4 (hasta 80 Gbps)](https://www.usb.org/usb4)
 - [USB‑IF: USB Power Delivery (hasta 240 W)](https://www.usb.org/usb-charger-pd)
 - [Directiva (UE) 2022/2380, cargador común (EUR-Lex)](https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32022L2380)

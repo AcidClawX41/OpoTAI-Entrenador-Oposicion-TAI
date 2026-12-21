@@ -1,0 +1,99 @@
+<!-- opotai.diagrams: tools/sources/diagramas/II.6/transformer-rag.svg sha256=2bde5ee51a58f5e7 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560" role="img" aria-labelledby="t d">
+  <title id="t">Transformer y generación aumentada por recuperación (RAG)</title>
+  <desc id="d">Arriba, cómo genera un LLM de tipo Transformer: el texto se divide en tokens, cada token se convierte en un embedding con su posición, pasa por N bloques de autoatención y red neuronal y sale la probabilidad del siguiente token, que se añade al texto y se repite. Abajo, RAG: antes, los documentos se trocean, se convierten en embeddings y se guardan en una base de datos vectorial. En cada consulta, la pregunta se convierte en embedding, se recuperan los fragmentos más similares, se construye un prompt aumentado con las instrucciones, los fragmentos y la pregunta, y el LLM genera una respuesta que cita las fuentes.</desc>
+  <defs>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="flr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e11d48"/></marker>
+  </defs>
+  <rect x="0" y="0" width="900" height="560" fill="#ffffff"/>
+  <g font-family="Inter, system-ui, sans-serif" fill="#1f2937">
+    <text x="20" y="24" font-size="15" font-weight="700">1. Cómo genera texto un LLM (Transformer de solo decodificador)</text>
+    <rect x="20" y="38" width="150" height="70" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="95" y="59.55" font-size="15" font-weight="700" text-anchor="middle">Texto</text>
+    <text x="95" y="77.55" font-size="13" text-anchor="middle" fill="#475569">«La sede</text>
+    <text x="95" y="95.55" font-size="13" text-anchor="middle" fill="#475569">electrónica es…»</text>
+    <rect x="197" y="38" width="150" height="70" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="272" y="59.55" font-size="15" font-weight="700" text-anchor="middle">Tokens</text>
+    <text x="272" y="77.55" font-size="13" text-anchor="middle" fill="#475569">«La» «sede»</text>
+    <text x="272" y="95.55" font-size="13" text-anchor="middle" fill="#475569">«electr» «ónica»…</text>
+    <rect x="374" y="38" width="150" height="70" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+    <text x="449" y="59.55" font-size="15" font-weight="700" text-anchor="middle">Embeddings</text>
+    <text x="449" y="77.55" font-size="13" text-anchor="middle" fill="#475569">vector por token</text>
+    <text x="449" y="95.55" font-size="13" text-anchor="middle" fill="#475569">+ posición</text>
+    <rect x="551" y="38" width="150" height="70" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="626" y="59.55" font-size="15" font-weight="700" text-anchor="middle">N bloques</text>
+    <text x="626" y="77.55" font-size="13" text-anchor="middle" fill="#475569">autoatención +</text>
+    <text x="626" y="95.55" font-size="13" text-anchor="middle" fill="#475569">red neuronal</text>
+    <rect x="728" y="38" width="150" height="70" rx="8" fill="#cffafe" stroke="#0891b2" stroke-width="2"/>
+    <text x="803" y="59.55" font-size="15" font-weight="700" text-anchor="middle">Salida</text>
+    <text x="803" y="77.55" font-size="13" text-anchor="middle" fill="#475569">probabilidad del</text>
+    <text x="803" y="95.55" font-size="13" text-anchor="middle" fill="#475569">siguiente token</text>
+    <path d="M172 73 L194 73" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#fl)"/>
+    <path d="M349 73 L371 73" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#fl)"/>
+    <path d="M526 73 L548 73" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#fl)"/>
+    <path d="M703 73 L725 73" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#fl)"/>
+    <path d="M803 110 L803 136 L95 136 L95 111" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#fl)"/>
+    <text x="450" y="130" font-size="13" text-anchor="middle" fill="#475569">el token elegido se añade al texto y se repite (la temperatura regula el azar)</text>
+    <path d="M20 160 L880 160" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="20" y="188" font-size="15" font-weight="700">2. RAG: el LLM responde con documentos propios recuperados</text>
+    <text x="20" y="212" font-size="13" font-weight="600" fill="#475569">Indexación (antes, una vez)</text>
+    <rect x="20" y="222" width="150" height="70" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="95" y="243.55" font-size="15" font-weight="700" text-anchor="middle">Documentos</text>
+    <text x="95" y="261.55" font-size="13" text-anchor="middle" fill="#475569">normativa, guías,</text>
+    <text x="95" y="279.55" font-size="13" text-anchor="middle" fill="#475569">procedimientos</text>
+    <rect x="197" y="222" width="150" height="70" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="272" y="243.55" font-size="15" font-weight="700" text-anchor="middle">Trocear</text>
+    <text x="272" y="261.55" font-size="13" text-anchor="middle" fill="#475569">fragmentos</text>
+    <text x="272" y="279.55" font-size="13" text-anchor="middle" fill="#475569">(chunks)</text>
+    <rect x="374" y="222" width="150" height="70" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+    <text x="449" y="243.55" font-size="15" font-weight="700" text-anchor="middle">Embeddings</text>
+    <text x="449" y="261.55" font-size="13" text-anchor="middle" fill="#475569">un vector</text>
+    <text x="449" y="279.55" font-size="13" text-anchor="middle" fill="#475569">por fragmento</text>
+    <rect x="551" y="222" width="150" height="70" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+    <text x="626" y="243.55" font-size="15" font-weight="700" text-anchor="middle">Base vectorial</text>
+    <text x="626" y="261.55" font-size="13" text-anchor="middle" fill="#475569">índice de</text>
+    <text x="626" y="279.55" font-size="13" text-anchor="middle" fill="#475569">similitud</text>
+    <path d="M172 257 L194 257" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#fl)"/>
+    <path d="M349 257 L371 257" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#fl)"/>
+    <path d="M526 257 L548 257" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#fl)"/>
+    <text x="20" y="326" font-size="13" font-weight="600" fill="#475569">Consulta (en cada pregunta)</text>
+    <rect x="20" y="336" width="150" height="70" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+    <text x="95" y="357.55" font-size="15" font-weight="700" text-anchor="middle">Pregunta</text>
+    <text x="95" y="375.55" font-size="13" text-anchor="middle" fill="#475569">«¿Plazo para</text>
+    <text x="95" y="393.55" font-size="13" text-anchor="middle" fill="#475569">subsanar?»</text>
+    <rect x="197" y="336" width="150" height="70" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+    <text x="272" y="357.55" font-size="15" font-weight="700" text-anchor="middle">Embedding</text>
+    <text x="272" y="375.55" font-size="13" text-anchor="middle" fill="#475569">de la</text>
+    <text x="272" y="393.55" font-size="13" text-anchor="middle" fill="#475569">pregunta</text>
+    <rect x="551" y="336" width="150" height="70" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+    <text x="626" y="357.55" font-size="15" font-weight="700" text-anchor="middle">Recuperar</text>
+    <text x="626" y="375.55" font-size="13" text-anchor="middle" fill="#475569">los k fragmentos</text>
+    <text x="626" y="393.55" font-size="13" text-anchor="middle" fill="#475569">más similares</text>
+    <rect x="728" y="336" width="150" height="70" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+    <text x="803" y="357.55" font-size="15" font-weight="700" text-anchor="middle">Prompt aumentado</text>
+    <text x="803" y="375.55" font-size="13" text-anchor="middle" fill="#475569">instrucciones +</text>
+    <text x="803" y="393.55" font-size="13" text-anchor="middle" fill="#475569">fragmentos + pregunta</text>
+    <path d="M172 371 L194 371" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#fl)"/>
+    <path d="M349 371 L548 371" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#fl)"/>
+    <text x="449" y="364" font-size="13" text-anchor="middle" fill="#475569">búsqueda por</text>
+    <text x="449" y="398" font-size="13" text-anchor="middle" fill="#475569">similitud</text>
+    <path d="M626 294 L626 333" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#fl)"/>
+    <path d="M703 371 L725 371" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#fl)"/>
+    <rect x="728" y="444" width="150" height="70" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="803" y="465.55" font-size="15" font-weight="700" text-anchor="middle">LLM</text>
+    <text x="803" y="483.55" font-size="13" text-anchor="middle" fill="#475569">genera apoyándose</text>
+    <text x="803" y="501.55" font-size="13" text-anchor="middle" fill="#475569">en el contexto</text>
+    <rect x="551" y="444" width="150" height="70" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+    <text x="626" y="465.55" font-size="15" font-weight="700" text-anchor="middle">Respuesta</text>
+    <text x="626" y="483.55" font-size="13" text-anchor="middle" fill="#475569">con las fuentes</text>
+    <text x="626" y="501.55" font-size="13" text-anchor="middle" fill="#475569">citadas</text>
+    <path d="M803 408 L803 441" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#fl)"/>
+    <path d="M726 479 L704 479" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#fl)"/>
+    <rect x="20" y="444" width="330" height="70" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="185" y="465.55" font-size="15" font-weight="700" text-anchor="middle">Sin reentrenar el modelo</text>
+    <text x="185" y="483.55" font-size="13" text-anchor="middle" fill="#475569">reduce (no elimina) las alucinaciones y</text>
+    <text x="185" y="501.55" font-size="13" text-anchor="middle" fill="#475569">permite usar documentos actuales y propios</text>
+    <text x="20" y="540" font-size="13" fill="#475569">Un LLM no consulta una base de hechos: predice texto probable. Por eso puede alucinar; RAG le da el contexto en el prompt.</text>
+  </g>
+</svg>

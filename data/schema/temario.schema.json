@@ -5,14 +5,53 @@
   "type": "object",
   "additionalProperties": false,
   "required": ["schema_version", "convocatoria", "source", "blocks"],
-  "properties": {
-    "schema_version": { "const": 1 },
-    "convocatoria": { "type": "string" },
-    "source": {
+  "$defs": {
+    "link": {
       "type": "object",
       "additionalProperties": false,
       "required": ["title", "url"],
       "properties": { "title": { "type": "string" }, "url": { "type": "string" } }
+    },
+    "topicId": { "type": "string", "pattern": "^(I|II|III|IV)\\.[0-9]{1,2}$" }
+  },
+  "properties": {
+    "schema_version": { "const": 1 },
+    "convocatoria": { "type": "string" },
+    "source": { "$ref": "#/$defs/link" },
+    "previous": {
+      "description": "Opcional: convocatoria anterior cuyo programa sustituye este temario y cambios tema a tema.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["convocatoria", "source"],
+      "properties": {
+        "convocatoria": { "type": "string" },
+        "source": { "$ref": "#/$defs/link" },
+        "note": { "type": "string" },
+        "changes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["topic", "kind"],
+            "properties": {
+              "topic": { "$ref": "#/$defs/topicId" },
+              "kind": { "enum": ["nuevo", "ampliado", "redaccion", "suprimido"] },
+              "note": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "promocion_interna": {
+      "description": "Opcional: programa de promoción interna de la misma convocatoria; la correspondencia va en pi_topic de cada tema.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source"],
+      "properties": {
+        "convocatoria": { "type": "string" },
+        "source": { "$ref": "#/$defs/link" },
+        "note": { "type": "string" }
+      }
     },
     "blocks": {
       "type": "array",
@@ -32,10 +71,14 @@
               "additionalProperties": false,
               "required": ["id", "number", "title"],
               "properties": {
-                "id": { "type": "string", "pattern": "^(I|II|III|IV)\\.[0-9]{1,2}$" },
+                "id": { "$ref": "#/$defs/topicId" },
                 "number": { "type": "integer", "minimum": 1 },
                 "title": { "type": "string" },
-                "keywords": { "type": "array", "items": { "type": "string" } }
+                "keywords": { "type": "array", "items": { "type": "string" } },
+                "pi_topic": {
+                  "description": "Tema equivalente del programa de promoción interna, con su numeración propia (p. ej. II.6 → II.4).",
+                  "$ref": "#/$defs/topicId"
+                }
               }
             }
           }

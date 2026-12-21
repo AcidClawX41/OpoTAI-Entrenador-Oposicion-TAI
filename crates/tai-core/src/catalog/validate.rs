@@ -92,6 +92,20 @@ pub(super) fn validate(catalog: &mut Catalog) {
             .collect()
     });
 
+    // Banco de práctica de cada módulo extra.
+    for extra in &catalog.extras {
+        if let Some(bank) = extra.index.practice_bank.as_deref() {
+            if !catalog.bank_index.contains_key(bank) {
+                report.push(
+                    Severity::Warning,
+                    IssueKind::Reference,
+                    &format!("extra/{}/index.json", extra.index.id),
+                    format!("banco de práctica desconocido «{bank}»"),
+                );
+            }
+        }
+    }
+
     for bank in &catalog.banks {
         let path = format!("bank:{}", bank.id);
         if let Some(scheme) = bank.scoring_scheme.as_deref() {

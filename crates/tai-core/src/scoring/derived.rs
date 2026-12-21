@@ -41,6 +41,7 @@ pub fn practice_scheme(base: &ScoringScheme, parts: &[(u32, SectionKind, u32)]) 
             penalty_divisor,
             cases_offered: None,
             cases_to_choose: None,
+            case_blocks: Vec::new(),
         });
     }
     scheme_parts.sort_by_key(|p| p.part);

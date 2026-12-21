@@ -10,6 +10,7 @@ import { stripMarkdown, truncate } from "@/lib/text";
 import type { ExamState } from "@/lib/exam/model";
 import { caseSections } from "@/lib/exam/navigation";
 import { Badge } from "@/components/ui/Badge";
+import { ExperimentalBadge } from "./ExperimentalBadge";
 import { Button } from "@/components/ui/Button";
 import { Markdown } from "@/components/ui/Markdown";
 import { ZoomableImage } from "@/components/ui/ImageLightbox";
@@ -50,7 +51,8 @@ export function CaseStrip({
               <button type="button" onClick={() => onView(s.id)} className="min-w-0 flex-1 text-left" aria-pressed={viewing}>
                 <span className="flex items-center gap-2">
                   <span className="text-[13px] font-semibold text-fg">Supuesto {i + 1}</span>
-                  {s.block ? <Badge tone={s.block === "III" ? "accent" : "info"}>Bloque {s.block}</Badge> : null}
+                  <CaseBlockBadge section={s} />
+                  {s.experimental ? <ExperimentalBadge what="Supuesto" /> : null}
                   {chosen ? (
                     <Badge tone="success" icon={<CircleCheck />}>
                       Elegido
@@ -124,7 +126,8 @@ export function CaseChoice({
                   <h3 id={`supuesto-${s.id}`} className="text-[16px] font-semibold tracking-tight text-fg">
                     Supuesto {i + 1}
                   </h3>
-                  {s.block ? <Badge tone={s.block === "III" ? "accent" : "info"}>Bloque {s.block}</Badge> : null}
+                  <CaseBlockBadge section={s} />
+                  {s.experimental ? <ExperimentalBadge what="Supuesto" /> : null}
                   {theoryBlock && s.block === theoryBlock ? <Badge tone="success">Tu bloque</Badge> : null}
                   <span className="ml-auto text-xs font-medium tabular-nums text-fg-muted">{formatInt(total)} preguntas</span>
                 </div>
@@ -147,15 +150,32 @@ export function CaseChoice({
   );
 }
 
+/** «Bloque III» o, en un supuesto mixto, «Bloques II + III». */
+export function CaseBlockBadge({ section }: { section: Pick<PaperSection, "block" | "blocks"> }) {
+  const blocks = section.blocks.length > 0 ? section.blocks : section.block ? [section.block] : [];
+  if (blocks.length === 0) return null;
+  const main = section.block ?? blocks[blocks.length - 1];
+  return <Badge tone={main === "III" ? "accent" : "info"}>{blocks.length > 1 ? `Bloques ${blocks.join(" + ")}` : `Bloque ${blocks[0]}`}</Badge>;
+}
+
 /** Enunciado del supuesto con sus imágenes. */
-export function StatementPanel({ section, onCollapse }: { section: PaperSection; onCollapse?: () => void }) {
+export function StatementPanel({
+  section,
+  onCollapse,
+  technicalEnglish = false,
+}: {
+  section: PaperSection;
+  onCollapse?: () => void;
+  /** Solo inglés técnico: el enunciado es un texto de comprensión. */
+  technicalEnglish?: boolean;
+}) {
   const inline = section.statement ?? "";
   const media = section.media.filter((m) => m.data_url && !inline.includes(m.data_url));
   return (
     <div className="flex h-full flex-col">
       <div className="flex items-center justify-between gap-2 border-b border-border px-5 py-3">
         <p className="flex items-center gap-2 text-[13px] font-semibold text-fg">
-          <BookOpenText className="size-4 text-accent-text" aria-hidden /> Enunciado del supuesto
+          <BookOpenText className="size-4 text-accent-text" aria-hidden /> {technicalEnglish ? "Texto" : "Enunciado del supuesto"}
         </p>
         {onCollapse ? (
           <button
@@ -168,8 +188,14 @@ export function StatementPanel({ section, onCollapse }: { section: PaperSection;
           </button>
         ) : null}
       </div>
-      <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5">
+      <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5">
         <h2 className="text-[17px] font-semibold leading-snug tracking-tight text-fg">{section.title}</h2>
+        {section.experimental || section.blocks.length > 1 ? (
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            <CaseBlockBadge section={section} />
+            {section.experimental ? <ExperimentalBadge what="Supuesto" /> : null}
+          </div>
+        ) : null}
         {section.statement ? (
           <Markdown className="mt-3 text-[14.5px] text-fg-muted [&_strong]:text-fg">{section.statement}</Markdown>
         ) : (
@@ -190,7 +216,7 @@ export function sectionHasFigures(section: PaperSection): boolean {
 
 /**
  * Vista dividida con separador arrastrable (ratón y teclado) y panel izquierdo plegable.
- * Con `wide` (enunciado con figuras) el panel empieza más ancho para que se lean sin ampliar;
+ * Con `wide` (enunciado con figuras) el panel empieza más ancho (≈ 600 px de figura a 1440 px) para que se lean sin ampliar;
  * si la persona ya ha movido el separador, se respeta su elección.
  */
 export function SplitView({
@@ -206,7 +232,7 @@ export function SplitView({
   onExpand: () => void;
   wide?: boolean;
 }) {
-  const defaultRatio = wide ? 0.54 : 0.44;
+  const defaultRatio = wide ? 0.58 : 0.44;
   const [ratio, setRatioState] = useState(defaultRatio);
   const userMoved = useRef(false);
   const container = useRef<HTMLDivElement>(null);

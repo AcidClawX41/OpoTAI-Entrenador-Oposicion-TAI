@@ -254,6 +254,40 @@ impl Engine {
                 .updated
                 .clone()
                 .or_else(|| self.catalog.theory_updated().map(str::to_string)),
+            priority: self.topic_priority(&entry.topic),
+        })
+    }
+
+    /// Prioridad de estudio de un tema (`None` sin `meta/prioridad-temas.json`).
+    fn topic_priority(&self, topic: &str) -> Option<crate::api::TopicPriority> {
+        let (p, share) = self.catalog.topic_priority(topic)?;
+        let expected = p.expected_questions_2027.exercise;
+        Some(crate::api::TopicPriority {
+            study_priority: p.study_priority.clamp(1, 5),
+            expected_questions: expected,
+            recent_questions: p.official_questions.recent_2023_2025,
+            recent_share: share,
+            probability: p.probability_2027.value,
+            probability_level: p.probability_2027.level.clone(),
+            change: p.change_2026.clone(),
+            frequency_text: if p.official_questions.recent_2023_2025 == 0 {
+                format!(
+                    "Cae ~{} preguntas por examen (estimación: no salió en 2023-2025{})",
+                    crate::util::fmt_dec(expected, 1),
+                    if p.change_2026.as_deref() == Some("nuevo") {
+                        " porque es nuevo"
+                    } else {
+                        ""
+                    }
+                )
+            } else {
+                format!(
+                    "Cae ~{} preguntas por examen ({} en 2023-2025)",
+                    crate::util::fmt_dec(expected, 1),
+                    crate::util::fmt_dec(share * 100.0, 1) + " %"
+                )
+            },
+            justification: p.justification.clone(),
         })
     }
 
@@ -283,10 +317,116 @@ impl Engine {
             key_points: s.key_points,
             question_count: s.question_count,
             updated: s.updated,
+            priority: s.priority,
             // Las imágenes `![alt](assets/…)` y los diagramas `![alt](diagramas/…)` de la teoría
             // se sirven como data URI.
             content: self.catalog.rewrite_theory_markdown(content),
             sources: entry.sources.clone(),
+        })
+    }
+
+    // ───────────────────────────── Teoría extra ─────────────────────────────
+
+    fn extra_module(&self, module_id: &str) -> CoreResult<&crate::catalog::ExtraContent> {
+        self.catalog.extra(module_id.trim()).ok_or_else(|| {
+            CoreError::not_found(format!("No hay teoría extra del módulo «{module_id}»."))
+        })
+    }
+
+    fn extra_chapter_summary(
+        module: &str,
+        entry: &crate::model::ExtraChapterEntry,
+        content: &str,
+    ) -> crate::api::ExtraChapterSummary {
+        let words = if entry.words > 0 {
+            entry.words
+        } else {
+            content.split_whitespace().count() as u32
+        };
+        crate::api::ExtraChapterSummary {
+            module: module.to_string(),
+            id: entry.id.clone(),
+            title: entry.title.clone(),
+            summary: entry.summary.clone(),
+            // Misma fórmula que la teoría: palabras / 170, como mínimo 1.
+            reading_minutes: if entry.reading_minutes > 0 {
+                entry.reading_minutes
+            } else {
+                (words as f64 / 170.0).round().max(1.0) as u32
+            },
+            key_points: entry.key_points.clone(),
+            words,
+        }
+    }
+
+    /// `get_extra_index`: índice de un módulo de teoría extra, fuera del temario TAI
+    /// (p. ej. `"ingles-tecnico"`). `not_found` si no existe.
+    pub fn get_extra_index(&self, module_id: &str) -> CoreResult<crate::api::ExtraModule> {
+        let module = self.extra_module(module_id)?;
+        let index = &module.index;
+        let bank = index
+            .practice_bank
+            .as_deref()
+            .and_then(|id| self.catalog.bank(id));
+        let question_count = bank
+            .map(|b| {
+                b.sections
+                    .iter()
+                    .flat_map(|s| s.questions.iter())
+                    .filter(|q| q.is_gradable())
+                    .count() as u32
+            })
+            .unwrap_or(0);
+        Ok(crate::api::ExtraModule {
+            id: index.id.clone(),
+            title: index.title.clone(),
+            description: index.description.clone(),
+            experimental: index.experimental,
+            updated: index.updated.clone(),
+            practice_bank: bank.map(|b| b.id.clone()),
+            question_count,
+            chapters: module
+                .chapters
+                .iter()
+                .map(|(e, c)| Self::extra_chapter_summary(&index.id, e, c))
+                .collect(),
+        })
+    }
+
+    /// `get_extra_chapter`: Markdown completo de un capítulo de un módulo extra.
+    pub fn get_extra_chapter(
+        &self,
+        module_id: &str,
+        chapter_id: &str,
+    ) -> CoreResult<crate::api::ExtraChapter> {
+        let module = self.extra_module(module_id)?;
+        let chapter_id = chapter_id.trim();
+        let pos = module
+            .chapters
+            .iter()
+            .position(|(e, _)| e.id == chapter_id)
+            .ok_or_else(|| {
+                CoreError::not_found(format!(
+                    "No existe el capítulo «{chapter_id}» de «{}».",
+                    module.index.title
+                ))
+            })?;
+        let (entry, content) = &module.chapters[pos];
+        let s = Self::extra_chapter_summary(&module.index.id, entry, content);
+        Ok(crate::api::ExtraChapter {
+            module: s.module,
+            id: s.id,
+            title: s.title,
+            summary: s.summary,
+            reading_minutes: s.reading_minutes,
+            key_points: s.key_points,
+            words: s.words,
+            content: content.clone(),
+            sources: entry.sources.clone(),
+            number: pos as u32 + 1,
+            total: module.chapters.len() as u32,
+            previous: pos.checked_sub(1).map(|i| module.chapters[i].0.id.clone()),
+            next: module.chapters.get(pos + 1).map(|(e, _)| e.id.clone()),
         })
     }
 

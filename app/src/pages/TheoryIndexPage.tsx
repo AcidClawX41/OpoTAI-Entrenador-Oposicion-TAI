@@ -13,9 +13,10 @@ import { useApi } from "@/hooks/useApi";
 import { useSession } from "@/store/session";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
-import { TextInput } from "@/components/ui/controls";
+import { Segmented, TextInput } from "@/components/ui/controls";
 import { EmptyState, ErrorState, PageHeader } from "@/components/ui/display";
 import { Skeleton } from "@/components/ui/misc";
+import { PriorityBadge } from "@/components/theory/PriorityBadge";
 
 const BLOCK_TONE = { I: "info", II: "success", III: "accent", IV: "warning" } as const;
 
@@ -23,6 +24,7 @@ export default function TheoryIndexPage() {
   const catalog = useSession((s) => s.catalog);
   const index = useApi(() => api.getTheoryIndex(), []);
   const [query, setQuery] = useState("");
+  const [order, setOrder] = useState<"temario" | "prioridad">("temario");
   const byTopic = useMemo(() => new Map((index.data ?? []).map((t) => [t.topic, t])), [index.data]);
   const temario = catalog?.temario ?? null;
   const q = normalizeSearch(query);
@@ -37,6 +39,15 @@ export default function TheoryIndexPage() {
   }
 
   const available = index.data?.length ?? 0;
+  const hasPriority = (index.data ?? []).some((t) => t.priority);
+  // Orden por prioridad: de 5 a 1 y, a igualdad, más preguntas esperadas primero.
+  const byPriority = [...(index.data ?? [])]
+    .filter((t) => t.priority && (!q || normalizeSearch(`${t.topic} ${t.title} ${t.summary}`).includes(q)))
+    .sort(
+      (a, b) =>
+        (b.priority?.study_priority ?? 0) - (a.priority?.study_priority ?? 0) ||
+        (b.priority?.expected_questions ?? 0) - (a.priority?.expected_questions ?? 0),
+    );
   return (
     <div className="@container">
       <PageHeader
@@ -65,10 +76,50 @@ export default function TheoryIndexPage() {
         </Card>
       ) : (
         <div className="space-y-8">
-          <p className="text-xs text-fg-muted">
-            {formatInt(available)} de {formatInt(temario.blocks.reduce((n, b) => n + b.topics.length, 0))} temas con teoría
-          </p>
-          {temario.blocks.map((b) => {
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="text-xs text-fg-muted">
+              {formatInt(available)} de {formatInt(temario.blocks.reduce((n, b) => n + b.topics.length, 0))} temas con teoría
+              {hasPriority ? " · prioridad de estudio: estimación no oficial con los exámenes de 2015 a 2025" : ""}
+            </p>
+            {hasPriority ? (
+              <Segmented
+                size="sm"
+                label="Ordenar los temas"
+                value={order}
+                onChange={setOrder}
+                options={[
+                  { value: "temario", label: "Orden del temario" },
+                  { value: "prioridad", label: "Por prioridad" },
+                ]}
+              />
+            ) : null}
+          </div>
+          {order === "prioridad" && hasPriority ? (
+            <div className="grid gap-3 @3xl:grid-cols-2 @6xl:grid-cols-3">
+              {byPriority.map((th) => (
+                <Link
+                  key={th.topic}
+                  to={`/teoria/${encodeURIComponent(th.topic)}`}
+                  className="flex min-h-36 flex-col rounded-2xl border border-border bg-surface p-4 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:shadow-pop"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-semibold tabular-nums text-accent-text">Tema {th.topic}</span>
+                    {th.priority ? <PriorityBadge priority={th.priority} /> : null}
+                  </div>
+                  <h3 className="mt-1.5 line-clamp-2 text-[14.5px] font-semibold leading-5 text-fg" title={th.title}>
+                    {shortTitle(th.title, 120)}
+                  </h3>
+                  {th.priority ? <p className="mt-2 text-[12.5px] leading-5 text-fg-muted">{th.priority.frequency_text}</p> : null}
+                  {th.priority?.change ? (
+                    <p className="mt-auto pt-3 text-[11.5px] font-medium text-accent-text">
+                      Tema {th.priority.change === "nuevo" ? "nuevo" : "ampliado"} en 2026
+                    </p>
+                  ) : null}
+                </Link>
+              ))}
+            </div>
+          ) : null}
+          {(order === "temario" || !hasPriority ? temario.blocks : []).map((b) => {
             const topics = b.topics.filter((t) => !q || normalizeSearch(`${t.id} ${t.title} ${byTopic.get(t.id)?.summary ?? ""}`).includes(q));
             if (topics.length === 0) return null;
             return (
@@ -83,7 +134,10 @@ export default function TheoryIndexPage() {
                     const body = (
                       <>
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-semibold tabular-nums text-accent-text">Tema {t.id}</span>
+                          <span className="flex items-center gap-1.5">
+                            <span className="text-xs font-semibold tabular-nums text-accent-text">Tema {t.id}</span>
+                            {th?.priority ? <PriorityBadge priority={th.priority} /> : null}
+                          </span>
                           {th ? (
                             <span className="inline-flex items-center gap-1 text-[11px] text-fg-subtle">
                               <Clock className="size-3" aria-hidden /> {formatInt(th.reading_minutes)} min

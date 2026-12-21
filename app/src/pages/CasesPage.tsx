@@ -11,6 +11,7 @@ import { RUN_MODE_FEEDBACK, readStoredRunMode, storeRunMode, withRunMode, type E
 import { stripMarkdown, truncate } from "@/lib/text";
 import { useExamLauncher } from "@/hooks/useExamLauncher";
 import { useSession } from "@/store/session";
+import { ExperimentalBadge } from "@/components/exam/ExperimentalBadge";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
@@ -41,8 +42,18 @@ function CaseCard({ entry, onStart, onRead, busy }: { entry: CaseEntry; onStart:
   return (
     <article className="group flex h-full flex-col rounded-2xl border border-border bg-surface p-5 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:shadow-pop">
       <div className="flex flex-wrap items-center gap-1.5">
-        {block ? <Badge tone={block.tone}>{block.text}</Badge> : null}
-        {bank.access ? <Badge tone="neutral">{ACCESS_LABEL[bank.access]}</Badge> : bank.kind === "practice" ? <Badge tone="neutral">Práctica</Badge> : null}
+        {section.blocks.length > 1 ? (
+          <Badge tone={block?.tone ?? "neutral"}>Bloques {section.blocks.join(" + ")}</Badge>
+        ) : block ? (
+          <Badge tone={block.tone}>{block.text}</Badge>
+        ) : null}
+        {bank.access ? (
+          <Badge tone="neutral">{ACCESS_LABEL[bank.access]}</Badge>
+        ) : bank.experimental ? (
+          <ExperimentalBadge what="Supuesto" />
+        ) : bank.kind === "practice" ? (
+          <Badge tone="neutral">Práctica</Badge>
+        ) : null}
       </div>
       <h3 className="mt-3 text-[17px] font-semibold tracking-tight text-fg">
         {bankShortLabel(bank)} <span className="text-fg-subtle">·</span> {caseShortTitle(section.title)}
@@ -87,7 +98,8 @@ export default function CasesPage() {
   const [reading, setReading] = useState<CaseEntry | null>(null);
 
   const all = useMemo<CaseEntry[]>(() => {
-    const banks = [...(catalog?.banks ?? [])].sort(
+    // Los textos de inglés técnico (fuera del temario TAI) no son supuestos del TAI.
+    const banks = [...(catalog?.banks ?? [])].filter((b) => !b.technical_english).sort(
       (a, b) =>
         Number(a.kind === "practice") - Number(b.kind === "practice") ||
         (b.year ?? 0) - (a.year ?? 0) ||
@@ -195,7 +207,17 @@ export default function CasesPage() {
         icon={<FileText />}
         eyebrow={reading ? bankShortLabel(reading.bank) : undefined}
         title={reading ? caseShortTitle(reading.section.title) : ""}
-        description={reading ? `${formatInt(reading.section.question_count)} preguntas · ${reading.section.block ? BLOCK_STYLE[reading.section.block].text : "Supuesto práctico"}` : undefined}
+        description={
+          reading
+            ? `${formatInt(reading.section.question_count)} preguntas · ${
+                reading.section.blocks.length > 1
+                  ? `Bloques ${reading.section.blocks.join(" + ")}`
+                  : reading.section.block
+                    ? BLOCK_STYLE[reading.section.block].text
+                    : "Supuesto práctico"
+              }`
+            : undefined
+        }
         footer={
           <>
             <Button variant="ghost" onClick={() => setReading(null)}>

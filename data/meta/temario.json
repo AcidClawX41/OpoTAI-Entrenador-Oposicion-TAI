@@ -1,9 +1,72 @@
 {
   "schema_version": 1,
-  "convocatoria": "li-2025",
+  "convocatoria": "li-2026",
   "source": {
-    "title": "BOE-A-2025-26262 · Resolución de 18 de diciembre de 2025, SEFP, anexo V (TAI ingreso libre), norma 3 «Programa»",
-    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-26262"
+    "title": "BOE-A-2026-24839 · Resolución de 24 de noviembre de 2026, SEFP, anexo V (TAI ingreso libre), norma 3 «Programa»",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24839"
+  },
+  "previous": {
+    "convocatoria": "li-2025",
+    "source": {
+      "title": "BOE-A-2025-26262 · Resolución de 18 de diciembre de 2025, SEFP, anexo V (TAI ingreso libre), norma 3 «Programa»",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-26262"
+    },
+    "note": "Programa de 33 temas (bloque II con 5). Ningún identificador cambia: las preguntas de las convocatorias anteriores conservan su tema.",
+    "changes": [
+      {
+        "topic": "II.6",
+        "kind": "nuevo",
+        "note": "Tema nuevo: fundamentos de IA, uso responsable y riesgos, inteligencia de negocio, cuadros de mando, OLTP y OLAP."
+      },
+      {
+        "topic": "I.7",
+        "kind": "ampliado",
+        "note": "Añade «Reglamento europeo de inteligencia artificial y su adaptación al ordenamiento jurídico español»."
+      },
+      {
+        "topic": "I.8",
+        "kind": "ampliado",
+        "note": "Añade «Guías CCN-STIC 800»."
+      },
+      {
+        "topic": "II.2",
+        "kind": "ampliado",
+        "note": "Añade «Elementos de videoconferencia»."
+      },
+      {
+        "topic": "III.9",
+        "kind": "ampliado",
+        "note": "«Metodologías de desarrollo» pasa a «Metodologías de desarrollo de aplicaciones: enfoques clásicos y ágiles. Modelos de integración continua: herramientas y aplicaciones»."
+      },
+      {
+        "topic": "IV.3",
+        "kind": "ampliado",
+        "note": "Añade «Cloud Computing. IaaS, PaaS, SaaS. Nubes privadas, públicas e híbridas» (y corrige «correo electrónico sus protocolos»)."
+      },
+      {
+        "topic": "I.4",
+        "kind": "redaccion",
+        "note": "«Estatuto Básico del Empleo Público» pasa a «Estatuto Básico del Empleado Público»."
+      },
+      {
+        "topic": "II.3",
+        "kind": "redaccion",
+        "note": "«Estructuras de datos» pasa a minúscula."
+      },
+      {
+        "topic": "IV.1",
+        "kind": "redaccion",
+        "note": "«Sistema operativo» pasa a minúscula."
+      }
+    ]
+  },
+  "promocion_interna": {
+    "convocatoria": "pi-2026",
+    "source": {
+      "title": "BOE-A-2026-24839 · anexo VI (TAI promoción interna), norma 5 «Programa»",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24839"
+    },
+    "note": "pi_topic de cada tema da el tema equivalente del programa de promoción interna (bloque I de 5 temas y bloque II de 4). El tema de IA y BI es el II.4 de promoción interna. Los temas I.1, I.2, I.3, I.9 y II.5 no tienen equivalente directo; el III.6 de promoción interna añade además control de versiones, metodologías y pruebas."
   },
   "blocks": [
     {
@@ -53,7 +116,7 @@
         {
           "id": "I.4",
           "number": 4,
-          "title": "El texto refundido del Estatuto Básico del Empleo Público y demás normativa de aplicación: derechos y deberes, formas de provisión de puestos, promoción interna y carrera profesional; situaciones administrativas, incompatibilidades y régimen sancionador. La Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno. La Agenda 2030 y los Objetivos de Desarrollo Sostenible.",
+          "title": "El texto refundido del Estatuto Básico del Empleado Público y demás normativa de aplicación: derechos y deberes, formas de provisión de puestos, promoción interna y carrera profesional; situaciones administrativas, incompatibilidades y régimen sancionador. La Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno. La Agenda 2030 y los Objetivos de Desarrollo Sostenible.",
           "keywords": [
             "TREBEP",
             "Estatuto Básico del Empleado Público",
@@ -63,7 +126,8 @@
             "Ley 19/2013",
             "transparencia",
             "Agenda 2030"
-          ]
+          ],
+          "pi_topic": "I.4"
         },
         {
           "id": "I.5",
@@ -78,7 +142,8 @@
             "LGTBI",
             "discapacidad",
             "dependencia"
-          ]
+          ],
+          "pi_topic": "I.5"
         },
         {
           "id": "I.6",
@@ -93,12 +158,13 @@
             "servicios de confianza",
             "Agenda Digital",
             "sociedad de la información"
-          ]
+          ],
+          "pi_topic": "I.1"
         },
         {
           "id": "I.7",
           "number": 7,
-          "title": "La protección de datos personales y su régimen jurídico: principios, derechos y obligaciones. Derechos digitales.",
+          "title": "La protección de datos personales y su régimen jurídico: principios, derechos y obligaciones. Derechos digitales. Reglamento europeo de inteligencia artificial y su adaptación al ordenamiento jurídico español.",
           "keywords": [
             "RGPD",
             "Ley Orgánica 3/2018",
@@ -106,13 +172,17 @@
             "protección de datos",
             "delegado de protección de datos",
             "derechos digitales",
-            "AEPD"
-          ]
+            "AEPD",
+            "Reglamento (UE) 2024/1689",
+            "Reglamento de IA",
+            "AESIA"
+          ],
+          "pi_topic": "I.2"
         },
         {
           "id": "I.8",
           "number": 8,
-          "title": "Acceso electrónico de los ciudadanos a los servicios públicos y normativa de desarrollo. La gestión electrónica de los procedimientos administrativos: registros, notificaciones y uso de medios electrónicos. Esquema Nacional de Seguridad y de Interoperabilidad. Normas técnicas de Interoperabilidad.",
+          "title": "Acceso electrónico de los ciudadanos a los servicios públicos y normativa de desarrollo. La gestión electrónica de los procedimientos administrativos: registros, notificaciones y uso de medios electrónicos. Esquema Nacional de Seguridad y de Interoperabilidad. Guías CCN-STIC 800. Normas técnicas de Interoperabilidad.",
           "keywords": [
             "Ley 39/2015",
             "Ley 40/2015",
@@ -121,8 +191,10 @@
             "Esquema Nacional de Seguridad",
             "Esquema Nacional de Interoperabilidad",
             "Normas Técnicas de Interoperabilidad",
-            "Real Decreto 203/2021"
-          ]
+            "Real Decreto 203/2021",
+            "Guías CCN-STIC 800"
+          ],
+          "pi_topic": "I.3"
         },
         {
           "id": "I.9",
@@ -157,12 +229,13 @@
             "sistemas de numeración",
             "codificación de caracteres",
             "placa base"
-          ]
+          ],
+          "pi_topic": "II.1"
         },
         {
           "id": "II.2",
           "number": 2,
-          "title": "Periféricos: conectividad y administración. Elementos de impresión. Elementos de almacenamiento. Elementos de visualización y digitalización.",
+          "title": "Periféricos: conectividad y administración. Elementos de impresión. Elementos de almacenamiento. Elementos de visualización y digitalización. Elementos de videoconferencia.",
           "keywords": [
             "periféricos",
             "impresoras",
@@ -171,13 +244,15 @@
             "USB",
             "monitores",
             "escáner",
-            "conectividad"
-          ]
+            "conectividad",
+            "videoconferencia"
+          ],
+          "pi_topic": "II.1"
         },
         {
           "id": "II.3",
           "number": 3,
-          "title": "Tipos abstractos y Estructuras de datos. Organizaciones de ficheros. Algoritmos. Formatos de información y ficheros.",
+          "title": "Tipos abstractos y estructuras de datos. Organizaciones de ficheros. Algoritmos. Formatos de información y ficheros.",
           "keywords": [
             "estructuras de datos",
             "pilas",
@@ -187,7 +262,8 @@
             "algoritmos de ordenación",
             "organización de ficheros",
             "formatos de ficheros"
-          ]
+          ],
+          "pi_topic": "II.2"
         },
         {
           "id": "II.4",
@@ -202,7 +278,8 @@
             "gestión de memoria",
             "Android",
             "iOS"
-          ]
+          ],
+          "pi_topic": "II.3"
         },
         {
           "id": "II.5",
@@ -217,6 +294,26 @@
             "ACID",
             "diccionario de datos"
           ]
+        },
+        {
+          "id": "II.6",
+          "number": 6,
+          "title": "Fundamentos de inteligencia artificial, tecnologías asociadas y áreas de aplicación. Uso responsable y riesgos. Inteligencia de negocio y cuadros de mando. OLTP y OLAP.",
+          "keywords": [
+            "inteligencia artificial",
+            "aprendizaje automático",
+            "redes neuronales",
+            "IA generativa",
+            "LLM",
+            "RAG",
+            "uso responsable de la IA",
+            "inteligencia de negocio",
+            "cuadro de mando",
+            "data warehouse",
+            "OLTP",
+            "OLAP"
+          ],
+          "pi_topic": "II.4"
         }
       ]
     },
@@ -237,7 +334,8 @@
             "clave foránea",
             "diseño lógico",
             "diseño físico"
-          ]
+          ],
+          "pi_topic": "III.1"
         },
         {
           "id": "III.2",
@@ -252,7 +350,8 @@
             "recursividad",
             "funciones y parámetros",
             "vectores"
-          ]
+          ],
+          "pi_topic": "III.2"
         },
         {
           "id": "III.3",
@@ -267,7 +366,8 @@
             "disparadores",
             "triggers",
             "DDL"
-          ]
+          ],
+          "pi_topic": "III.3"
         },
         {
           "id": "III.4",
@@ -282,7 +382,8 @@
             "patrones de diseño",
             "UML",
             "diagrama de clases"
-          ]
+          ],
+          "pi_topic": "III.4"
         },
         {
           "id": "III.5",
@@ -297,7 +398,8 @@
             "C#",
             "servlets",
             "persistencia"
-          ]
+          ],
+          "pi_topic": "III.5"
         },
         {
           "id": "III.6",
@@ -311,7 +413,8 @@
             "REST",
             "WSDL",
             "API"
-          ]
+          ],
+          "pi_topic": "III.6"
         },
         {
           "id": "III.7",
@@ -326,7 +429,8 @@
             "front-end",
             "back-end",
             "lenguajes de script"
-          ]
+          ],
+          "pi_topic": "III.7"
         },
         {
           "id": "III.8",
@@ -340,12 +444,13 @@
             "diseño universal",
             "OWASP",
             "seguridad en el desarrollo"
-          ]
+          ],
+          "pi_topic": "III.8"
         },
         {
           "id": "III.9",
           "number": 9,
-          "title": "Repositorios: estructura y actualización. Generación de código y documentación. Metodologías de desarrollo. Pruebas. Programas para control de versiones. Plataformas de desarrollo colaborativo de software.",
+          "title": "Repositorios: estructura y actualización. Generación de código y documentación. Metodologías de desarrollo de aplicaciones: enfoques clásicos y ágiles. Modelos de integración continua: herramientas y aplicaciones. Pruebas. Programas para control de versiones. Plataformas de desarrollo colaborativo de software.",
           "keywords": [
             "control de versiones",
             "Git",
@@ -354,8 +459,10 @@
             "Métrica v3",
             "pruebas unitarias",
             "integración continua",
-            "repositorios"
-          ]
+            "repositorios",
+            "CI/CD"
+          ],
+          "pi_topic": "III.9"
         }
       ]
     },
@@ -366,7 +473,7 @@
         {
           "id": "IV.1",
           "number": 1,
-          "title": "Administración del Sistema operativo y software de base. Actualización, mantenimiento y reparación del sistema operativo.",
+          "title": "Administración del sistema operativo y software de base. Actualización, mantenimiento y reparación del sistema operativo.",
           "keywords": [
             "administración de sistemas",
             "usuarios y permisos",
@@ -375,7 +482,8 @@
             "servicios",
             "shell",
             "registro de Windows"
-          ]
+          ],
+          "pi_topic": "IV.1"
         },
         {
           "id": "IV.2",
@@ -390,12 +498,13 @@
             "virtualización",
             "hipervisor",
             "VDI"
-          ]
+          ],
+          "pi_topic": "IV.2"
         },
         {
           "id": "IV.3",
           "number": 3,
-          "title": "Administración de servidores de correo electrónico sus protocolos. Administración de contenedores y microservicios.",
+          "title": "Administración de servidores de correo electrónico y sus protocolos. Administración de contenedores y microservicios. Cloud Computing. IaaS, PaaS, SaaS. Nubes privadas, públicas e híbridas.",
           "keywords": [
             "SMTP",
             "POP3",
@@ -404,8 +513,12 @@
             "Docker",
             "Kubernetes",
             "contenedores",
-            "microservicios"
-          ]
+            "microservicios",
+            "cloud computing",
+            "IaaS, PaaS y SaaS",
+            "nube híbrida"
+          ],
+          "pi_topic": "IV.3"
         },
         {
           "id": "IV.4",
@@ -420,7 +533,8 @@
             "LDAP",
             "gestión de dispositivos",
             "tráfico de red"
-          ]
+          ],
+          "pi_topic": "IV.4"
         },
         {
           "id": "IV.5",
@@ -435,7 +549,8 @@
             "CPD",
             "SAI",
             "gestión de incidencias"
-          ]
+          ],
+          "pi_topic": "IV.5"
         },
         {
           "id": "IV.6",
@@ -450,7 +565,8 @@
             "5G",
             "Wi-Fi",
             "redes de difusión"
-          ]
+          ],
+          "pi_topic": "IV.6"
         },
         {
           "id": "IV.7",
@@ -465,7 +581,8 @@
             "direccionamiento IP",
             "subredes",
             "IPv6"
-          ]
+          ],
+          "pi_topic": "IV.7"
         },
         {
           "id": "IV.8",
@@ -480,7 +597,8 @@
             "DNS",
             "URL",
             "servicios de Internet"
-          ]
+          ],
+          "pi_topic": "IV.8"
         },
         {
           "id": "IV.9",
@@ -495,7 +613,8 @@
             "IDS/IPS",
             "proxy",
             "acceso remoto"
-          ]
+          ],
+          "pi_topic": "IV.9"
         },
         {
           "id": "IV.10",
@@ -510,7 +629,8 @@
             "puente",
             "conmutador",
             "métodos de acceso al medio"
-          ]
+          ],
+          "pi_topic": "IV.10"
         }
       ]
     }

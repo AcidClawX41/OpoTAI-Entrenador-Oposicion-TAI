@@ -19,6 +19,8 @@ fn one() -> u32 {
 pub enum ConvocatoriaStatus {
     Convocada,
     ExamenRealizado,
+    /// Aptos y cortes publicados, sin relación definitiva de aprobados ni nombramiento.
+    ResultadosPublicados,
     Finalizada,
 }
 
@@ -74,6 +76,12 @@ pub struct Cutoff {
     pub grade: Option<f64>,
     #[serde(default = "unknown_basis")]
     pub basis: CutoffBasis,
+    /// Puesto del último aspirante con plaza del turno general cuando hubo más aptos que plazas.
+    #[serde(default)]
+    pub last_rank: Option<u32>,
+    /// Calificación (0–100) de ese último aspirante con plaza: el corte efectivo por plazas.
+    #[serde(default)]
+    pub last_grade: Option<f64>,
     #[serde(default)]
     pub per_part: Option<Vec<CutoffPart>>,
 }
@@ -231,9 +239,61 @@ pub struct TemarioFile {
     pub source: Option<Link>,
     #[serde(default)]
     pub blocks: Vec<TemarioBlock>,
+    /// Programa de la convocatoria anterior y temas que cambian respecto a él.
+    #[serde(default)]
+    pub previous: Option<TemarioPrevious>,
+}
+
+/// Tipo de cambio de un tema respecto al programa anterior.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum TopicChangeKind {
+    /// Tema nuevo.
+    Nuevo,
+    /// Tema con contenido añadido.
+    Ampliado,
+    /// Solo cambia la redacción.
+    Redaccion,
+    /// Cualquier otro valor (tolerancia).
+    #[serde(other)]
+    Otro,
+}
+
+/// Cambio de un tema respecto al programa anterior.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct TopicChange {
+    pub topic: String,
+    pub kind: TopicChangeKind,
+    #[serde(default)]
+    pub note: Option<String>,
+}
+
+/// Programa anterior (`temario.json` → `previous`).
+#[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
+pub struct TemarioPrevious {
+    #[serde(default)]
+    pub convocatoria: Option<String>,
+    #[serde(default)]
+    pub changes: Vec<TopicChange>,
 }
 
 impl TemarioFile {
+    /// Temas nuevos o ampliados respecto al programa anterior (en el orden de `previous`).
+    pub fn changed_topics(&self) -> Vec<&TopicChange> {
+        self.previous
+            .as_ref()
+            .map(|p| {
+                p.changes
+                    .iter()
+                    .filter(|c| {
+                        matches!(c.kind, TopicChangeKind::Nuevo | TopicChangeKind::Ampliado)
+                    })
+                    .filter(|c| self.topic(&c.topic).is_some())
+                    .collect()
+            })
+            .unwrap_or_default()
+    }
+
     /// Busca un tema por id.
     pub fn topic(&self, id: &str) -> Option<&TemarioTopic> {
         self.blocks

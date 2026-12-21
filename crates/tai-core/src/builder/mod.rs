@@ -3,11 +3,17 @@
 //! Generación de exámenes (`start_exam`), ver `docs/CONTRATO-API.md`.
 //!
 //! - **official**: réplica de un examen oficial (reservas opcionales, supuesto a elegir).
-//! - **simulacro**: 1.ª parte estratificada por bloque + supuestos de los bloques III y IV.
+//! - **simulacro**: 1.ª parte estratificada por bloque + supuestos según `case_blocks`.
 //! - **practice**: test filtrado por bloques/temas/bancos y origen (no vistas, falladas…).
 //! - **review**: repaso espaciado (vencidas primero).
 //! - **case**: un supuesto práctico concreto.
 //! - **numbered**: «Simulacro OpoTAI n.º N», composición fija para cada N.
+//! - **simulacro_2027**: formato de la convocatoria 2026 con supuestos mixtos (II + III y
+//!   II + IV) y una parte de preguntas experimentales de los temas nuevos o ampliados.
+//!
+//! Los simulacros con formato oficial (a medida, Freestyle y numerados) usan **solo preguntas de
+//! exámenes oficiales**; los bancos experimentales (no oficiales) solo entran en el Simulacro
+//! 2027, en la práctica por temas y en los supuestos sueltos.
 //!
 //! `random` (simulacro sorpresa) lo resuelve el [`crate::Engine`] con un sorteo y llega aquí
 //! convertido en `official` o `numbered`.
@@ -20,9 +26,11 @@ mod numbered;
 mod official;
 mod practice;
 mod simulacro;
+mod simulacro2027;
 
 pub use numbered::is_complete_official;
 pub use simulacro::{block_shares, quotas};
+pub use simulacro2027::{Plan2027, plan_2027};
 
 use std::collections::{HashMap, HashSet};
 
@@ -126,6 +134,32 @@ pub fn build(ctx: &BuildContext<'_>, spec: &ExamSpec) -> CoreResult<BuiltExam> {
                     seed: Some(seed),
                     feedback: *feedback,
                     freestyle: *freestyle,
+                },
+            })
+        }
+        ExamSpec::Simulacro2027 {
+            feedback,
+            timed,
+            prefer_unseen,
+            seed,
+        } => {
+            let seed = seed_or_random(*seed);
+            let paper = simulacro2027::build(
+                ctx,
+                &simulacro2027::Options {
+                    feedback: *feedback,
+                    timed: *timed,
+                    prefer_unseen: *prefer_unseen,
+                    seed,
+                },
+            )?;
+            Ok(BuiltExam {
+                paper,
+                spec: ExamSpec::Simulacro2027 {
+                    feedback: *feedback,
+                    timed: *timed,
+                    prefer_unseen: *prefer_unseen,
+                    seed: Some(seed),
                 },
             })
         }

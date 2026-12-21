@@ -122,6 +122,14 @@ impl Question {
     pub fn counts_as_annulled(&self) -> bool {
         self.annulled || self.answer.is_none()
     }
+
+    /// Pregunta del módulo «Inglés técnico» (etiqueta [`crate::defaults::TECHNICAL_ENGLISH_TAG`]),
+    /// fuera del temario TAI.
+    pub fn is_technical_english(&self) -> bool {
+        self.tags
+            .iter()
+            .any(|t| t == crate::defaults::TECHNICAL_ENGLISH_TAG)
+    }
 }
 
 /// Sección de un banco: cuestionario (`theory`) o un supuesto práctico (`case`).
@@ -133,8 +141,13 @@ pub struct Section {
     pub kind: SectionKind,
     #[serde(default)]
     pub title: String,
+    /// Bloque del supuesto (o el dominante si combina varios).
     #[serde(default)]
     pub block: Option<BlockId>,
+    /// Bloques que combina un supuesto mixto, p. ej. `["II", "III"]` en el formato de la
+    /// convocatoria 2026. Vacío = solo `block`.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub blocks: Vec<BlockId>,
     #[serde(default)]
     pub statement: Option<String>,
     #[serde(default)]
@@ -146,6 +159,27 @@ pub struct Section {
 }
 
 impl Section {
+    /// Bloques que cubre la sección: los de `blocks` (ordenados, sin repetir) o, si no hay,
+    /// `block`. Vacío si no se conoce ninguno.
+    pub fn case_blocks(&self) -> Vec<BlockId> {
+        let mut out: Vec<BlockId> = if self.blocks.is_empty() {
+            self.block.into_iter().collect()
+        } else {
+            self.blocks.clone()
+        };
+        out.sort();
+        out.dedup();
+        out
+    }
+
+    /// ¿La sección cubre exactamente estos bloques (sin importar el orden)?
+    pub fn covers_exactly(&self, blocks: &[BlockId]) -> bool {
+        let mut want = blocks.to_vec();
+        want.sort();
+        want.dedup();
+        !want.is_empty() && self.case_blocks() == want
+    }
+
     /// Todas las preguntas (titulares y de reserva) con su marca de reserva.
     pub fn all_questions(&self) -> impl Iterator<Item = (&Question, bool)> {
         self.questions
@@ -163,6 +197,11 @@ pub struct Bank {
     pub id: String,
     pub kind: BankKind,
     pub title: String,
+    /// Banco experimental y **no oficial** (elaboración propia que anticipa un formato o un
+    /// temario nuevos). Sus preguntas se marcan en la interfaz y no entran en los simulacros con
+    /// formato oficial.
+    #[serde(default)]
+    pub experimental: bool,
     #[serde(default)]
     pub description: Option<String>,
     #[serde(default)]
@@ -216,6 +255,22 @@ impl Bank {
         self.sections.iter().find(|s| s.id == id)
     }
 
+    /// Banco oficial (examen del tribunal) y no experimental.
+    pub fn is_official(&self) -> bool {
+        self.kind == BankKind::Official && !self.experimental
+    }
+
+    /// Banco del módulo «Inglés técnico»: alguna de sus preguntas lleva la etiqueta
+    /// [`crate::defaults::TECHNICAL_ENGLISH_TAG`].
+    pub fn is_technical_english(&self) -> bool {
+        self.sections.iter().any(|s| {
+            s.questions
+                .iter()
+                .chain(&s.reserve)
+                .any(Question::is_technical_english)
+        })
+    }
+
     /// Número de supuestos prácticos.
     pub fn case_count(&self) -> usize {
         self.sections
@@ -244,5 +299,27 @@ mod tests {
         assert!(q.is_gradable());
         assert!(!q.annulled);
         assert_eq!(bank.answer_key(), AnswerKey::Propia);
+        assert!(!bank.experimental);
+        assert!(bank.sections[0].blocks.is_empty());
+    }
+
+    #[test]
+    fn mixed_case_blocks_and_experimental_flag() {
+        let json = r#"{
+            "id": "exp", "kind": "practice", "title": "Exp", "experimental": true,
+            "sections": [{ "id": "p2-s1", "part": 2, "kind": "case", "block": "III",
+                "blocks": ["III", "II"], "questions": [] },
+                { "id": "p2-s2", "part": 2, "kind": "case", "block": "IV", "questions": [] }]
+        }"#;
+        let bank: Bank = serde_json::from_str(json).expect("banco válido");
+        assert!(bank.experimental);
+        assert!(!bank.is_official());
+        let mixed = &bank.sections[0];
+        assert_eq!(mixed.case_blocks(), vec![BlockId::II, BlockId::III]);
+        assert!(mixed.covers_exactly(&[BlockId::II, BlockId::III]));
+        assert!(!mixed.covers_exactly(&[BlockId::III]));
+        assert!(bank.sections[1].covers_exactly(&[BlockId::IV]));
+        let back = serde_json::to_value(&bank).expect("json");
+        assert!(back["sections"][1].get("blocks").is_none());
     }
 }

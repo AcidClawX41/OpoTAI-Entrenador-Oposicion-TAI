@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Eric Valls Gramunt
-/** Caja «Por qué»: explicación, nota de la opción marcada, referencias y aviso de normativa. */
+/**
+ * Caja «Por qué»: veredicto con la respuesta correcta, explicación, nota de la opción marcada, notas
+ * del resto de opciones, referencias y aviso de normativa. Se muestra igual aciertes o falles.
+ */
 import { BookMarked, CircleCheck, CircleX, Info, Lightbulb, MinusCircle, TriangleAlert } from "lucide-react";
 import type { Letter } from "@/api/types";
 import { cn } from "@/lib/cn";
@@ -39,6 +42,10 @@ export function Explanation({
 }: ExplanationProps) {
   const isCorrect = !annulled && chosen !== null && chosen === correct;
   const chosenNote = chosen && !isCorrect ? (optionNotes?.[LETTERS.indexOf(chosen)] ?? null) : null;
+  // Notas del resto de opciones (la marcada errónea ya va aparte); la correcta solo si trae nota.
+  const otherNotes = LETTERS.map((letter, i) => ({ letter, note: optionNotes?.[i] ?? null })).filter(
+    ({ letter, note }) => note !== null && note.trim() !== "" && !(chosenNote !== null && letter === chosen),
+  );
   const tone = toneMode === "neutral" || annulled || chosen === null ? "neutral" : isCorrect ? "success" : "danger";
 
   return (
@@ -50,7 +57,7 @@ export function Explanation({
         tone === "neutral" && "border-border bg-surface-2/70",
         className,
       )}
-      role={showVerdict ? "status" : undefined}
+      role={showVerdict && toneMode === "auto" ? "status" : undefined}
     >
       {showVerdict ? (
         <p className="mb-3 flex items-center gap-2 text-[15px] font-semibold text-fg">
@@ -64,7 +71,7 @@ export function Explanation({
             </>
           ) : isCorrect ? (
             <>
-              <CircleCheck className="size-5 text-success-text" aria-hidden /> ¡Correcto!
+              <CircleCheck className="size-5 text-success-text" aria-hidden /> ¡Correcto! · la respuesta correcta es la {correct ?? "—"}
             </>
           ) : (
             <>
@@ -96,6 +103,31 @@ export function Explanation({
               <Markdown inline className="inline text-fg-muted">
                 {chosenNote}
               </Markdown>
+            </div>
+          ) : null}
+          {otherNotes.length > 0 ? (
+            <div className="mt-3">
+              <p className="text-xs font-semibold uppercase tracking-[0.08em] text-fg-muted">
+                {chosenNote ? "Las demás opciones" : "Opción por opción"}
+              </p>
+              <ul className="mt-1.5 space-y-1.5" aria-label="Notas de las opciones">
+                {otherNotes.map(({ letter, note }) => (
+                  <li key={letter} className="flex gap-2 text-[13.5px] leading-6">
+                    <span
+                      className={cn(
+                        "mt-0.5 grid size-5 shrink-0 place-items-center rounded-full text-[11px] font-bold",
+                        letter === correct ? "bg-success-text text-bg" : "bg-surface-3 text-fg-muted",
+                      )}
+                      aria-label={letter === correct ? `Opción ${letter} (correcta)` : `Opción ${letter}`}
+                    >
+                      {letter}
+                    </span>
+                    <Markdown inline className="min-w-0 flex-1 text-fg-muted">
+                      {note ?? ""}
+                    </Markdown>
+                  </li>
+                ))}
+              </ul>
             </div>
           ) : null}
           {references.length > 0 ? (

@@ -3,7 +3,9 @@
 //! Textos de la predicción en castellano claro (veredicto, razonamiento y supuestos).
 
 use super::{ObservedPart, PredictionContext, PresentadosSource, ReferenceKind};
-use crate::api::{CityProbability, DataQuality, RankEstimate, TierProbability};
+use crate::api::{
+    CityProbability, DataQuality, PlazaLevel, PlazaOutlook, RankEstimate, TierProbability,
+};
 use crate::defaults::{CUTOFF_NOISE_SD, DEFAULT_TURNOUT, MONTE_CARLO_SAMPLES};
 use crate::model::TierId;
 use crate::util::{fmt_dec, fmt_int, fmt_pct};
@@ -204,10 +206,20 @@ pub(super) fn assumptions(s: &Summary<'_>) -> Vec<String> {
         ));
     }
     if ctx.scheme.grading.units.len() > 1 {
-        out.push(
-            "Calificación por partes eliminatorias: la 1.ª parte se estima en el mínimo reglamentario (filtra a muchos más aspirantes que plazas) y las siguientes con el corte por número de plazas; la 2.ª parte solo cuenta si se supera la 1.ª."
-                .to_string(),
-        );
+        match &ctx.reference.grade_ranking {
+            Some(gr) if ctx.official_ratios.iter().any(Option::is_none) => out.push(format!(
+                "Calificación por partes eliminatorias: a falta de cortes oficiales, cada parte se estima con el corte real de {} en esa parte; con más plazas podría bajar algo. La 2.ª parte solo cuenta si se supera la 1.ª.",
+                gr.convocatoria
+            )),
+            Some(_) => out.push(
+                "Calificación por partes eliminatorias: la 2.ª parte solo cuenta si se supera la 1.ª."
+                    .to_string(),
+            ),
+            None => out.push(
+                "Calificación por partes eliminatorias: la 1.ª parte se estima en el mínimo reglamentario (filtra a muchos más aspirantes que plazas) y las siguientes con el corte por número de plazas; la 2.ª parte solo cuenta si se supera la 1.ª."
+                    .to_string(),
+            ),
+        }
     }
     for (missing, used) in s.substituted {
         out.push(format!(
@@ -237,6 +249,16 @@ pub(super) fn assumptions(s: &Summary<'_>) -> Vec<String> {
             ctx.destinations.convocatoria.as_deref().unwrap_or("la referencia"),
             fmt_int(u64::from(ctx.destinations.total))
         ));
+        if let (Some(reference), Some(dest)) = (
+            ctx.reference.convocatoria.as_deref(),
+            ctx.destinations.convocatoria.as_deref(),
+        ) {
+            if reference != dest {
+                out.push(format!(
+                    "Los destinos de {reference} aún no se han publicado: hasta entonces se usan los de {dest}."
+                ));
+            }
+        }
         if ctx.destinations.unclassified > 0 {
             out.push(format!(
                 "{} destinos de la referencia no figuran en la clasificación de localidades y se cuentan como «{}».",
@@ -268,4 +290,115 @@ pub(super) fn assumptions(s: &Summary<'_>) -> Vec<String> {
             .to_string(),
     );
     out
+}
+
+/// Entrada de la valoración de la plaza.
+pub(crate) struct OutlookInput {
+    pub p_pass: f64,
+    pub p_plaza: f64,
+    /// Puesto estimado (cuantiles sobre todas las muestras).
+    pub rank: RankEstimate,
+    /// Nota observada (0–100).
+    pub observed_grade: f64,
+    /// Localidades por volumen de plazas con la probabilidad de poder elegirlas.
+    pub cities: Vec<(String, f64)>,
+}
+
+/// Umbrales de la valoración: plaza probable desde el 70 % de los escenarios y dudosa desde el 30 %.
+pub const OUTLOOK_PROBABLE: f64 = 0.7;
+pub const OUTLOOK_DOUBTFUL: f64 = 0.3;
+
+/// «Con tu nota: plaza probable / dudosa / improbable» (`None` sin plazas conocidas).
+pub(crate) fn outlook(ctx: &PredictionContext, input: &OutlookInput) -> Option<PlazaOutlook> {
+    let plazas = ctx.plazas?;
+    let p = input.p_plaza;
+    let (level, word) = if p >= OUTLOOK_PROBABLE {
+        (PlazaLevel::Probable, "probable")
+    } else if p >= OUTLOOK_DOUBTFUL {
+        (PlazaLevel::Dudosa, "dudosa")
+    } else {
+        (PlazaLevel::Improbable, "improbable")
+    };
+    let year = ctx.target_id.rsplit('-').next().unwrap_or("");
+    let turno = if ctx.reserved_plazas.is_some() {
+        " de acceso general"
+    } else {
+        ""
+    };
+    let mut rank_text = format!(
+        "Puesto estimado: ~{} (entre {} y {} en el 80 % de los escenarios) para {} plazas{turno} de la convocatoria {year}: plaza en el {} de los escenarios.",
+        fmt_int(input.rank.p50 as u64),
+        fmt_int(input.rank.p10 as u64),
+        fmt_int(input.rank.p90 as u64),
+        fmt_int(u64::from(plazas)),
+        fmt_pct(p)
+    );
+    if input.p_pass < 0.5 {
+        rank_text.push_str(&format!(
+            " Superas todos los cortes solo en el {} de los escenarios.",
+            fmt_pct(input.p_pass)
+        ));
+    }
+    let reference_text = ctx.last_place.as_ref().map(|lp| {
+        let diff = input.observed_grade - lp.grade;
+        format!(
+            "Referencia {}: el último aspirante con plaza (puesto {}) sacó {} sobre 100; tu nota: {} ({}{}).",
+            lp.year,
+            fmt_int(u64::from(lp.rank)),
+            fmt_dec(lp.grade, 2),
+            fmt_dec(input.observed_grade, 2),
+            if diff >= 0.0 { "+" } else { "−" },
+            fmt_dec(diff.abs(), 2)
+        )
+    });
+    let destinations_text = (p > 0.05 && !ctx.destinations.synthetic).then(|| {
+        let dest = ctx
+            .destinations
+            .convocatoria
+            .as_deref()
+            .unwrap_or("la referencia");
+        let dest_year = dest.rsplit('-').next().unwrap_or(dest);
+        let likely: Vec<&str> = input
+            .cities
+            .iter()
+            .filter(|(_, prob)| *prob >= 0.5)
+            .take(5)
+            .map(|(name, _)| name.as_str())
+            .collect();
+        let where_ = if likely.is_empty() {
+            "con ese puesto quedarían pocas plazas donde elegir: probablemente solo en las ciudades con más plazas".to_string()
+        } else {
+            format!(
+                "con ese puesto podrías elegir destino en {}",
+                join_es(&likely)
+            )
+        };
+        let warning = match ctx.reference.convocatoria.as_deref() {
+            Some(r) if r != dest => format!(
+                " (destinos adjudicados en {dest_year}; los de {} aún no se han publicado)",
+                r.rsplit('-').next().unwrap_or(r)
+            ),
+            _ => format!(" (destinos adjudicados en {dest_year})"),
+        };
+        format!("Si obtienes plaza, {where_}{warning}.")
+    });
+    Some(PlazaOutlook {
+        level,
+        headline: format!("Con tu nota: plaza {word}"),
+        rank_text,
+        reference_convocatoria: ctx.last_place.as_ref().map(|l| l.convocatoria.clone()),
+        reference_last_rank: ctx.last_place.as_ref().map(|l| l.rank),
+        reference_last_grade: ctx.last_place.as_ref().map(|l| l.grade),
+        reference_text,
+        destinations_text,
+    })
+}
+
+/// «A, B y C».
+fn join_es(items: &[&str]) -> String {
+    match items {
+        [] => String::new(),
+        [one] => (*one).to_string(),
+        [rest @ .., last] => format!("{} y {last}", rest.join(", ")),
+    }
 }

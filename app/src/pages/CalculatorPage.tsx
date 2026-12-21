@@ -84,9 +84,16 @@ export default function CalculatorPage() {
   const profile = useSession((s) => s.profile);
   const schemes = catalog?.schemes ?? [];
   const [schemeId, setSchemeId] = useState<string | null>(null);
+  // Por defecto, el esquema de la convocatoria objetivo (2026 → tai-li-2026): es la que predice.
+  const targetConv = settings?.target_convocatoria ?? catalog?.target_convocatoria ?? null;
+  const targetScheme = catalog?.convocatorias.find((c) => c.id === targetConv)?.scoring_scheme ?? null;
   const scheme = useMemo(
-    () => schemes.find((s) => s.id === (schemeId ?? catalog?.default_scheme)) ?? schemes[0] ?? null,
-    [schemes, schemeId, catalog?.default_scheme],
+    () =>
+      schemes.find((s) => s.id === (schemeId ?? targetScheme ?? catalog?.default_scheme)) ??
+      schemes.find((s) => s.id === catalog?.default_scheme) ??
+      schemes[0] ??
+      null,
+    [schemes, schemeId, targetScheme, catalog?.default_scheme],
   );
   const [parts, setParts] = useState<CalcPart[]>([]);
   const [cutMode, setCutMode] = useState<"auto" | "custom">(settings?.cutoff_override_ratio !== null && settings?.cutoff_override_ratio !== undefined ? "custom" : "auto");
@@ -177,7 +184,7 @@ export default function CalculatorPage() {
                   {schemes.map((s) => (
                     <option key={s.id} value={s.id}>
                       {s.title}
-                      {s.id === catalog.default_scheme ? " (vigente)" : ""}
+                      {s.id === targetScheme ? " (convocatoria objetivo)" : s.id === catalog.default_scheme ? " (formato oficial de 2025)" : ""}
                     </option>
                   ))}
                 </Select>

@@ -9,9 +9,8 @@ import type { ExamPaper, PaperQuestion, PaperSection } from "@/api/types";
 import { cn } from "@/lib/cn";
 import { formatInt, ordinalFem, plural } from "@/lib/format";
 import type { ExamState, TabKey } from "@/lib/exam/model";
-import { caseSections, currentEntry, showsOneCase, theorySections } from "@/lib/exam/navigation";
+import { caseSections, currentEntry, showsOneCase, tabName, theorySections } from "@/lib/exam/navigation";
 import type { ExamSummary } from "@/lib/exam/summary";
-import { partName } from "@/lib/exam/structure";
 import { Badge } from "@/components/ui/Badge";
 
 interface QuestionNavigatorProps {
@@ -21,6 +20,12 @@ interface QuestionNavigatorProps {
   onGo: (questionId: string) => void;
   /** Cambia de parte (1.ª parte · Cuestionario / 2.ª parte · Supuesto práctico). */
   onTab: (tab: TabKey) => void;
+}
+
+/** « · bloque III» o, en un supuesto mixto, « · bloques II + III». */
+function caseBlocksLabel(s: Pick<PaperSection, "block" | "blocks">): string {
+  if (s.blocks.length > 1) return ` · bloques ${s.blocks.join(" + ")}`;
+  return s.block ? ` · bloque ${s.block}` : "";
 }
 
 function Cell({ q, state, current, dimmed, onGo }: { q: PaperQuestion; state: ExamState; current: boolean; dimmed: boolean; onGo: (id: string) => void }) {
@@ -52,8 +57,8 @@ function Cell({ q, state, current, dimmed, onGo }: { q: PaperQuestion; state: Ex
         "relative grid h-9 place-items-center rounded-lg text-[12.5px] font-semibold tabular-nums transition-all duration-100 hover:scale-105",
         tone === "empty" && "border border-border bg-surface-2 text-fg-muted hover:border-border-strong hover:text-fg",
         tone === "answered" && "bg-accent text-accent-fg",
-        tone === "correct" && "bg-success text-white",
-        tone === "wrong" && "bg-danger text-white",
+        tone === "correct" && "bg-success-text text-bg",
+        tone === "wrong" && "bg-danger-text text-bg",
         tone === "revealed" && "border border-dashed border-border-strong bg-surface-2 text-fg-subtle",
         tone === "neutral" && "bg-surface-3 text-fg-muted",
         dimmed && !current && "opacity-55",
@@ -117,15 +122,15 @@ function SectionGroup({
 
 function PartRow({
   part,
-  kind,
   answered,
   total,
   active,
   hint,
+  name,
   onSelect,
 }: {
   part: number;
-  kind: TabKey;
+  name: string;
   answered: number;
   total: number;
   active: boolean;
@@ -151,7 +156,7 @@ function PartRow({
       </span>
       <span className="min-w-0 flex-1">
         <span className={cn("block truncate text-[12.5px] font-semibold", active ? "text-fg" : "text-fg-muted")}>
-          {ordinalFem(part)} parte · {partName(kind === "case" ? "case" : "theory")}
+          {ordinalFem(part)} parte · {name}
         </span>
         <span className="mt-1 flex items-center gap-2">
           <span className={cn("h-1 flex-1 overflow-hidden rounded-full", active ? "bg-accent/20" : "bg-surface-3")} aria-hidden>
@@ -161,7 +166,7 @@ function PartRow({
             {formatInt(answered)}/{formatInt(total)}
           </span>
         </span>
-        {hint ? <span className="mt-0.5 block truncate text-[11px] text-fg-subtle">{hint}</span> : null}
+        {hint ? <span className="mt-0.5 block truncate text-[11px] text-fg-muted">{hint}</span> : null}
       </span>
     </button>
   );
@@ -176,6 +181,7 @@ export function QuestionNavigator({ paper, state, summary, onGo, onTab }: Questi
   const twoParts = theory.length > 0 && cases.length > 0;
   const theoryPart = theory[0]?.part ?? 1;
   const casePart = cases[0]?.part ?? 2;
+  const caseName = tabName(paper, "case");
   const caseHint = oneCase ? (summary.chosenCase ? "Solo puntúa el supuesto elegido" : `Elige 1 de ${cases.length} supuestos`) : undefined;
   const showTheory = theory.length > 0 && (!twoParts || state.tab === "theory");
   const showCases = cases.length > 0 && (!twoParts || state.tab === "case");
@@ -192,19 +198,19 @@ export function QuestionNavigator({ paper, state, summary, onGo, onTab }: Questi
         <nav aria-label="Partes del examen" className="space-y-1 border-b border-border px-3 py-2.5">
           <PartRow
             part={theoryPart}
-            kind="theory"
             answered={summary.perTab.theory.answered}
             total={summary.perTab.theory.total}
             active={state.tab === "theory"}
+            name={tabName(paper, "theory")}
             onSelect={() => onTab("theory")}
           />
           <PartRow
             part={casePart}
-            kind="case"
             answered={summary.perTab.case.answered}
             total={summary.perTab.case.total}
             active={state.tab === "case"}
             hint={caseHint}
+            name={caseName}
             onSelect={() => onTab("case")}
           />
         </nav>
@@ -218,14 +224,14 @@ export function QuestionNavigator({ paper, state, summary, onGo, onTab }: Questi
           </section>
         ) : null}
         {showCases ? (
-          <section aria-label={`${ordinalFem(casePart)} parte · Supuesto práctico`} className="space-y-5">
+          <section aria-label={`${ordinalFem(casePart)} parte · ${caseName}`} className="space-y-5">
             {cases.map((s, i) => {
               const chosen = state.chosenCase === s.id;
               const other = oneCase && state.chosenCase !== null && !chosen;
               return (
                 <SectionGroup
                   key={s.id}
-                  title={oneCase || cases.length > 1 ? `Supuesto ${i + 1}${s.block ? ` · bloque ${s.block}` : ""}` : null}
+                  title={oneCase || cases.length > 1 ? paper.technical_english ? `Texto ${i + 1}` : `Supuesto ${i + 1}${caseBlocksLabel(s)}` : null}
                   badge={oneCase && chosen ? <Badge tone="success">Elegido</Badge> : other ? <Badge tone="neutral">No puntúa</Badge> : null}
                   section={s}
                   state={state}
@@ -255,10 +261,10 @@ export function QuestionNavigator({ paper, state, summary, onGo, onTab }: Questi
           {paper.feedback === "immediate" ? (
             <>
               <span className="flex items-center gap-2">
-                <span className="size-3 rounded bg-success" aria-hidden /> Acertada
+                <span className="size-3 rounded bg-success-text" aria-hidden /> Acertada
               </span>
               <span className="flex items-center gap-2">
-                <span className="size-3 rounded bg-danger" aria-hidden /> Fallada
+                <span className="size-3 rounded bg-danger-text" aria-hidden /> Fallada
               </span>
             </>
           ) : null}

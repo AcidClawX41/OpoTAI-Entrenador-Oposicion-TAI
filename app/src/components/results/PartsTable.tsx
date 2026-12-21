@@ -17,7 +17,7 @@ function Verdict({ passed, final = false, ungraded = false }: { passed: boolean;
     <span
       className={cn(
         "inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold",
-        passed ? (final ? "bg-success text-white" : "bg-success-soft text-success-text") : "bg-danger-soft text-danger-text",
+        passed ? (final ? "bg-success-text text-bg" : "bg-success-soft text-success-text") : "bg-danger-soft text-danger-text",
       )}
     >
       {passed ? <CircleCheck className="size-3.5" aria-hidden /> : <CircleX className="size-3.5" aria-hidden />}
@@ -30,7 +30,18 @@ function unitOf(grade: GradeResult, part: number): UnitGrade | undefined {
   return grade.units.find((u) => u.parts.includes(part));
 }
 
-export function PartsTable({ grade, scheme, className }: { grade: GradeResult; scheme?: ScoringScheme | null; className?: string }) {
+export function PartsTable({
+  grade,
+  scheme,
+  technicalEnglish = false,
+  className,
+}: {
+  grade: GradeResult;
+  scheme?: ScoringScheme | null;
+  /** Solo inglés técnico: la 2.ª parte son «Textos de comprensión». */
+  technicalEnglish?: boolean;
+  className?: string;
+}) {
   const t = totals(grade);
   const penalty = grade.parts.reduce((s, p) => s + p.penalty_points, 0);
   const multi = grade.parts.length > 1;
@@ -94,7 +105,7 @@ export function PartsTable({ grade, scheme, className }: { grade: GradeResult; s
                     </span>
                     <span className="min-w-0">
                       <span className="block font-medium text-fg">
-                        {ordinalFem(p.part)} parte · {kind ? partName(kind) : p.title}
+                        {ordinalFem(p.part)} parte · {kind ? partName(kind, technicalEnglish) : technicalEnglish && p.part > 1 ? partName("case", true) : p.title}
                       </span>
                       <span className="mt-0.5 block text-xs text-fg-subtle">
                         {formatInt(p.counted)} preguntas · acierto +{formatNumber(p.value, 3)} · error {formatPenalty(p.value, p.penalty_divisor)}

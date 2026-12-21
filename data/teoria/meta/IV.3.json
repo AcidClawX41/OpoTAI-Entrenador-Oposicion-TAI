@@ -1,6 +1,6 @@
 {
   "topic": "IV.3",
-  "summary": "Arquitectura y protocolos del correo electrónico (SMTP, envío en 587 y 465, POP3, IMAP, MIME), registros DNS y autenticación (MX, SPF, DKIM, DMARC), administración de servidores (Postfix, Dovecot, Exchange, ENS mp.s.1), contenedores (namespaces, cgroups, OCI, Docker, Podman, LXC), orquestación con Kubernetes y arquitectura de microservicios con sus patrones.",
+  "summary": "Arquitectura y protocolos del correo electrónico (SMTP, envío en 587 y 465, POP3, IMAP, MIME), registros DNS y autenticación (MX, SPF, DKIM, DMARC), administración de servidores (Postfix, Dovecot, Exchange, ENS mp.s.1), contenedores (namespaces, cgroups, OCI, Docker, Podman, LXC), orquestación con Kubernetes y arquitectura de microservicios con sus patrones, y cloud computing (definición del NIST, IaaS, PaaS y SaaS, responsabilidad compartida, nubes privadas, públicas, comunitarias e híbridas, y NubeSARA).",
   "key_points": [
     "SMTP envía del cliente a su servidor y entre servidores; POP3 o IMAP llevan el correo del servidor de destino al cliente del destinatario.",
     "Puertos: 25 entre servidores, 587 envío autenticado con STARTTLS, 465 SMTPS, 993 IMAPS, 995 POP3S, 143 IMAP y 110 POP3; la RFC 8314 recomienda TLS implícito.",
@@ -11,7 +11,8 @@
     "Contenedor = proceso aislado con namespaces y cgroups sobre el núcleo del anfitrión; LXC es virtualización a nivel de sistema operativo; Docker, containerd, CRI-O y Podman siguen las especificaciones OCI.",
     "Docker: run crea, arranca y descarga si hace falta; ps -a lista todos; kill corta al instante; rm elimina; pull descarga; info da la información de todo el sistema.",
     "Kubernetes: apiserver, etcd, kube-scheduler (elige el nodo del Pod) y controller-manager; kubelet y kube-proxy en los nodos; objetos básicos Pod, Service, Volume y Namespace; metadata identifica al objeto; Service con TCP, UDP o SCTP.",
-    "Microservicios: servicios pequeños, desplegables por separado y con sus datos; composición por orquestación o coreografía; escalado flexible, CI/CD, resistencia a fallos y libertad tecnológica."
+    "Microservicios: servicios pequeños, desplegables por separado y con sus datos; composición por orquestación o coreografía; escalado flexible, CI/CD, resistencia a fallos y libertad tecnológica.",
+    "Cloud (NIST SP 800-145): cinco características esenciales; IaaS (el cliente gestiona del sistema operativo hacia arriba), PaaS (sus aplicaciones y datos) y SaaS (solo sus datos y usuarios); nubes privada, pública, comunitaria e híbrida; NubeSARA es la nube privada de la AGE, gestionada por la AEAD."
   ],
   "sources": [
     {
@@ -57,7 +58,15 @@
     {
       "title": "NIST SP 800-190 · Application Container Security Guide",
       "url": "https://csrc.nist.gov/pubs/sp/800/190/final"
+    },
+    {
+      "title": "NIST SP 800-145, The NIST Definition of Cloud Computing",
+      "url": "https://csrc.nist.gov/pubs/sp/800/145/final"
+    },
+    {
+      "title": "Estrategia de servicios en la nube híbrida para las Administraciones Públicas (2022)",
+      "url": "https://administracionelectronica.gob.es/pae_Home/va/dam/jcr:f9ceb19b-882b-4221-8476-10d59305ff10/2022_12_Estrategia_Cloud_AAPP.pdf"
     }
   ],
-  "updated": "2026-10-11"
+  "updated": "2026-12-21"
 }

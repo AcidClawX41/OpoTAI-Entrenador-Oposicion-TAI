@@ -8,6 +8,7 @@
  * 2023, 2021 y 2019— sobre un mapa 2.5D de España, con tu número de orden, las plazas libres al
  * elegir, el tipo de plaza y lo que eligieron las personas con un número de orden como el tuyo.
  */
+import { OutlookBanner } from "@/components/prediction/OutlookBanner";
 import { useEffect, useMemo, useState } from "react";
 import { BookOpenCheck, Briefcase, Building2, Calculator, Hash, MapPinned, Sparkles, Star, Ticket } from "lucide-react";
 import { api } from "@/api/client";
@@ -122,6 +123,7 @@ export function DestinationSimulator({ source, className }: DestinationSimulator
         </div>
       ) : (
         <>
+          {sim.outlook ? <OutlookBanner outlook={sim.outlook} className="mx-5 mt-4" /> : null}
           <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-4">
             <Segmented
               label="Convocatoria"

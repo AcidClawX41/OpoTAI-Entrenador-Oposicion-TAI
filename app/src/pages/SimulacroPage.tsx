@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Eric Valls Gramunt
 import { useMemo, useState } from "react";
-import { Check, CirclePlay, Gauge, Hash, Info, Rocket, Shuffle, Timer } from "lucide-react";
+import { Check, CirclePlay, FlaskConical, Gauge, Hash, Info, Rocket, Shuffle, Timer } from "lucide-react";
+import type { CatalogInfo } from "@/api/types";
 import { api } from "@/api/client";
 import { cn } from "@/lib/cn";
 import { formatDate, formatGrade, formatInt } from "@/lib/format";
@@ -19,6 +20,90 @@ import { EmptyState, PageHeader } from "@/components/ui/display";
 import { Tooltip } from "@/components/ui/overlays";
 import { SchemeSummary } from "@/components/exam/SchemeSummary";
 import { ExamModeChooser } from "@/components/exam/ExamModeChooser";
+import { ExperimentalBadge } from "@/components/exam/ExperimentalBadge";
+
+/** Esquema del Simulacro 2027 (`defaults::SIMULACRO_2027_SCHEME` en el núcleo). */
+export const SIMULACRO_2027_SCHEME = "tai-li-2026";
+/**
+ * Reparto de la 1.ª parte (`builder::plan_2027`, ver docs/CONTRATO-API.md «simulacro_2027»): 12,5 %
+ * de temas nuevos o ampliados y 5 % de «probables» no oficiales; el resto, oficiales.
+ */
+const NEW_TOPICS_SHARE = 0.125;
+const PROBABLE_SHARE = 0.05;
+
+/** «Simulacro 2027 · experimental (no oficial)»: formato de la convocatoria 2026 con supuestos mixtos. */
+function Simulacro2027Card({
+  catalog,
+  mode,
+  busy,
+  onStart,
+}: {
+  catalog: CatalogInfo;
+  mode: ExamRunMode;
+  busy: boolean;
+  onStart: () => void;
+}) {
+  const scheme = catalog.schemes.find((x) => x.id === SIMULACRO_2027_SCHEME);
+  const experimental = catalog.banks.filter((b) => b.experimental);
+  if (!scheme) return null;
+  const theory = scheme.parts.find((p) => p.kind === "theory");
+  const casePart = scheme.parts.find((p) => p.kind === "case");
+  const n = theory?.questions ?? 80;
+  const nNew = Math.round(n * NEW_TOPICS_SHARE);
+  const nProbable = Math.round(n * PROBABLE_SHARE);
+  const sets = casePart?.case_blocks?.length ? casePart.case_blocks : [];
+  const mixedCases = experimental.flatMap((b) => b.sections.filter((s) => s.kind === "case" && s.blocks.length > 1));
+  const ready = experimental.length > 0 && mixedCases.length > 0;
+  return (
+    <Card className="border-accent/30">
+      <CardHeader
+        title="Simulacro 2027 · experimental (no oficial)"
+        description="El examen de la convocatoria 2026 (previsto en 2027) con su formato nuevo y sus reglas"
+        icon={<FlaskConical />}
+        action={<ExperimentalBadge what="Simulacro" />}
+      />
+      <div className="space-y-4 p-5">
+        <dl className="space-y-3 text-[13.5px] leading-6">
+          <div>
+            <dt className="font-semibold text-fg">1.ª parte · {formatInt(n)} preguntas</dt>
+            <dd className="text-fg-muted">
+              <strong className="font-semibold text-fg">{formatInt(n - nNew - nProbable)} de exámenes oficiales</strong> con el reparto por
+              bloques de los tres últimos exámenes de ingreso libre, con más peso en el bloque II por el tema nuevo;{" "}
+              <strong className="font-semibold text-fg">{formatInt(nNew)} experimentales</strong> de los temas nuevos o ampliados del programa
+              de 2026 (II.6 IA e inteligencia de negocio, I.7 Reglamento europeo de IA, I.8 guías CCN-STIC 800, II.2 videoconferencia, III.9
+              metodologías e integración continua, IV.3 cloud) y {formatInt(nProbable)} «probables» no oficiales de temas clásicos.
+            </dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-fg">
+              2.ª parte · supuesto a elegir entre {formatInt(casePart?.cases_offered ?? 2)}
+              {sets.length ? ` (${sets.map((x) => x.join(" + ")).join(" o ")})` : ""}
+            </dt>
+            <dd className="text-fg-muted">
+              Aún no hay supuestos oficiales que combinen bloques: salen de los {formatInt(mixedCases.length)} supuestos del banco experimental
+              {mixedCases.length ? ` (${mixedCases.map((c) => c.title.replace(/^Segunda parte · /, "")).join("; ")})` : ""}.
+            </dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-fg">Corrección · reglas de la convocatoria 2026</dt>
+            <dd className="text-fg-muted">
+              Cada parte sobre 50 (mínimo 25), error −1/3 y cortes estimados con la predicción 2026; el corte real de 2025 (24/80 y 9,67/20)
+              es la referencia.
+            </dd>
+          </div>
+        </dl>
+        <p className="flex items-start gap-2 rounded-xl border border-warning/30 bg-warning-soft px-4 py-2.5 text-xs leading-5 text-fg">
+          <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+          Es una anticipación propia: ni las preguntas experimentales ni los supuestos mixtos proceden del INAP. Se marcan con «Experimental · no
+          oficial» y no cuentan en tus estadísticas de acierto en preguntas oficiales.
+        </p>
+        <Button variant="primary" size="lg" className="w-full" loading={busy} disabled={!ready} leftIcon={<FlaskConical className="size-4.5" />} onClick={onStart}>
+          {ready ? `Empezar el Simulacro 2027 · ${mode === "real" ? formatMinutes(scheme.duration_minutes) : "sin límite"}` : "Falta el banco experimental"}
+        </Button>
+      </div>
+    </Card>
+  );
+}
 
 /** Simulacros numerados del núcleo («Simulacro OpoTAI n.º 1…30», ver docs/CONTRATO-API.md). */
 const NUMBERED_COUNT = 30;
@@ -64,7 +149,7 @@ function NumberedSimulacros({
     <Card>
       <CardHeader
         title="Simulacros numerados"
-        description="30 exámenes completos de composición fija: si repites uno, tendrás las mismas preguntas para medir tu progreso."
+        description="30 exámenes completos de composición fija con el formato oficial de 2025 y solo preguntas de exámenes oficiales: si repites uno, tendrás las mismas preguntas para medir tu progreso."
         icon={<Hash />}
         action={<Badge tone="neutral">{formatInt(done.size)}/{formatInt(NUMBERED_COUNT)} hechos</Badge>}
       />
@@ -239,6 +324,13 @@ export default function SimulacroPage() {
         </Card>
 
         <div className="space-y-5">
+          <Simulacro2027Card
+            catalog={catalog}
+            mode={mode}
+            busy={busy}
+            onStart={() => void launch(withRunMode({ type: "simulacro_2027", feedback: RUN_MODE_FEEDBACK[mode], seed: null }, mode))}
+          />
+
           <Card>
             <CardHeader
               title="Simulacro Freestyle"
@@ -248,8 +340,9 @@ export default function SimulacroPage() {
             />
             <div className="space-y-4 p-5">
               <p className="text-sm leading-6 text-fg-muted">
-                Mezcla preguntas de <strong className="font-semibold text-fg">ingreso libre y promoción interna de cualquier año</strong> con el
-                número de preguntas, el tiempo y la corrección del examen vigente, para repasar conceptos y fallos de forma general.
+                Mezcla preguntas de <strong className="font-semibold text-fg">exámenes oficiales de ingreso libre y promoción interna de cualquier
+                año</strong> (nunca experimentales) con el número de preguntas, el tiempo y la corrección del formato oficial de 2025, para repasar
+                conceptos y fallos de forma general.
               </p>
               <div className="rounded-xl border border-accent/25 bg-accent-soft px-4 py-3 text-sm text-fg">
                 <strong className="tabular-nums">{formatInt(freeTheory?.questions ?? 80)} preguntas</strong>

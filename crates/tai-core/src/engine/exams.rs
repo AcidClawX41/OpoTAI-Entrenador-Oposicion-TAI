@@ -322,7 +322,15 @@ impl Engine {
         // Rendimiento neto con la resta del propio examen (1/4 en promoción interna).
         let mut breakdown =
             Breakdown::with_penalty_divisor(stats::penalty_divisor_of(&paper.scheme));
-        for item in evaluation.items.iter().filter(|i| i.status.is_counted()) {
+        // Las preguntas de inglés técnico (fuera del temario TAI) no tienen bloque ni tema: no
+        // entran en el desglose (evita un grupo «Sin clasificar»).
+        for item in evaluation.items.iter().filter(|i| {
+            i.status.is_counted()
+                && !self
+                    .catalog
+                    .question(&i.question_id)
+                    .is_some_and(|r| r.question.is_technical_english())
+        }) {
             let tally = match item.status {
                 ItemStatus::Correct => Tally {
                     correct: 1,
@@ -357,6 +365,7 @@ impl Engine {
             prediction,
             spec: serde_json::from_str(&row.spec_json).ok(),
             cases: paper.case_statements(&self.catalog, evaluation.chosen_case.as_deref()),
+            technical_english: paper.is_technical_english(&self.catalog),
         };
         Ok((result, evaluation))
     }

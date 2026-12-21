@@ -1,0 +1,3346 @@
+{
+  "schema_version": 1,
+  "id": "opotai-ingles-tecnico",
+  "kind": "practice",
+  "experimental": true,
+  "title": "OpoTAI · Inglés técnico de IT (AENA/ENAIRE, no oficial)",
+  "description": "**Banco de práctica NO OFICIAL** de elaboración propia para la parte de **inglés técnico** de las plazas de informática del Grupo Aena: la prueba de **Técnico/a de Informática TIC (IIIJ05)** de Aena, que incluye 20 preguntas eliminatorias sobre la traducción de un texto técnico, y el inglés **B2** de las plazas de titulados de Aena y ENAIRE (IIIJ01 Proyectos de Sistemas de Información, IIIJ02 Analista). **No forma parte del temario TAI de la AGE** ni procede de Aena, ENAIRE o ningún tribunal: ninguna de las dos entidades publica sus cuestionarios. La primera parte entrena vocabulario por áreas, siglas, *false friends*, verbos frasales y gramática de documentación; la segunda trae cinco textos técnicos breves (manual, aviso de seguridad, ticket, notas de versión y política TIC) con preguntas de traducción y comprensión. Las preguntas tienen 4 opciones (las de inglés técnico de Aena tienen 3, con +0,5 por acierto y −0,2 por error). Nivel B1-B2. **Fecha de revisión: 21/12/2026.** Teoría en `data/extra/ingles-tecnico/`.",
+  "access": null,
+  "year": null,
+  "convocatoria": null,
+  "exam_date": null,
+  "model": null,
+  "duration_minutes": null,
+  "scoring_scheme": null,
+  "source": {
+    "publisher": "OpoTAI · elaboración propia (Eric Valls Gramunt)",
+    "documents": [
+      {
+        "kind": "otro",
+        "title": "Aena · Programa de selección 2026, IIIJ05 Técnico/a de Informática TIC",
+        "url": "https://empleo.aena.es/ocupaciones/Lists/Ocupaciones/Attachments/144/3.Programa_IIIJ05_TIC.pdf"
+      },
+      {
+        "kind": "otro",
+        "title": "Aena Empleo · convocatorias de nivel D (29/04/2026) y de niveles A y B (01/07/2026)",
+        "url": "https://empleo.aena.es/"
+      },
+      {
+        "kind": "otro",
+        "title": "ENAIRE Empleo · convocatoria de selección externa de niveles A y B de 06/11/2026",
+        "url": "https://empleo.enaire.es/empleo/"
+      },
+      {
+        "kind": "otro",
+        "title": "RFC 2119 · Key words for use in RFCs to Indicate Requirement Levels",
+        "url": "https://www.rfc-editor.org/rfc/rfc2119"
+      }
+    ],
+    "answer_key": "propia",
+    "retrieved": "2026-12-21",
+    "notes": "Elaboración propia de OpoTAI, no oficial; respuestas propias. El formato se basa en las bases oficiales consultadas el 21/12/2026: programa de selección 2026 de IIIJ05 Técnico/a de Informática TIC de Aena (inglés técnico: 20 preguntas de traducción directa de un texto técnico, eliminatoria) y convocatorias de niveles A y B de Aena (01/07/2026) y ENAIRE (06/11/2026), con requisito de inglés B2. Los textos y organismos de los supuestos son ficticios. Detalle y fuentes en docs/datos/aena-enaire.md."
+  },
+  "sections": [
+    {
+      "id": "p1",
+      "part": 1,
+      "kind": "theory",
+      "title": "Primera parte · Vocabulario, siglas, false friends, verbos frasales y gramática (no oficial)",
+      "block": null,
+      "statement": null,
+      "media": [],
+      "questions": [
+        {
+          "id": "opotai-ingles-tecnico-p1-001",
+          "number": 1,
+          "text": "In the sentence *«Install the latest **driver** for the network card»*, the word *driver* means:",
+          "options": [
+            "conductor",
+            "disco de arranque",
+            "cable de red",
+            "controlador"
+          ],
+          "answer": "D",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Driver* es el **controlador** de un dispositivo. *Install the latest driver for the network card* → «Instale el controlador más reciente de la tarjeta de red».",
+          "option_notes": [
+            "Es el significado de *driver* fuera de la informática (quien conduce un vehículo).",
+            "Un disco de arranque es un *boot disk*.",
+            "Un cable de red es un *network cable*.",
+            "Correcta: un *driver* es el software que permite al sistema operativo manejar un dispositivo."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "vocabulario",
+            "hardware"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-002",
+          "number": 2,
+          "text": "*«The service was unavailable for two hours due to a power **outage**.»* What does *outage* mean here?",
+          "options": [
+            "corte o caída del servicio",
+            "salida de emergencia",
+            "sobrecarga de la red",
+            "actualización programada"
+          ],
+          "answer": "A",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Outage* significa **corte o caída**. *The service was unavailable for two hours due to a power outage* → «El servicio no estuvo disponible durante dos horas por un **corte** de luz».",
+          "option_notes": [
+            "Correcta: *outage* es un corte o caída (aquí, del suministro eléctrico).",
+            "Una salida de emergencia es un *emergency exit*.",
+            "Una sobrecarga es un *overload*.",
+            "Una actualización es un *update* o un *upgrade*."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "vocabulario",
+            "redes",
+            "servicio"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-003",
+          "number": 3,
+          "text": "Which word completes the sentence? *«The new link doubles the available ___, so large files download much faster.»*",
+          "options": [
+            "latency",
+            "bandwidth",
+            "firewall",
+            "gateway"
+          ],
+          "answer": "B",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Bandwidth* es el **ancho de banda**. *The new link doubles the available bandwidth, so large files download much faster* → «El nuevo enlace duplica el ancho de banda disponible, así que los ficheros grandes se descargan mucho más rápido».",
+          "option_notes": [
+            "*Latency* (latencia) es el retardo; un enlace con más capacidad no la duplica ni hace que se descargue «el doble».",
+            "Correcta: *bandwidth* (ancho de banda) es la capacidad de transmisión de un enlace.",
+            "*Firewall* es un cortafuegos; no se duplica para descargar más rápido.",
+            "*Gateway* es la pasarela o puerta de enlace; no es una magnitud que se duplique."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "vocabulario",
+            "redes"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-004",
+          "number": 4,
+          "text": "In a database, a **row** of a table is also called a:",
+          "options": [
+            "field",
+            "schema",
+            "record",
+            "query"
+          ],
+          "answer": "C",
+          "annulled": false,
+          "topic": null,
+          "explanation": "En una tabla, cada **fila** (*row*) es un **registro** (*record*) y cada **columna** (*column*) corresponde a un **campo** (*field*). Ojo: aquí *record* no es «recuerdo».",
+          "option_notes": [
+            "*Field* (campo) es una columna, no una fila.",
+            "*Schema* (esquema) es la estructura de la base de datos.",
+            "Correcta: cada fila de una tabla es un registro (*record* o *tuple*).",
+            "*Query* (consulta) es una petición de datos."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "vocabulario",
+            "bases-de-datos"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-005",
+          "number": 5,
+          "text": "*«No permanent fix is available yet, but there is a **workaround**: restart the print spooler.»* *Workaround* means:",
+          "options": [
+            "causa raíz del problema",
+            "parche definitivo",
+            "solución provisional",
+            "ventana de mantenimiento"
+          ],
+          "answer": "C",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Workaround* es una **solución provisional**. Traducción: «Todavía no hay una solución definitiva, pero existe una **alternativa provisional**: reiniciar la cola de impresión». En ITIL, los problemas conocidos con *workaround* se registran como errores conocidos.",
+          "option_notes": [
+            "La causa raíz es la *root cause*.",
+            "Un parche definitivo es un *permanent fix* o *patch*; la frase dice justo que aún no existe.",
+            "Correcta: un *workaround* evita el problema sin resolver su causa.",
+            "Una ventana de mantenimiento es una *maintenance window*."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "vocabulario",
+            "servicio",
+            "itil"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-006",
+          "number": 6,
+          "text": "Which is the correct Spanish translation of *«The update must be applied during the next **maintenance window**»*?",
+          "options": [
+            "La actualización debe aplicarse en la próxima ventana de mantenimiento.",
+            "La actualización debe aplicarse en la próxima ventana del sistema de mantenimiento.",
+            "La actualización podría aplicarse en la siguiente ventana de mantenimiento.",
+            "La actualización se aplicó durante la última ventana de mantenimiento."
+          ],
+          "answer": "A",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Maintenance window* es la **ventana de mantenimiento**, el intervalo pactado para trabajos planificados. *Must be applied* es una pasiva con modal de obligación: «debe aplicarse».",
+          "option_notes": [
+            "Correcta: *maintenance window* es el periodo acordado para hacer intervenciones planificadas.",
+            "Traduce mal la colocación: no se refiere a una ventana de la interfaz de un sistema.",
+            "*Must* expresa obligación (debe), no posibilidad (podría).",
+            "Cambia el tiempo verbal y el momento: *must be applied* (debe aplicarse) y *next* (próxima)."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "vocabulario",
+            "servicio"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-007",
+          "number": 7,
+          "text": "A **spare part** is:",
+          "options": [
+            "a part that is broken",
+            "a part that is not used by the system",
+            "a part that is sold separately",
+            "a replacement part kept in stock"
+          ],
+          "answer": "D",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Spare part* = **pieza de repuesto**: una pieza que se guarda para sustituir a otra (*a replacement part kept in stock*).",
+          "option_notes": [
+            "Una pieza averiada es una *faulty part* o *defective part*.",
+            "*Spare* aquí significa «de repuesto», no «sin uso».",
+            "Algo que se vende aparte se dice *sold separately*.",
+            "Correcta: *spare part* = pieza de repuesto."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "vocabulario",
+            "hardware"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-008",
+          "number": 8,
+          "text": "*«The login page returned an error because the TLS **certificate had expired**.»* The underlined part means:",
+          "options": [
+            "el certificado se había revocado",
+            "el certificado había caducado",
+            "el certificado no era de confianza",
+            "el certificado caducará pronto"
+          ],
+          "answer": "B",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Had expired* → **había caducado**. Traducción completa: «La página de inicio de sesión devolvió un error porque el certificado TLS había caducado».",
+          "option_notes": [
+            "Revocar es *to revoke*.",
+            "Correcta: *had expired* es pasado perfecto de *expire* (caducar).",
+            "No ser de confianza es *not trusted* o *untrusted*.",
+            "Es futuro (*will expire soon*); el original está en pasado perfecto."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "vocabulario",
+            "ciberseguridad"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-009",
+          "number": 9,
+          "text": "In software development, a **release** is:",
+          "options": [
+            "a version made available to users",
+            "an error that stops the program",
+            "a copy of the source code for testing",
+            "a request to add code to the main branch"
+          ],
+          "answer": "A",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Release* es la **versión publicada** (*a version made available to users*). Por eso *release notes* son las **notas de la versión**.",
+          "option_notes": [
+            "Correcta: *release* = versión publicada o entrega.",
+            "Un error que detiene el programa es un *crash*.",
+            "Una copia del código para trabajar en paralelo es una rama (*branch*).",
+            "Eso es una *pull request* o *merge request*."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "vocabulario",
+            "desarrollo"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-010",
+          "number": 10,
+          "text": "*«This function is **deprecated** and will be removed in version 5.»* *Deprecated* means:",
+          "options": [
+            "defectuosa, con errores conocidos",
+            "eliminada en esta versión",
+            "depreciada (que ha perdido valor)",
+            "obsoleta, en desuso (se retirará)"
+          ],
+          "answer": "D",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Deprecated* = **obsoleto, en desuso**: aún existe, pero se desaconseja y desaparecerá. Traducción: «Esta función está **obsoleta** y se eliminará en la versión 5».",
+          "option_notes": [
+            "Defectuoso es *faulty* o *buggy*.",
+            "Si ya estuviera eliminada sería *removed*; la frase dice que *will be removed* (se eliminará).",
+            "Es un falso amigo: perder valor es *to depreciate*.",
+            "Correcta: *deprecated* avisa de que algo sigue funcionando pero se eliminará."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "vocabulario",
+            "desarrollo"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-011",
+          "number": 11,
+          "text": "Which word means *«cifrado»*?",
+          "options": [
+            "encoding",
+            "encryption",
+            "hashing",
+            "signature"
+          ],
+          "answer": "B",
+          "annulled": false,
+          "topic": null,
+          "explanation": "**Cifrado** = *encryption* (*encrypt*, *decrypt*). No hay que confundirlo con *encoding* (codificación, reversible y sin clave) ni con *hashing* (función resumen, irreversible).",
+          "option_notes": [
+            "*Encoding* es codificación (por ejemplo, UTF-8 o Base64), que no protege la confidencialidad.",
+            "Correcta: *encryption* = cifrado; *decryption* = descifrado.",
+            "*Hashing* es el cálculo de un resumen (*hash*) de un solo sentido.",
+            "*Signature* es la firma (digital)."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "vocabulario",
+            "ciberseguridad"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-012",
+          "number": 12,
+          "text": "*«Please **raise a ticket** with the service desk.»* means:",
+          "options": [
+            "Suba la prioridad de la incidencia.",
+            "Compre una entrada en el mostrador.",
+            "Abra una incidencia en el centro de soporte.",
+            "Cierre la incidencia con el centro de soporte."
+          ],
+          "answer": "C",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*To raise a ticket* = **abrir (registrar) una incidencia**. *Service desk* = centro de servicio al usuario. Traducción: «Por favor, abra una incidencia con el centro de soporte».",
+          "option_notes": [
+            "Subir la prioridad es *raise the priority* o *escalate*; aquí el objeto es *a ticket*.",
+            "Interpreta *ticket* como «entrada» y *desk* como «mostrador», fuera del contexto TI.",
+            "Correcta: *raise* (o *log*) *a ticket* = abrir una incidencia.",
+            "Cerrar es *close*."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "vocabulario",
+            "servicio",
+            "itil"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-013",
+          "number": 13,
+          "text": "*«The **throughput** of the storage array dropped by 40 % after the firmware update.»* *Throughput* is:",
+          "options": [
+            "el caudal de datos por unidad de tiempo",
+            "el tiempo de respuesta de cada operación",
+            "la capacidad total de almacenamiento",
+            "el número de discos averiados"
+          ],
+          "answer": "A",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Throughput* = **caudal, rendimiento efectivo** (datos u operaciones por segundo). Traducción: «El caudal de la cabina de almacenamiento cayó un 40 % tras actualizar el firmware».",
+          "option_notes": [
+            "Correcta: *throughput* es el rendimiento efectivo (caudal).",
+            "Eso es la latencia o el tiempo de respuesta (*latency*, *response time*).",
+            "La capacidad es *capacity*.",
+            "Discos averiados = *failed disks*."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "vocabulario",
+            "hardware",
+            "redes"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-014",
+          "number": 14,
+          "text": "At an airport, which system shows departures and arrivals on screens?",
+          "options": [
+            "the baggage handling system",
+            "the flight information display system (FIDS)",
+            "the instrument landing system (ILS)",
+            "the uninterruptible power supply (UPS)"
+          ],
+          "answer": "B",
+          "annulled": false,
+          "topic": null,
+          "explanation": "El **FIDS** (*flight information display system*) muestra las salidas y llegadas en las pantallas del aeropuerto; es un sistema crítico que suelen mantener los técnicos de informática de Aena.",
+          "option_notes": [
+            "Es el sistema de tratamiento de equipajes.",
+            "Correcta: FIDS = sistema de información de vuelos en pantallas.",
+            "El ILS es una ayuda radioeléctrica para el aterrizaje.",
+            "Un UPS es un SAI (alimentación ininterrumpida)."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "vocabulario",
+            "aeropuertos"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-015",
+          "number": 15,
+          "text": "Choose the best translation of *«The cloud provider guarantees that each **workload** can **scale out** automatically.»*",
+          "options": [
+            "El proveedor de nube garantiza que cada carga de trabajo pueda escalar verticalmente de forma automática.",
+            "El proveedor de nube garantiza que cada trabajador pueda salir de la escala automáticamente.",
+            "El proveedor de nube garantiza que cada carga de trabajo pueda escalar horizontalmente de forma automática.",
+            "El proveedor de nube recomienda que cada carga de trabajo se reduzca automáticamente."
+          ],
+          "answer": "C",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Scale out* = **escalar horizontalmente** (añadir nodos); *scale up* = verticalmente (más recursos al mismo nodo); *scale in* = quitar nodos. *Workload* = **carga de trabajo**.",
+          "option_notes": [
+            "Escalar verticalmente (más CPU o memoria en la misma máquina) es *scale up*.",
+            "Traducción literal sin sentido: *workload* no es «trabajador» ni *scale out* «salir de la escala».",
+            "Correcta: *workload* = carga de trabajo; *scale out* = escalar horizontalmente (añadir instancias).",
+            "*Guarantees* es «garantiza», no «recomienda», y *scale out* es crecer, no reducirse (*scale in*)."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "vocabulario",
+            "cloud"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-016",
+          "number": 16,
+          "text": "What does **UPS** stand for in a data centre?",
+          "options": [
+            "Universal Port Switch",
+            "Unified Processing System",
+            "User Permission Service",
+            "Uninterruptible Power Supply"
+          ],
+          "answer": "D",
+          "annulled": false,
+          "topic": null,
+          "explanation": "**UPS** = *Uninterruptible Power Supply*, el **SAI**. Fíjate en que la sigla cambia en español (como SLA → ANS u OS → SO).",
+          "option_notes": [
+            "No existe con ese sentido; un *switch* es un conmutador de red.",
+            "No es una sigla estándar de CPD.",
+            "No es una sigla estándar; los permisos son *permissions*.",
+            "Correcta: en español se llama SAI (sistema de alimentación ininterrumpida)."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "siglas",
+            "hardware"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-017",
+          "number": 17,
+          "text": "In ITIL, an **SLA** is:",
+          "options": [
+            "an internal agreement between two teams of the same provider",
+            "an agreement with a customer that sets the service targets",
+            "a contract with an external supplier that supports the service",
+            "a list of all the services offered to customers"
+          ],
+          "answer": "B",
+          "annulled": false,
+          "topic": null,
+          "explanation": "**SLA** = *Service Level Agreement*, **acuerdo de nivel de servicio** entre el proveedor y el cliente. El **OLA** es interno (entre equipos del proveedor) y el *underpinning contract*, con un proveedor externo.",
+          "option_notes": [
+            "Ese es el OLA (*Operational Level Agreement*).",
+            "Correcta: *Service Level Agreement*, el acuerdo de nivel de servicio (ANS).",
+            "Ese es el contrato de soporte (*underpinning contract*).",
+            "Es el catálogo de servicios (*service catalogue*)."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "siglas",
+            "itil",
+            "servicio"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-018",
+          "number": 18,
+          "text": "**RTO** and **RPO** are used in disaster recovery planning. **RPO** refers to:",
+          "options": [
+            "the maximum data loss, measured in time",
+            "the maximum time allowed to restore the service",
+            "the average time between two failures",
+            "the average time needed to repair a component"
+          ],
+          "answer": "A",
+          "annulled": false,
+          "topic": null,
+          "explanation": "**RPO** (*Recovery Point Objective*): cuántos datos, medidos en tiempo, se pueden perder (p. ej., 4 horas → copias al menos cada 4 horas). **RTO** (*Recovery Time Objective*): en cuánto tiempo hay que recuperar el servicio.",
+          "option_notes": [
+            "Correcta: *Recovery Point Objective*, el punto de recuperación objetivo.",
+            "Eso es el RTO (*Recovery Time Objective*).",
+            "Eso es el MTBF (*Mean Time Between Failures*).",
+            "Eso es el MTTR (*Mean Time To Repair*)."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "siglas",
+            "sistemas",
+            "continuidad"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-019",
+          "number": 19,
+          "text": "**MFA** stands for:",
+          "options": [
+            "Master File Access",
+            "Managed Firewall Appliance",
+            "Multi-Factor Authentication",
+            "Multiple Folder Archive"
+          ],
+          "answer": "C",
+          "annulled": false,
+          "topic": null,
+          "explanation": "**MFA** = *Multi-Factor Authentication*, **autenticación multifactor**: combina factores de conocimiento (contraseña), posesión (móvil, token) e inherencia (biometría).",
+          "option_notes": [
+            "No es una sigla estándar.",
+            "No es el significado de MFA.",
+            "Correcta: autenticación con dos o más factores (algo que sabes, que tienes o que eres).",
+            "No es una sigla estándar."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "siglas",
+            "ciberseguridad"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-020",
+          "number": 20,
+          "text": "Which acronym describes a system that **detects and blocks** attacks automatically?",
+          "options": [
+            "IDS",
+            "ISP",
+            "SSO",
+            "IPS"
+          ],
+          "answer": "D",
+          "annulled": false,
+          "topic": null,
+          "explanation": "**IPS** = *Intrusion Prevention System*: detecta **y bloquea** (está en línea con el tráfico). **IDS** = *Intrusion Detection System*: solo detecta y avisa.",
+          "option_notes": [
+            "El IDS (*Intrusion Detection System*) solo detecta y alerta; no bloquea.",
+            "El ISP es el proveedor de acceso a Internet (*Internet Service Provider*).",
+            "El SSO es el inicio de sesión único (*Single Sign-On*).",
+            "Correcta: *Intrusion Prevention System*, que además de detectar, bloquea."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "siglas",
+            "ciberseguridad"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-021",
+          "number": 21,
+          "text": "**SaaS** is a cloud model in which:",
+          "options": [
+            "the provider delivers virtual machines, storage and networks that the customer manages",
+            "the provider delivers a platform to develop and deploy the customer's own applications",
+            "the customer installs and runs the software in its own data centre",
+            "the provider delivers a complete application that users access, usually through a browser"
+          ],
+          "answer": "D",
+          "annulled": false,
+          "topic": null,
+          "explanation": "**SaaS** (*Software as a Service*): el proveedor gestiona todo y el cliente usa la aplicación (correo web, ofimática en línea). **PaaS**: plataforma para desplegar aplicaciones propias. **IaaS**: máquinas, almacenamiento y redes que gestiona el cliente.",
+          "option_notes": [
+            "Eso es IaaS (*Infrastructure as a Service*).",
+            "Eso es PaaS (*Platform as a Service*).",
+            "Eso es una instalación local (*on-premises*), no un modelo de nube.",
+            "Correcta: *Software as a Service*; el cliente solo usa la aplicación."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "siglas",
+            "cloud"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-022",
+          "number": 22,
+          "text": "In an e-mail, **ETA** means:",
+          "options": [
+            "end of technical assistance",
+            "error tracking application",
+            "estimated time of arrival",
+            "extended test approval"
+          ],
+          "answer": "C",
+          "annulled": false,
+          "topic": null,
+          "explanation": "**ETA** = *Estimated Time of Arrival*; en soporte se usa como **hora estimada** de llegada o de resolución: *What is the ETA for the fix?* → «¿Para cuándo se espera la solución?».",
+          "option_notes": [
+            "No es el significado de ETA.",
+            "No es una sigla estándar.",
+            "Correcta: en soporte se usa como hora estimada de resolución.",
+            "No es una sigla estándar."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "siglas",
+            "servicio",
+            "correo"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-023",
+          "number": 23,
+          "text": "In a technical document, **«TBD»** means:",
+          "options": [
+            "to be determined",
+            "to be deleted",
+            "tested before deployment",
+            "technical baseline document"
+          ],
+          "answer": "A",
+          "annulled": false,
+          "topic": null,
+          "explanation": "**TBD** = *To Be Determined* (o *decided*): **por determinar**. Parecidas: **TBC** (*to be confirmed*, por confirmar) y **N/A** (*not applicable*, no aplica).",
+          "option_notes": [
+            "Correcta: dato pendiente de decidir.",
+            "No es el significado habitual de TBD.",
+            "No es una sigla estándar.",
+            "No es una sigla estándar."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "siglas",
+            "documentacion"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-024",
+          "number": 24,
+          "text": "**DBMS** is translated into Spanish as:",
+          "options": [
+            "BDMS (base de datos del sistema)",
+            "SGBD (sistema gestor de bases de datos)",
+            "SBD (servidor de bases de datos)",
+            "DMS (sistema de gestión documental)"
+          ],
+          "answer": "B",
+          "annulled": false,
+          "topic": null,
+          "explanation": "**DBMS** = *Database Management System* = **SGBD**. Al traducir siglas, el orden cambia porque el adjetivo va detrás en español.",
+          "option_notes": [
+            "No existe; además, *management* se ha perdido.",
+            "Correcta: *Database Management System*; la sigla cambia de orden en español.",
+            "Un servidor de bases de datos es un *database server*.",
+            "Un DMS es un *Document Management System*, otra cosa."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "siglas",
+            "bases-de-datos"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-025",
+          "number": 25,
+          "text": "Which of the following is a protocol that **automatically assigns IP addresses** to hosts?",
+          "options": [
+            "DNS",
+            "SNMP",
+            "DHCP",
+            "NTP"
+          ],
+          "answer": "C",
+          "annulled": false,
+          "topic": null,
+          "explanation": "**DHCP** (*Dynamic Host Configuration Protocol*) concede (*leases*) direcciones IP, máscara, puerta de enlace y servidores DNS a los equipos.",
+          "option_notes": [
+            "El DNS (*Domain Name System*) traduce nombres en direcciones, no las asigna.",
+            "El SNMP (*Simple Network Management Protocol*) sirve para gestionar y monitorizar equipos.",
+            "Correcta: *Dynamic Host Configuration Protocol*.",
+            "El NTP (*Network Time Protocol*) sincroniza la hora."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "siglas",
+            "redes"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-026",
+          "number": 26,
+          "text": "Translate: *«The **actual** size of the file is smaller than the size shown in the folder.»*",
+          "options": [
+            "El tamaño actual del fichero es menor que el que aparece en la carpeta.",
+            "El tamaño real del fichero es menor que el que aparece en la carpeta.",
+            "El tamaño del fichero actual es menor que el de la carpeta.",
+            "El tamaño actualizado del fichero es menor que el que aparece en la carpeta."
+          ],
+          "answer": "B",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Actual* = **real**; *actually* = **en realidad**. «Actual» se dice *current* y «actualmente», *currently*. Traducción: «El tamaño **real** del fichero es menor que el que aparece en la carpeta».",
+          "option_notes": [
+            "Falso amigo: «actual» se dice *current*.",
+            "Correcta: *actual* significa «real, efectivo».",
+            "Cambia el sentido: *actual* califica a *size*, no a *file*, y no significa «actual».",
+            "«Actualizado» es *updated*."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "false-friends"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-027",
+          "number": 27,
+          "text": "*«The migration was slow, but **eventually** all the mailboxes were moved.»* *Eventually* means:",
+          "options": [
+            "finalmente, al final",
+            "eventualmente, quizá",
+            "de vez en cuando",
+            "inmediatamente"
+          ],
+          "answer": "A",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Eventually* = **finalmente, al final**. Traducción: «La migración fue lenta, pero **al final** se trasladaron todos los buzones».",
+          "option_notes": [
+            "Correcta: *eventually* indica que algo acaba ocurriendo.",
+            "Falso amigo: «eventualmente» (posiblemente) se dice *possibly*.",
+            "«De vez en cuando» es *occasionally* o *from time to time*.",
+            "«Inmediatamente» es *immediately*."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "false-friends"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-028",
+          "number": 28,
+          "text": "In *«The program uses an open-source **library** to read PDF files»*, *library* is translated as:",
+          "options": [
+            "librería",
+            "licencia",
+            "lector",
+            "biblioteca"
+          ],
+          "answer": "D",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Library* = **biblioteca** (de código). Traducción: «El programa usa una **biblioteca** de código abierto para leer ficheros PDF». Aunque se oiga a menudo «librería», la traducción correcta es biblioteca.",
+          "option_notes": [
+            "Falso amigo: una librería (tienda de libros) es una *bookshop* o *bookstore*.",
+            "Licencia es *licence* (británico) o *license* (estadounidense).",
+            "Lector es *reader*.",
+            "Correcta: en programación, *library* es una biblioteca de código."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "false-friends"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-029",
+          "number": 29,
+          "text": "*«Internet Explorer is no longer **supported**.»* The best translation is:",
+          "options": [
+            "Internet Explorer ya no se soporta.",
+            "Internet Explorer ya no tiene soporte.",
+            "Internet Explorer ya no está instalado.",
+            "Internet Explorer ya no funciona más lento."
+          ],
+          "answer": "B",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*To support* = **dar soporte, admitir, ser compatible con**. Traducción: «Internet Explorer **ya no tiene soporte**». Igual: *supported browsers* → navegadores compatibles.",
+          "option_notes": [
+            "Calco de *support*: «soportar» en español es aguantar (*to bear*, *to stand*).",
+            "Correcta: *supported* significa aquí que el fabricante ya no lo mantiene ni lo admite.",
+            "«Instalado» es *installed*.",
+            "No tiene relación con el original."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "false-friends"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-030",
+          "number": 30,
+          "text": "*«All users are **advised** to change their password.»* means:",
+          "options": [
+            "Se avisa a todos los usuarios de que su contraseña ha cambiado.",
+            "Todos los usuarios están obligados a cambiar su contraseña.",
+            "Todos los usuarios han cambiado su contraseña.",
+            "Se recomienda a todos los usuarios que cambien su contraseña."
+          ],
+          "answer": "D",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*To advise* = **aconsejar, recomendar** (a veces, informar formalmente). «Avisar» se dice *to warn* o *to notify*. Traducción: «**Se recomienda** a todos los usuarios que cambien su contraseña».",
+          "option_notes": [
+            "Falso amigo (*advise* no es «avisar») y además cambia el contenido.",
+            "Una obligación se expresaría con *must* o *are required to*.",
+            "Cambia el sentido y el tiempo verbal.",
+            "Correcta: *to advise* = aconsejar, recomendar."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "false-friends"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-031",
+          "number": 31,
+          "text": "Choose the correct translation: *«The new configuration **prevents** users from installing software.»*",
+          "options": [
+            "La nueva configuración previene a los usuarios antes de instalar software.",
+            "La nueva configuración permite a los usuarios instalar software.",
+            "La nueva configuración impide que los usuarios instalen software.",
+            "La nueva configuración obliga a los usuarios a instalar software."
+          ],
+          "answer": "C",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*To prevent somebody from doing something* = **impedir que alguien haga algo**. Traducción: «La nueva configuración **impide** que los usuarios instalen software».",
+          "option_notes": [
+            "Falso amigo: *prevent* no es «prevenir» en el sentido de avisar (*to warn*).",
+            "«Permitir» es *allow*; es justo lo contrario.",
+            "Correcta: *prevent from* + -ing = impedir que.",
+            "«Obligar» es *force* o *require*."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "false-friends"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-032",
+          "number": 32,
+          "text": "Which word should be used in *«Please ___ your PIN and press OK.»* (= *introduzca*)?",
+          "options": [
+            "enter",
+            "introduce",
+            "record",
+            "execute"
+          ],
+          "answer": "A",
+          "annulled": false,
+          "topic": null,
+          "explanation": "Para teclear datos se usa *enter* (o *type*, *input*): *Please enter your PIN and press OK* → «Introduzca su PIN y pulse Aceptar». *Introduce* significa presentar o implantar.",
+          "option_notes": [
+            "Correcta: *enter* = introducir (datos).",
+            "Falso amigo: *introduce* es presentar o implantar (*introduce a new policy*), no teclear datos.",
+            "*Record* es grabar o registrar.",
+            "*Execute* es ejecutar."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "false-friends"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-033",
+          "number": 33,
+          "text": "*«This form contains **sensitive** data.»* The correct translation is:",
+          "options": [
+            "Este formulario contiene datos sensatos.",
+            "Este formulario contiene datos sensibles.",
+            "Este formulario contiene datos sencillos.",
+            "Este formulario contiene datos sensoriales."
+          ],
+          "answer": "B",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Sensitive* = **sensible** (datos sensibles, *case-sensitive*: distingue mayúsculas y minúsculas). *Sensible* = **sensato**. Traducción: «Este formulario contiene **datos sensibles**».",
+          "option_notes": [
+            "Falso amigo inverso: «sensato» es *sensible*.",
+            "Correcta: *sensitive* = sensible, confidencial.",
+            "«Sencillo» es *simple*.",
+            "«Sensorial» es *sensory*."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "false-friends"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-034",
+          "number": 34,
+          "text": "*«We **realized** that the backup had failed.»* means:",
+          "options": [
+            "Realizamos la copia de seguridad, que había fallado.",
+            "Comprobamos que la copia de seguridad se había completado.",
+            "Reparamos la copia de seguridad que había fallado.",
+            "Nos dimos cuenta de que la copia de seguridad había fallado."
+          ],
+          "answer": "D",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*To realize* = **darse cuenta**; «realizar» = *to carry out*, *to perform*. Traducción: «**Nos dimos cuenta** de que la copia de seguridad había fallado».",
+          "option_notes": [
+            "Falso amigo: «realizar» es *carry out* o *perform*.",
+            "Cambia el sentido: *failed* es «falló».",
+            "«Reparar» es *repair* o *fix*.",
+            "Correcta: *realize* = darse cuenta."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "false-friends"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-035",
+          "number": 35,
+          "text": "In *«The function takes two **arguments**»*, *arguments* are:",
+          "options": [
+            "parámetros de la función",
+            "razonamientos de un debate",
+            "tramas de una historia",
+            "errores de compilación"
+          ],
+          "answer": "A",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Argument* = **parámetro o argumento** de una función. Traducción: «La función recibe **dos parámetros**». En una discusión, *argument* es «discusión» o «razonamiento».",
+          "option_notes": [
+            "Correcta: en programación, *argument* es el valor que recibe una función.",
+            "Es el sentido de *argument* en un debate, no en programación.",
+            "La trama de una historia es *plot*.",
+            "Un error de compilación es un *compilation error*."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "false-friends"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-036",
+          "number": 36,
+          "text": "*«The service will **record** every login attempt.»* means:",
+          "options": [
+            "El servicio recordará cada intento de inicio de sesión.",
+            "El servicio rechazará cada intento de inicio de sesión.",
+            "El servicio registrará cada intento de inicio de sesión.",
+            "El servicio repetirá cada intento de inicio de sesión."
+          ],
+          "answer": "C",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*To record* = **registrar, grabar** (*record* como nombre: registro). Traducción: «El servicio **registrará** cada intento de inicio de sesión».",
+          "option_notes": [
+            "Falso amigo: «recordar» es *remember*.",
+            "«Rechazar» es *reject* o *deny*.",
+            "Correcta: *record* = registrar, grabar.",
+            "«Repetir» es *repeat* o *retry*."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "false-friends"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-037",
+          "number": 37,
+          "text": "The service now handles **1 billion** requests per month. In Spanish, that is:",
+          "options": [
+            "un billón de peticiones al mes",
+            "mil millones de peticiones al mes",
+            "un millón de peticiones al mes",
+            "cien millones de peticiones al mes"
+          ],
+          "answer": "B",
+          "annulled": false,
+          "topic": null,
+          "explanation": "En inglés, ***billion*** = **mil millones** (10⁹) y ***trillion*** = **billón** (10¹²). Es un error frecuente al traducir cifras de tráfico o de almacenamiento.",
+          "option_notes": [
+            "Falso amigo: un billón español (10¹²) es un *trillion*.",
+            "Correcta: *billion* = 10⁹ = mil millones.",
+            "Un millón es *a million*.",
+            "Cien millones es *a hundred million*."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "false-friends"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-038",
+          "number": 38,
+          "text": "*«Make sure the file names are **consistent** across all the folders.»* means:",
+          "options": [
+            "Asegúrese de que los nombres de los ficheros sean consistentes, es decir, sólidos y resistentes.",
+            "Asegúrese de que los nombres de los ficheros sean cortos en todas las carpetas.",
+            "Asegúrese de que los nombres de los ficheros sean coherentes en todas las carpetas.",
+            "Asegúrese de que los nombres de los ficheros sean distintos en todas las carpetas."
+          ],
+          "answer": "C",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Consistent* = **coherente, uniforme, que sigue siempre el mismo criterio**. Traducción: «Asegúrese de que los nombres de los ficheros sigan un **criterio coherente** en todas las carpetas».",
+          "option_notes": [
+            "Falso amigo: «consistente» (sólido) se diría *solid* o *robust*.",
+            "«Corto» es *short*.",
+            "Correcta: *consistent* = coherente, uniforme.",
+            "«Distinto» es *different* o *unique*; es casi lo contrario."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "false-friends"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-039",
+          "number": 39,
+          "text": "*«If the new version causes errors, **roll back** the change.»* *Roll back* means:",
+          "options": [
+            "desplegar progresivamente",
+            "reiniciar el equipo",
+            "documentar el cambio",
+            "revertir el cambio"
+          ],
+          "answer": "D",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Roll back* = **revertir** (sustantivo: *rollback*). Traducción: «Si la nueva versión provoca errores, **revierta** el cambio». No confundir con *roll out* (desplegar).",
+          "option_notes": [
+            "Desplegar de forma progresiva es *roll out*.",
+            "Reiniciar es *restart* o *reboot*.",
+            "Documentar es *document*.",
+            "Correcta: *roll back* deshace un cambio y vuelve al estado previo."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "phrasal-verbs"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-040",
+          "number": 40,
+          "text": "*«The new e-mail client will be **rolled out** to all departments in March.»* means:",
+          "options": [
+            "El nuevo cliente de correo se desplegará en todos los departamentos en marzo.",
+            "El nuevo cliente de correo se retirará de todos los departamentos en marzo.",
+            "El nuevo cliente de correo se revertirá en todos los departamentos en marzo.",
+            "El nuevo cliente de correo se probó en todos los departamentos en marzo."
+          ],
+          "answer": "A",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Roll out* = **desplegar, implantar** (sustantivo: *rollout*). Traducción: «El nuevo cliente de correo **se desplegará** en todos los departamentos en marzo».",
+          "option_notes": [
+            "Correcta: *roll out* = desplegar o implantar (a menudo por fases).",
+            "Retirar es *phase out* o *withdraw*.",
+            "Revertir es *roll back*.",
+            "Probar es *test* y además cambia el tiempo (*will be* es futuro)."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "phrasal-verbs"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-041",
+          "number": 41,
+          "text": "Complete: *«Before you install the update, ___ all your files to the network drive.»*",
+          "options": [
+            "backup",
+            "back off",
+            "back down",
+            "back up"
+          ],
+          "answer": "D",
+          "annulled": false,
+          "topic": null,
+          "explanation": "Verbo frasal ***back up*** = **hacer copia de seguridad**: *Before you install the update, back up all your files to the network drive* → «Antes de instalar la actualización, haga copia de todos sus ficheros en la unidad de red».",
+          "option_notes": [
+            "*Backup* junto es el sustantivo (*a backup*) o el adjetivo (*backup copy*), no el verbo.",
+            "*Back off* es retroceder o echarse atrás.",
+            "*Back down* es ceder en una discusión.",
+            "Correcta: el verbo es *back up* (separado); el sustantivo es *a backup*."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "phrasal-verbs"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-042",
+          "number": 42,
+          "text": "*«The server **ran out of** memory and the service stopped.»* means:",
+          "options": [
+            "El servidor se quedó sin memoria y el servicio se detuvo.",
+            "El servidor liberó memoria y el servicio se detuvo.",
+            "El servidor salió de la memoria y el servicio se detuvo.",
+            "El servidor ejecutó la memoria y el servicio se detuvo."
+          ],
+          "answer": "A",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Run out of* = **quedarse sin, agotar**. Traducción: «El servidor **se quedó sin memoria** y el servicio se detuvo».",
+          "option_notes": [
+            "Correcta: *run out of* = agotar, quedarse sin.",
+            "Liberar es *free up* o *release*.",
+            "Traducción literal sin sentido.",
+            "Confunde *run* (ejecutar) con el verbo frasal *run out of*."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "phrasal-verbs"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-043",
+          "number": 43,
+          "text": "Which phrasal verb means *«apagar de forma ordenada un equipo o un sistema»*?",
+          "options": [
+            "shut up",
+            "set down",
+            "shut down",
+            "break down"
+          ],
+          "answer": "C",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Shut down* = **apagar** un equipo o un sistema (*Shut down the server before replacing the disk* → Apague el servidor antes de cambiar el disco). *Break down* = averiarse.",
+          "option_notes": [
+            "*Shut up* es «callarse» (y es descortés).",
+            "*Set down* es dejar algo o poner por escrito.",
+            "Correcta: *shut down* = apagar (sustantivo: *shutdown*).",
+            "*Break down* es averiarse o desglosar."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "phrasal-verbs"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-044",
+          "number": 44,
+          "text": "*«The request **timed out** after 30 seconds.»* means:",
+          "options": [
+            "La petición se programó para dentro de 30 segundos.",
+            "Se agotó el tiempo de espera de la petición a los 30 segundos.",
+            "La petición tardó 30 segundos en completarse correctamente.",
+            "La petición se pausó durante 30 segundos."
+          ],
+          "answer": "B",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Time out* = **agotar el tiempo de espera**. Traducción: «**Se agotó el tiempo de espera** de la petición a los 30 segundos».",
+          "option_notes": [
+            "Programar es *schedule*.",
+            "Correcta: *time out* = agotar el tiempo de espera (sustantivo: *timeout*).",
+            "*Timed out* indica que **no** se completó.",
+            "Pausar es *pause*."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "phrasal-verbs"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-045",
+          "number": 45,
+          "text": "*«Please **fill in** the attached form and send it back.»* means:",
+          "options": [
+            "Archive el formulario adjunto y reenvíelo.",
+            "Rellene el formulario adjunto y devuélvalo.",
+            "Imprima el formulario adjunto y fírmelo.",
+            "Descargue el formulario adjunto y bórrelo."
+          ],
+          "answer": "B",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Fill in / fill out* = **rellenar**; *send back* = **devolver**. Traducción: «Rellene el formulario adjunto y devuélvalo».",
+          "option_notes": [
+            "Archivar es *file*; reenviar es *forward*.",
+            "Correcta: *fill in* (o *fill out*) = rellenar.",
+            "Imprimir es *print*; firmar es *sign*.",
+            "Descargar es *download*; borrar es *delete*."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "phrasal-verbs"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-046",
+          "number": 46,
+          "text": "Which sentence is grammatically correct?",
+          "options": [
+            "Back up them every night.",
+            "Backup them every night.",
+            "Back every night them up.",
+            "Back them up every night."
+          ],
+          "answer": "D",
+          "annulled": false,
+          "topic": null,
+          "explanation": "Los verbos frasales **separables** admiten *back up the files* y *back the files up*, pero con **pronombre** solo *back **them** up*. Traducción: «Haga copia de ellos cada noche».",
+          "option_notes": [
+            "Con pronombre objeto, la partícula va detrás del pronombre: *back them up*.",
+            "*Backup* junto es el sustantivo, y el pronombre debería ir en medio.",
+            "El complemento de tiempo no puede separar el pronombre del verbo así.",
+            "Correcta: con un pronombre, el verbo frasal separable lo lleva en medio."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "phrasal-verbs"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-047",
+          "number": 47,
+          "text": "*«Our technicians will **look into** the problem and **get back to** you today.»* means:",
+          "options": [
+            "Nuestros técnicos investigarán el problema y le responderán hoy.",
+            "Nuestros técnicos mirarán dentro del equipo y le devolverán el equipo hoy.",
+            "Nuestros técnicos buscarán el problema y se lo enviarán hoy.",
+            "Nuestros técnicos ignorarán el problema y le llamarán mañana."
+          ],
+          "answer": "A",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Look into* = **investigar, estudiar**; *get back to someone* = **responder, volver a contactar**. Traducción: «Nuestros técnicos **investigarán** el problema y **le responderán** hoy».",
+          "option_notes": [
+            "Correcta: *look into* = investigar; *get back to someone* = volver a contactar con alguien.",
+            "Traducción literal: *look into* aquí es investigar y *get back to you* es responderle.",
+            "No conserva el sentido de ninguno de los dos verbos frasales.",
+            "Cambia el sentido y el momento."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "phrasal-verbs"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-048",
+          "number": 48,
+          "text": "*«Windows 10 is being **phased out** across the organization.»* means:",
+          "options": [
+            "Windows 10 se está implantando progresivamente en toda la organización.",
+            "Windows 10 se está actualizando en toda la organización.",
+            "Windows 10 se está retirando progresivamente en toda la organización.",
+            "Windows 10 se ha bloqueado en toda la organización."
+          ],
+          "answer": "C",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Phase out* = **retirar de forma progresiva**; *phase in* = implantar de forma progresiva. Traducción: «Windows 10 **se está retirando progresivamente** en toda la organización».",
+          "option_notes": [
+            "Implantar por fases es *phase in* o *roll out*.",
+            "Actualizar es *update* o *upgrade*.",
+            "Correcta: *phase out* = retirar por fases.",
+            "Bloquear es *block*, y cambia el tiempo verbal."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "phrasal-verbs"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-049",
+          "number": 49,
+          "text": "*«The faulty update **brought down** the airline check-in system for two hours.»* means:",
+          "options": [
+            "La actualización defectuosa ralentizó un poco el sistema de facturación durante dos horas.",
+            "La actualización defectuosa trajo el sistema de facturación de vuelta durante dos horas.",
+            "La actualización defectuosa dejó fuera de servicio el sistema de facturación durante dos horas.",
+            "La actualización defectuosa redujo el precio del sistema de facturación."
+          ],
+          "answer": "C",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Bring down* = **tirar, dejar fuera de servicio** un sistema; *go down* = **caerse**. *Faulty* = defectuoso; *check-in* = facturación. Traducción: «La actualización defectuosa **tiró** el sistema de facturación durante dos horas».",
+          "option_notes": [
+            "Ralentizar es *slow down*; *bring down* implica la caída del servicio.",
+            "Traer de vuelta es *bring back*.",
+            "Correcta: *bring down* = tirar, hacer caer (un sistema).",
+            "Interpreta *bring down* como «bajar un precio», que no encaja con el contexto."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "phrasal-verbs"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-050",
+          "number": 50,
+          "text": "Complete the e-mail: *«I am writing to ___ on ticket #4512, which is still open.»* (= *hacer el seguimiento*)",
+          "options": [
+            "follow up",
+            "follow down",
+            "look up",
+            "carry on"
+          ],
+          "answer": "A",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Follow up (on)* = **hacer el seguimiento**; sustantivo *follow-up*. Traducción: «Le escribo para **hacer el seguimiento** de la incidencia n.º 4512, que sigue abierta».",
+          "option_notes": [
+            "Correcta: *follow up on something* = hacer el seguimiento de algo.",
+            "No existe con ese sentido.",
+            "*Look up* es buscar o consultar un dato.",
+            "*Carry on* es continuar haciendo algo."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "phrasal-verbs"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-051",
+          "number": 51,
+          "text": "Complete: *«Log files ___ every night and kept for 30 days.»*",
+          "options": [
+            "is rotated",
+            "are rotate",
+            "are rotating",
+            "are rotated"
+          ],
+          "answer": "D",
+          "annulled": false,
+          "topic": null,
+          "explanation": "Pasiva de presente: *are* + participio *rotated*, coordinada con *kept* (*are rotated… and [are] kept*). Traducción: «Los ficheros de registro **se rotan** cada noche y se conservan 30 días». En español, mejor la pasiva refleja.",
+          "option_notes": [
+            "Falla la concordancia: el sujeto *log files* es plural y pide *are*.",
+            "Tras *are* va el participio (*rotated*), no el infinitivo.",
+            "Presente continuo activo: no casa con *and kept*, que exige la misma pasiva (*are rotated… and kept*).",
+            "Correcta: pasiva de presente (*be* + participio) para una acción habitual."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "gramatica",
+            "pasiva"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-052",
+          "number": 52,
+          "text": "*«The vulnerability **has been fixed** in version 4.2.1.»* means:",
+          "options": [
+            "La vulnerabilidad se corregirá en la versión 4.2.1.",
+            "La vulnerabilidad se ha corregido en la versión 4.2.1.",
+            "La vulnerabilidad se está corrigiendo en la versión 4.2.1.",
+            "La vulnerabilidad debería corregirse en la versión 4.2.1."
+          ],
+          "answer": "B",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Has been* + participio = presente perfecto **pasivo**: la acción ya está hecha. Traducción: «La vulnerabilidad **se ha corregido** en la versión 4.2.1». Es la fórmula típica de las notas de versión.",
+          "option_notes": [
+            "Eso sería futuro: *will be fixed*.",
+            "Correcta: presente perfecto pasivo, acción ya terminada.",
+            "Eso sería presente continuo: *is being fixed*.",
+            "Eso sería un modal: *should be fixed*."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "gramatica",
+            "pasiva",
+            "tiempos-verbales"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-053",
+          "number": 53,
+          "text": "Which sentence is the **passive** form of *«The administrator changed the password»*?",
+          "options": [
+            "The password was changed by the administrator.",
+            "The password has changed the administrator.",
+            "The password was changing by the administrator.",
+            "The administrator was changed the password."
+          ],
+          "answer": "A",
+          "annulled": false,
+          "topic": null,
+          "explanation": "Pasiva: el objeto de la activa (*the password*) pasa a sujeto, el verbo va con *be* en el mismo tiempo (*was*) + participio (*changed*) y el agente con *by*. Traducción: «El administrador cambió la contraseña».",
+          "option_notes": [
+            "Correcta: pasado simple pasivo (*was* + participio) con agente introducido por *by*.",
+            "Invierte sujeto y objeto en activa: el sentido cambia por completo.",
+            "*Was changing* es pasado continuo activo, no pasiva.",
+            "Estructura incorrecta: el sujeto de la pasiva debe ser *the password*."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "gramatica",
+            "pasiva"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-054",
+          "number": 54,
+          "text": "*«Your request **is being processed**.»* The best translation is:",
+          "options": [
+            "Su solicitud ha sido tramitada.",
+            "Su solicitud será tramitada.",
+            "Su solicitud se está tramitando.",
+            "Su solicitud se tramita siempre."
+          ],
+          "answer": "C",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Is being* + participio = presente **continuo pasivo**: la acción se está produciendo ahora. Traducción: «Su solicitud **se está tramitando**».",
+          "option_notes": [
+            "Eso es *has been processed*.",
+            "Eso es *will be processed*.",
+            "Correcta: presente continuo pasivo, acción en curso.",
+            "Eso es presente simple (*is processed*) con idea de hábito."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "gramatica",
+            "pasiva"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-055",
+          "number": 55,
+          "text": "Complete the policy: *«Passwords must ___ at least every 90 days.»*",
+          "options": [
+            "changed",
+            "to be changed",
+            "been changed",
+            "be changed"
+          ],
+          "answer": "D",
+          "annulled": false,
+          "topic": null,
+          "explanation": "Pasiva con modal: *must* + ***be*** + participio. Traducción: «Las contraseñas **deben cambiarse** al menos cada 90 días».",
+          "option_notes": [
+            "Tras un modal va el infinitivo sin *to*; aquí, el de la pasiva: *be changed*.",
+            "Tras *must* no se pone *to*.",
+            "*Must been* no es una forma correcta; sería *must have been* (deducción sobre el pasado).",
+            "Correcta: modal + *be* + participio (pasiva con modal)."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "gramatica",
+            "pasiva",
+            "modales"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-056",
+          "number": 56,
+          "text": "According to RFC 2119, the key word **SHOULD** means that:",
+          "options": [
+            "the item is an absolute requirement of the specification",
+            "it is recommended, but there may be valid reasons not to follow it",
+            "the item is truly optional and can be freely ignored",
+            "the item is absolutely prohibited by the specification"
+          ],
+          "answer": "B",
+          "annulled": false,
+          "topic": null,
+          "explanation": "En la **RFC 2119**, *SHOULD* (= *RECOMMENDED*) significa que **puede haber razones válidas** para no seguirlo, siempre que se entiendan y sopesen sus consecuencias. Se traduce por **debería** o **se recomienda**.",
+          "option_notes": [
+            "Eso es MUST, SHALL o REQUIRED.",
+            "Correcta: SHOULD es una recomendación fuerte, no una obligación absoluta.",
+            "Eso es MAY u OPTIONAL.",
+            "Eso es MUST NOT o SHALL NOT."
+          ],
+          "references": [
+            "RFC 2119 y RFC 8174 (palabras clave de requisitos)"
+          ],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "gramatica",
+            "modales",
+            "rfc"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-057",
+          "number": 57,
+          "text": "*«Implementations **MUST NOT** send the password in clear text.»* means:",
+          "options": [
+            "Las implementaciones no tienen por qué enviar la contraseña en claro.",
+            "Las implementaciones no deben enviar la contraseña en claro (está prohibido).",
+            "Las implementaciones no deberían enviar la contraseña en claro.",
+            "Las implementaciones pueden no enviar la contraseña en claro."
+          ],
+          "answer": "B",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*MUST NOT* (= *SHALL NOT*) es una **prohibición absoluta**. No hay que confundirlo con *need not* / *don't have to* («no hace falta»). *In clear text* = **en claro**, sin cifrar.",
+          "option_notes": [
+            "Eso es *need not* o *don't have to*: no es obligatorio, pero no está prohibido.",
+            "Correcta: MUST NOT es una prohibición absoluta.",
+            "Eso es *SHOULD NOT*: desaconsejado, no prohibido.",
+            "Eso sería *MAY*, opcional."
+          ],
+          "references": [
+            "RFC 2119 y RFC 8174 (palabras clave de requisitos)"
+          ],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "gramatica",
+            "modales",
+            "rfc"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-058",
+          "number": 58,
+          "text": "*«You **don't have to** restart the computer after this update.»* means:",
+          "options": [
+            "No debe reiniciar el ordenador tras esta actualización.",
+            "No puede reiniciar el ordenador tras esta actualización.",
+            "Debería reiniciar el ordenador tras esta actualización.",
+            "No es necesario reiniciar el ordenador tras esta actualización."
+          ],
+          "answer": "D",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Don't have to* = **no hace falta, no es obligatorio**; *must not* = **está prohibido**. Traducción: «**No es necesario** reiniciar el ordenador tras esta actualización».",
+          "option_notes": [
+            "Eso sería una prohibición: *must not*.",
+            "Eso sería *cannot*: imposibilidad.",
+            "Es lo contrario: *should restart*.",
+            "Correcta: *don't have to* = ausencia de obligación."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "gramatica",
+            "modales"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-059",
+          "number": 59,
+          "text": "In a specification, which key word marks an item that is **truly optional**?",
+          "options": [
+            "MAY",
+            "SHALL",
+            "SHOULD",
+            "REQUIRED"
+          ],
+          "answer": "A",
+          "annulled": false,
+          "topic": null,
+          "explanation": "Según la **RFC 2119**: *MUST* / *SHALL* / *REQUIRED* = obligatorio; *SHOULD* / *RECOMMENDED* = recomendado; ***MAY*** / ***OPTIONAL*** = **opcional**.",
+          "option_notes": [
+            "Correcta: MAY (= OPTIONAL) indica algo realmente opcional.",
+            "SHALL es un requisito absoluto, como MUST.",
+            "SHOULD es una recomendación fuerte.",
+            "REQUIRED es un requisito absoluto."
+          ],
+          "references": [
+            "RFC 2119 y RFC 8174 (palabras clave de requisitos)"
+          ],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "gramatica",
+            "modales",
+            "rfc"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-060",
+          "number": 60,
+          "text": "*«Deleting this folder **might** cause some applications to stop working.»* means:",
+          "options": [
+            "Borrar esta carpeta hará que algunas aplicaciones dejen de funcionar.",
+            "Borrar esta carpeta debe hacer que algunas aplicaciones dejen de funcionar.",
+            "Borrar esta carpeta podría hacer que algunas aplicaciones dejaran de funcionar.",
+            "Borrar esta carpeta hizo que algunas aplicaciones dejaran de funcionar."
+          ],
+          "answer": "C",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Might* (y *may*, *could*) expresa **posibilidad**. Traducción: «Borrar esta carpeta **podría** hacer que algunas aplicaciones dejaran de funcionar». *Deleting* es un gerundio que actúa como sujeto.",
+          "option_notes": [
+            "Eso es *will*: certeza.",
+            "Eso es *must*: obligación o deducción segura.",
+            "Correcta: *might* expresa una posibilidad.",
+            "Eso es pasado: *caused*."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "gramatica",
+            "modales"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-061",
+          "number": 61,
+          "text": "*«Do not reboot the server **unless** the vendor tells you to.»* means:",
+          "options": [
+            "No reinicie el servidor aunque el fabricante se lo indique.",
+            "Reinicie el servidor cuando el fabricante no se lo indique.",
+            "No reinicie el servidor a menos que el fabricante se lo indique.",
+            "No reinicie el servidor porque el fabricante se lo indica."
+          ],
+          "answer": "C",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Unless* = **a menos que, salvo que** (equivale a *if… not*). Traducción: «No reinicie el servidor **a menos que** el fabricante se lo indique».",
+          "option_notes": [
+            "«Aunque» es *even if* o *although*.",
+            "Invierte la instrucción.",
+            "Correcta: *unless* = a menos que, salvo que.",
+            "«Porque» es *because*."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "gramatica",
+            "condicionales"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-062",
+          "number": 62,
+          "text": "Complete the manual: *«If the LED ___ red, the disk has failed.»*",
+          "options": [
+            "turns",
+            "will turn",
+            "turned",
+            "would turn"
+          ],
+          "answer": "A",
+          "annulled": false,
+          "topic": null,
+          "explanation": "**Condicional cero**: *If* + presente, presente (o presente perfecto). Traducción: «Si el LED **se pone** rojo, el disco ha fallado». En la oración con *if* no se usa *will*.",
+          "option_notes": [
+            "Correcta: condicional cero (*if* + presente, presente) para un comportamiento fijo del sistema.",
+            "En la oración con *if* no se usa *will* para hablar de condiciones.",
+            "El pasado daría un condicional de segundo tipo, que no encaja con *has failed*.",
+            "*Would* no va en la oración condicional con *if* en este tipo de frases."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "gramatica",
+            "condicionales"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-063",
+          "number": 63,
+          "text": "*«Keep a copy of the configuration **in case** the upgrade fails.»* means:",
+          "options": [
+            "Guarde una copia de la configuración si falla la actualización.",
+            "Guarde una copia de la configuración en la caja de la actualización.",
+            "Guarde una copia de la configuración aunque falle la actualización.",
+            "Guarde una copia de la configuración por si falla la actualización."
+          ],
+          "answer": "D",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*In case* = **por si (acaso)**: la acción se hace como **precaución**. Con *if* la copia se haría solo **después** de que fallara. Traducción: «Guarde una copia de la configuración **por si** falla la actualización».",
+          "option_notes": [
+            "*In case* no es «si»: la copia se guarda antes, como precaución.",
+            "Traducción literal de *case* como «caja» o «funda».",
+            "«Aunque» es *even if*.",
+            "Correcta: *in case* = por si (acaso)."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "gramatica",
+            "condicionales"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-064",
+          "number": 64,
+          "text": "*«If we **had tested** the patch, we **would have found** the bug.»* means:",
+          "options": [
+            "Si probamos el parche, encontraremos el fallo.",
+            "Si hubiéramos probado el parche, habríamos encontrado el fallo.",
+            "Si probáramos el parche, encontraríamos el fallo.",
+            "Como probamos el parche, encontramos el fallo."
+          ],
+          "answer": "B",
+          "annulled": false,
+          "topic": null,
+          "explanation": "**Tercer condicional**: *If* + pasado perfecto, *would have* + participio: algo que **no ocurrió** en el pasado. Traducción: «Si **hubiéramos probado** el parche, **habríamos encontrado** el fallo».",
+          "option_notes": [
+            "Eso es primer condicional: *If we test…, we will find…*.",
+            "Correcta: tercer condicional, pasado irreal.",
+            "Eso es segundo condicional: *If we tested…, we would find…*.",
+            "Eso es una oración causal en pasado real; el original dice que no se probó."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "gramatica",
+            "condicionales"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-065",
+          "number": 65,
+          "text": "*«Save your work; **otherwise**, it will be lost when the system restarts.»* *Otherwise* means:",
+          "options": [
+            "por lo tanto",
+            "además",
+            "de lo contrario",
+            "mientras tanto"
+          ],
+          "answer": "C",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Otherwise* = **de lo contrario, si no**. Traducción: «Guarde su trabajo; **de lo contrario**, se perderá cuando el sistema se reinicie».",
+          "option_notes": [
+            "«Por lo tanto» es *therefore*.",
+            "«Además» es *moreover* o *in addition*.",
+            "Correcta: *otherwise* = si no, de lo contrario.",
+            "«Mientras tanto» es *meanwhile*."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "gramatica",
+            "conectores"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-066",
+          "number": 66,
+          "text": "*«**Should you need** further assistance, please call extension 4000.»* means:",
+          "options": [
+            "Debería necesitar más ayuda y llamar a la extensión 4000.",
+            "Si necesita más ayuda, llame a la extensión 4000.",
+            "Necesitará más ayuda, así que llame a la extensión 4000.",
+            "Si ha necesitado más ayuda, ha llamado a la extensión 4000."
+          ],
+          "answer": "B",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Should you need…* = *If you need…*: **inversión condicional formal**, muy usada en correos y avisos. Traducción: «**Si necesita** más ayuda, llame a la extensión 4000».",
+          "option_notes": [
+            "Aquí *should* no expresa recomendación: es una condición con inversión.",
+            "Correcta: *Should you need* es una inversión formal de *If you need*.",
+            "No hay futuro ni consecuencia: es una condición.",
+            "Cambia el tiempo verbal y la instrucción."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "gramatica",
+            "condicionales"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-067",
+          "number": 67,
+          "text": "Which instruction is written correctly for a procedure?",
+          "options": [
+            "Do not disconnect the device during the update.",
+            "Not disconnect the device during the update.",
+            "You don't to disconnect the device during the update.",
+            "Disconnect not the device during the update."
+          ],
+          "answer": "A",
+          "annulled": false,
+          "topic": null,
+          "explanation": "Los procedimientos usan el **imperativo**: infinitivo sin *to* y sin sujeto; en negativo, ***do not*** / ***don't*** + infinitivo. Traducción: «**No desconecte** el dispositivo durante la actualización».",
+          "option_notes": [
+            "Correcta: imperativo negativo = *do not* + infinitivo sin *to*.",
+            "Falta el auxiliar *do*.",
+            "*Don't* va seguido del infinitivo sin *to*, y el imperativo no lleva sujeto.",
+            "La negación no se coloca detrás del verbo en inglés actual."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "gramatica",
+            "imperativos"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-068",
+          "number": 68,
+          "text": "*«**Make sure** that the firmware version is 2.4 **or later**.»* means:",
+          "options": [
+            "Compruebe más tarde que la versión del firmware es la 2.4.",
+            "Asegúrese de que la versión del firmware es anterior a la 2.4.",
+            "Haga que la versión del firmware sea exactamente la 2.4.",
+            "Asegúrese de que la versión del firmware es la 2.4 o posterior."
+          ],
+          "answer": "D",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Make sure (that)* / *ensure (that)* = **asegúrese de que**. *2.4 or later* = **la 2.4 o posterior**; *or earlier* = o anterior.",
+          "option_notes": [
+            "*Or later* no es «más tarde»: se refiere a versiones posteriores.",
+            "«Anterior» es *earlier*; es lo contrario.",
+            "*Or later* admite también las versiones posteriores.",
+            "Correcta: *make sure* = asegúrese; *or later* = o posterior."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "gramatica",
+            "imperativos",
+            "comparativos"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-069",
+          "number": 69,
+          "text": "Complete: *«The new SSDs are ___ than the old hard drives.»*",
+          "options": [
+            "more faster",
+            "the fastest",
+            "as fast",
+            "much faster"
+          ],
+          "answer": "D",
+          "annulled": false,
+          "topic": null,
+          "explanation": "Adjetivos cortos: ***-er** than* (*faster than*); largos: ***more** … than* (*more reliable than*). Se refuerzan con *much*, *far* o *a lot*. Traducción: «Los nuevos SSD son **mucho más rápidos** que los antiguos discos duros».",
+          "option_notes": [
+            "Doble comparativo: *fast* forma *faster*, sin *more*.",
+            "Es superlativo y no lleva *than*.",
+            "La comparación de igualdad necesita *as… as*, no *than*.",
+            "Correcta: comparativo de un adjetivo corto (*-er*) reforzado con *much*."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "gramatica",
+            "comparativos"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-070",
+          "number": 70,
+          "text": "Choose the correct option: *«After the upgrade, there were ___ errors in the log.»*",
+          "options": [
+            "less",
+            "fewer",
+            "little",
+            "lesser"
+          ],
+          "answer": "B",
+          "annulled": false,
+          "topic": null,
+          "explanation": "***Fewer*** + contable plural (*fewer errors*, *fewer users*); ***less*** + incontable (*less memory*, *less bandwidth*). Traducción: «Tras la actualización hubo **menos** errores en el registro».",
+          "option_notes": [
+            "*Less* se usa con incontables (*less memory*, *less time*); en el inglés cuidado de un examen, con *errors* va *fewer*.",
+            "Correcta: *fewer* con sustantivos contables en plural (*errors*).",
+            "*Little* es «poco» con incontables, y no compara.",
+            "*Lesser* es un adjetivo formal (*a lesser extent*), no cuantifica plurales."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "gramatica",
+            "comparativos"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-071",
+          "number": 71,
+          "text": "*«The link supports speeds of **up to** 10 Gbps.»* means that 10 Gbps is:",
+          "options": [
+            "the minimum speed",
+            "the average speed",
+            "the maximum speed",
+            "the speed that is always guaranteed"
+          ],
+          "answer": "C",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Up to* = **hasta, como máximo**; *at least* = **como mínimo**. Traducción: «El enlace admite velocidades **de hasta** 10 Gbps».",
+          "option_notes": [
+            "El mínimo se expresaría con *at least*.",
+            "La media es *average*.",
+            "Correcta: *up to* = hasta (como máximo).",
+            "*Up to* no garantiza esa velocidad, solo fija el tope."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "gramatica",
+            "comparativos"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-072",
+          "number": 72,
+          "text": "How should *«database connection pool size»* be translated?",
+          "options": [
+            "tamaño del grupo de conexiones de la base de datos",
+            "base de datos del tamaño del grupo de conexiones",
+            "conexión de la base de datos del tamaño del grupo",
+            "grupo del tamaño de la conexión de la base de datos"
+          ],
+          "answer": "A",
+          "annulled": false,
+          "topic": null,
+          "explanation": "En los **sustantivos en cadena** (*noun stacks*) el **núcleo es el último** y los demás lo modifican: se traducen **de derecha a izquierda**. *Database connection pool size* → **tamaño** del grupo (*pool*) de conexiones de la base de datos.",
+          "option_notes": [
+            "Correcta: los sustantivos en cadena se traducen de derecha a izquierda.",
+            "Traduce de izquierda a derecha y cambia el núcleo del sintagma.",
+            "Orden incorrecto: el núcleo es *size* (la última palabra).",
+            "Orden incorrecto: el núcleo es *size*, no *pool*."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "gramatica",
+            "sustantivos-en-cadena"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-073",
+          "number": 73,
+          "text": "Complete: *«The service has been down ___ 06:00 this morning.»*",
+          "options": [
+            "for",
+            "since",
+            "during",
+            "ago"
+          ],
+          "answer": "B",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Since* + **punto de inicio** (*since 06:00*, *since Monday*); *for* + **duración** (*for three hours*). Traducción: «El servicio está caído **desde** las 06:00 de esta mañana».",
+          "option_notes": [
+            "*For* va con un periodo (*for three hours*), no con una hora concreta.",
+            "Correcta: *since* + un punto en el tiempo con el presente perfecto.",
+            "*During* indica dentro de un periodo, no el punto de inicio.",
+            "*Ago* va detrás de un periodo con el pasado simple (*three hours ago*)."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "gramatica",
+            "tiempos-verbales"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-074",
+          "number": 74,
+          "text": "*«This printer **used to** work with the old driver.»* means:",
+          "options": [
+            "Esta impresora antes funcionaba con el controlador antiguo.",
+            "Esta impresora está acostumbrada a funcionar con el controlador antiguo.",
+            "Esta impresora se usó para probar el controlador antiguo.",
+            "Esta impresora funcionará con el controlador antiguo."
+          ],
+          "answer": "A",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Used to* + infinitivo = **solía, antes** (ya no). *Be used to* + -ing = **estar acostumbrado a**. Traducción: «Esta impresora **antes funcionaba** con el controlador antiguo».",
+          "option_notes": [
+            "Correcta: *used to* + infinitivo = hábito o estado pasado que ya no se da.",
+            "«Estar acostumbrado» es *be used to* + -ing.",
+            "Interpreta *used* como «usado», sin ver la estructura *used to*.",
+            "Es futuro: *will work*."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "gramatica",
+            "tiempos-verbales"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p1-075",
+          "number": 75,
+          "text": "*«**Running** the script as root is not recommended.»* The best translation is:",
+          "options": [
+            "Ejecutando el script como root no se recomienda.",
+            "El script que se ejecuta como root no está recomendado.",
+            "No se recomienda ejecutar el script como root.",
+            "Se recomienda no correr el script como root."
+          ],
+          "answer": "C",
+          "annulled": false,
+          "topic": null,
+          "explanation": "El **gerundio** puede ser sujeto en inglés (*Running the script…*); en español se traduce por un **infinitivo**: «**No se recomienda ejecutar** el *script* como *root*».",
+          "option_notes": [
+            "Calco del gerundio inglés; en español el sujeto debe ser un infinitivo.",
+            "Cambia el sujeto: lo no recomendado es la acción, no el script.",
+            "Correcta: el gerundio sujeto se traduce por un infinitivo.",
+            "*Not recommended* es «no se recomienda», y *run* es «ejecutar», no «correr»."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "gramatica",
+            "gerundio"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        }
+      ],
+      "reserve": []
+    },
+    {
+      "id": "p2-s1",
+      "part": 2,
+      "kind": "case",
+      "title": "Texto 1 · Manual: actualización del firmware de un NAS (no oficial)",
+      "block": null,
+      "statement": "*Texto de elaboración propia, no oficial, al estilo de la prueba de inglés técnico de Aena (traducción y comprensión de un texto técnico). El producto es ficticio.*\n\n**Lea este extracto del manual de un servidor de almacenamiento en red (NAS) y conteste a las preguntas.**\n\n> **Updating the firmware**\n>\n> Firmware updates improve performance and fix known security issues. They are released every three months and can be downloaded from the support portal.\n>\n> Before you start, back up all critical data to an external drive. Although the update does not normally affect stored files, data loss cannot be completely ruled out if the process is interrupted.\n>\n> 1. Log in to the web interface with an administrator account.\n> 2. Go to **Settings > System > Firmware** and click **Upload**.\n> 3. Select the file you downloaded and wait until the checksum is verified.\n> 4. Click **Install**. The device will restart automatically once the installation has finished.\n>\n> Do not turn off the device or unplug the power cable while the update is in progress. If the status LED keeps flashing orange for more than 20 minutes, contact technical support. The previous firmware version can be restored from the same menu if the device does not work properly after the update.",
+      "media": [],
+      "questions": [
+        {
+          "id": "opotai-ingles-tecnico-p2-s1-001",
+          "number": 1,
+          "text": "What is the best Spanish translation of *«They are released every three months and can be downloaded from the support portal»*?",
+          "options": [
+            "Se liberaron hace tres meses y se descargan desde el portal de soporte.",
+            "Se publicarán dentro de tres meses y deberán descargarse del portal de soporte.",
+            "Se publican cada tres meses y solo se pueden instalar desde el portal de soporte.",
+            "Se publican cada tres meses y se pueden descargar del portal de soporte."
+          ],
+          "answer": "D",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Release* = **publicar** una versión; *every three months* = **cada tres meses**; *can be downloaded* = **se pueden descargar**. Traducción: «Se publican cada tres meses y se pueden descargar del portal de soporte».",
+          "option_notes": [
+            "Cambia el tiempo (pasado) y el sentido de *every three months* (cada tres meses).",
+            "*Are released* no es futuro y *can* no expresa obligación.",
+            "*Downloaded* es «descargar», no «instalar», y el original no dice «solo».",
+            "Correcta: *are released* (pasiva de presente) = se publican; *can be downloaded* = se pueden descargar."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "comprension-lectora",
+            "manual",
+            "traduccion"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p2-s1-002",
+          "number": 2,
+          "text": "According to the text, why should you back up critical data before the update?",
+          "options": [
+            "Because the update always deletes the stored files.",
+            "Because the support portal requires a backup before downloading the file.",
+            "Because data could be lost if the update process is interrupted.",
+            "Because the device will be reset to factory settings."
+          ],
+          "answer": "C",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Although the update does not normally affect stored files, data loss cannot be completely ruled out if the process is interrupted* → «Aunque la actualización normalmente no afecta a los ficheros almacenados, **no se puede descartar por completo** la pérdida de datos si se interrumpe el proceso». *To rule out* = descartar.",
+          "option_notes": [
+            "El texto dice lo contrario: *does not normally affect stored files*.",
+            "El texto no menciona ese requisito del portal.",
+            "Correcta: el texto dice que la pérdida de datos *cannot be completely ruled out* si el proceso se interrumpe.",
+            "El texto no habla de restaurar los valores de fábrica."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "comprension-lectora",
+            "manual",
+            "comprension"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p2-s1-003",
+          "number": 3,
+          "text": "In step 3, *«wait until the checksum is verified»* means:",
+          "options": [
+            "espere hasta que se compruebe la suma de verificación",
+            "espere mientras usted verifica la suma de comprobación",
+            "espere a que se descargue el fichero",
+            "espere hasta que se cree la contraseña"
+          ],
+          "answer": "A",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Checksum* = **suma de verificación** (valor que permite comprobar que el fichero no está corrupto ni alterado). *Wait until* = **espere hasta que**. Traducción: «Seleccione el fichero que ha descargado y **espere hasta que se compruebe la suma de verificación**».",
+          "option_notes": [
+            "Correcta: *checksum* = suma de verificación; *is verified* = se comprueba (pasiva).",
+            "El sujeto de la verificación no es el usuario: es una pasiva (lo hace el equipo).",
+            "*Checksum* no es el fichero ni la descarga.",
+            "*Checksum* no es una contraseña (*password*)."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "comprension-lectora",
+            "manual",
+            "traduccion"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p2-s1-004",
+          "number": 4,
+          "text": "What happens when the installation has finished?",
+          "options": [
+            "The user must restart the device manually.",
+            "The device restarts by itself.",
+            "The device turns off and the user must unplug the power cable.",
+            "The status LED flashes orange for 20 minutes."
+          ],
+          "answer": "B",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*The device will restart automatically once the installation has finished* → «El equipo **se reiniciará automáticamente** en cuanto termine la instalación». *Once* = en cuanto, una vez que.",
+          "option_notes": [
+            "El texto dice *automatically*: no hace falta reiniciarlo a mano.",
+            "Correcta: *The device will restart automatically once the installation has finished*.",
+            "Desenchufar el cable está prohibido durante la actualización y no se pide después.",
+            "El LED naranja durante más de 20 minutos es la señal de un problema, no lo normal."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "comprension-lectora",
+            "manual",
+            "comprension"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p2-s1-005",
+          "number": 5,
+          "text": "According to the last paragraph, which statement is **true**?",
+          "options": [
+            "You can unplug the power cable if the update takes more than 20 minutes.",
+            "If the LED flashes orange for a few seconds, you must contact technical support.",
+            "The previous firmware version can only be restored by technical support.",
+            "If the device does not work properly after the update, the previous firmware can be restored."
+          ],
+          "answer": "D",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*The previous firmware version can be restored from the same menu if the device does not work properly after the update* → «La versión anterior del firmware **se puede restaurar** desde el mismo menú si el equipo no funciona bien tras la actualización». *Keeps flashing* = sigue parpadeando.",
+          "option_notes": [
+            "El texto prohíbe desenchufarlo durante la actualización; si tarda más de 20 minutos, hay que llamar a soporte.",
+            "Solo hay que llamar si sigue parpadeando **más de 20 minutos**.",
+            "Se puede restaurar desde el mismo menú; el texto no dice que solo lo haga soporte.",
+            "Correcta: *The previous firmware version can be restored from the same menu…*."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "comprension-lectora",
+            "manual",
+            "comprension"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        }
+      ],
+      "reserve": []
+    },
+    {
+      "id": "p2-s2",
+      "part": 2,
+      "kind": "case",
+      "title": "Texto 2 · Aviso de seguridad: campaña de phishing (no oficial)",
+      "block": null,
+      "statement": "*Texto de elaboración propia, no oficial. La organización y los datos son ficticios.*\n\n**Lea este aviso de seguridad enviado al personal de un aeropuerto y conteste a las preguntas.**\n\n> **SECURITY ALERT: phishing campaign targeting airport staff**\n>\n> Over the last 48 hours, several employees have received e-mails that appear to come from the IT Service Desk. The messages claim that the recipient's mailbox is almost full and ask them to click a link to \"verify their account\". The link leads to a fake login page designed to steal corporate credentials.\n>\n> The IT Service Desk will never ask you to provide your password by e-mail or through a link. If you receive one of these messages, do not click the link and do not reply. Report it immediately using the **Report phishing** button in your mail client and then delete it.\n>\n> If you have already entered your password on the fake page, change it at once from a trusted device and call the Service Desk on extension 4000, even outside office hours. Multi-factor authentication has prevented any unauthorized access so far, but attackers may try other techniques in the coming days.",
+      "media": [],
+      "questions": [
+        {
+          "id": "opotai-ingles-tecnico-p2-s2-001",
+          "number": 1,
+          "text": "What is the best translation of *«e-mails that appear to come from the IT Service Desk»*?",
+          "options": [
+            "correos que aparecen en el centro de soporte informático",
+            "correos que proceden realmente del centro de soporte informático",
+            "correos que se envían al centro de soporte informático",
+            "correos que parecen proceder del centro de soporte informático"
+          ],
+          "answer": "D",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Appear to* + infinitivo = **parecer**. Traducción: «correos que **parecen proceder** del centro de soporte informático». El matiz es clave: los correos son una suplantación.",
+          "option_notes": [
+            "Traduce *appear* como «aparecer» y pierde el sentido de *appear to come from*.",
+            "Es lo contrario: los correos son falsos y solo **parecen** proceder de soporte.",
+            "Cambia la dirección: *come from* es «venir de», no «ir a».",
+            "Correcta: *appear to* = parecer; *come from* = proceder de."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "comprension-lectora",
+            "seguridad",
+            "traduccion"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p2-s2-002",
+          "number": 2,
+          "text": "What is the purpose of the fake login page?",
+          "options": [
+            "To free up space in the employees' mailboxes.",
+            "To verify the employees' accounts for the IT Service Desk.",
+            "To steal employees' corporate credentials.",
+            "To install multi-factor authentication on the employees' devices."
+          ],
+          "answer": "C",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*The link leads to a fake login page designed to steal corporate credentials* → «El enlace lleva a una **página de inicio de sesión falsa** diseñada para **robar las credenciales** corporativas».",
+          "option_notes": [
+            "Es el pretexto del correo, no el objetivo real de la página.",
+            "Es lo que dice el mensaje fraudulento, no su propósito real.",
+            "Correcta: *a fake login page designed to steal corporate credentials*.",
+            "El texto no dice eso; la autenticación multifactor es la defensa que ha funcionado."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "comprension-lectora",
+            "seguridad",
+            "comprension"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p2-s2-003",
+          "number": 3,
+          "text": "According to the alert, what should you do if you receive one of these messages?",
+          "options": [
+            "Report it with the «Report phishing» button, then delete it.",
+            "Reply to the sender and ask for more information.",
+            "Click the link to check whether the page is fake.",
+            "Delete it and then report it by phone to the Service Desk."
+          ],
+          "answer": "A",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Do not click the link and do not reply. Report it immediately using the Report phishing button in your mail client and then delete it* → «No pulse el enlace ni responda. **Notifíquelo** de inmediato con el botón *Report phishing* y **después** bórrelo». Ojo: *report* = notificar.",
+          "option_notes": [
+            "Correcta: es lo que indica el segundo párrafo (sin pulsar el enlace ni responder).",
+            "El texto dice *do not reply*.",
+            "El texto dice *do not click the link*.",
+            "El orden y el canal son otros: primero se notifica con el botón del cliente de correo y después se borra."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "comprension-lectora",
+            "seguridad",
+            "comprension"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p2-s2-004",
+          "number": 4,
+          "text": "*«change it **at once** from a **trusted device**»* means:",
+          "options": [
+            "cámbiela una vez desde un dispositivo verificado por soporte",
+            "cámbiela inmediatamente desde un dispositivo de confianza",
+            "cámbiela de una vez por todas en el dispositivo afectado",
+            "cámbiela a la vez en todos los dispositivos"
+          ],
+          "answer": "B",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*At once* = **inmediatamente** (también puede ser «a la vez», pero aquí el contexto pide urgencia). *Trusted device* = **dispositivo de confianza**.",
+          "option_notes": [
+            "*At once* no es «una vez» (*once*), sino «de inmediato».",
+            "Correcta: *at once* = inmediatamente; *trusted device* = dispositivo de confianza.",
+            "Hay que usar un dispositivo de confianza, no el que pudo verse comprometido.",
+            "*At once* aquí no significa «a la vez» en varios dispositivos; el contexto pide urgencia."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "comprension-lectora",
+            "seguridad",
+            "traduccion"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p2-s2-005",
+          "number": 5,
+          "text": "Which statement is **true** according to the last paragraph?",
+          "options": [
+            "Attackers have accessed several mailboxes in spite of multi-factor authentication.",
+            "The campaign is over and no further attacks are expected.",
+            "Employees can only call extension 4000 during office hours.",
+            "So far, multi-factor authentication has stopped the attackers from gaining access."
+          ],
+          "answer": "D",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Has prevented* = **ha impedido** (falso amigo: no es «prevenido»); *so far* = **hasta ahora**. Traducción: «La autenticación multifactor **ha impedido** hasta ahora cualquier acceso no autorizado, pero los atacantes **podrían** intentar otras técnicas en los próximos días».",
+          "option_notes": [
+            "Es lo contrario: la MFA ha impedido todo acceso no autorizado.",
+            "El texto avisa de que podrían intentar otras técnicas en los próximos días.",
+            "El texto dice *even outside office hours* (incluso fuera del horario de oficina).",
+            "Correcta: *Multi-factor authentication has prevented any unauthorized access so far*."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "comprension-lectora",
+            "seguridad",
+            "comprension"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        }
+      ],
+      "reserve": []
+    },
+    {
+      "id": "p2-s3",
+      "part": 2,
+      "kind": "case",
+      "title": "Texto 3 · Ticket de incidencia: pantallas de información de vuelos (no oficial)",
+      "block": null,
+      "statement": "*Texto de elaboración propia, no oficial. El aeropuerto, los equipos y las personas son ficticios.*\n\n**Lea esta incidencia registrada en la herramienta de soporte de un aeropuerto y conteste a las preguntas.**\n\n> **Ticket INC-20931** · Priority: **P2 (High)** · Status: **In progress**\n>\n> **Reported by:** Operations Control Centre, Terminal 1\n>\n> **Description:** Since 05:40, the flight information display screens at gates B10 to B18 have been showing a blank page. The rest of the screens in Terminal 1 are working normally. Passengers are relying on announcements over the public address system, and the information desk is receiving a high number of queries.\n>\n> **Update 1 (06:15, Service Desk, level 1):** The display controllers at the affected gates respond to ping, so the network link seems to be up. Restarting one of the controllers did not solve the issue. Escalated to the Infrastructure team (level 2).\n>\n> **Update 2 (06:50, Infrastructure, level 2):** The display controllers had been moved to a new VLAN during last night's maintenance window, but the firewall rule that allows them to reach the content server was not updated. A temporary rule has been added and the screens are recovering. A change request will be raised to make the rule permanent. Root cause analysis to be completed by Friday.",
+      "media": [],
+      "questions": [
+        {
+          "id": "opotai-ingles-tecnico-p2-s3-001",
+          "number": 1,
+          "text": "What is the best translation of *«have been showing a blank page»*?",
+          "options": [
+            "llevan mostrando una página en blanco",
+            "mostraron una página negra",
+            "han dejado de mostrar la página",
+            "mostrarán una página en blanco"
+          ],
+          "answer": "A",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Have been* + -ing (presente perfecto continuo) con *since 05:40* expresa algo que **empezó entonces y continúa**: «**Desde las 05:40** las pantallas de las puertas B10 a B18 **llevan mostrando una página en blanco**». Ojo: *blank* ≠ *black*.",
+          "option_notes": [
+            "Correcta: presente perfecto continuo = acción que empezó en el pasado y sigue ahora.",
+            "*Blank* es «en blanco» (vacía), no «negra» (*black*), y el tiempo no es pasado simple.",
+            "Cambia el sentido: las pantallas sí muestran algo, una página vacía.",
+            "Es futuro; el original está en presente perfecto continuo."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "comprension-lectora",
+            "ticket",
+            "traduccion"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p2-s3-002",
+          "number": 2,
+          "text": "According to the description, how are passengers getting flight information at the affected gates?",
+          "options": [
+            "Through the screens of the other gates in Terminal 1.",
+            "Through announcements over the public address system.",
+            "Through a mobile app sent by the Operations Control Centre.",
+            "Through printed notices placed at each gate."
+          ],
+          "answer": "B",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*To rely on* = **depender de, confiar en**; *public address system* = **megafonía**. Traducción: «Los pasajeros **dependen de los avisos por megafonía**».",
+          "option_notes": [
+            "El texto dice que esas pantallas funcionan, pero no que los pasajeros se informen con ellas.",
+            "Correcta: *Passengers are relying on announcements over the public address system*.",
+            "El texto no menciona ninguna aplicación.",
+            "El texto no habla de avisos impresos."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "comprension-lectora",
+            "ticket",
+            "comprension"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p2-s3-003",
+          "number": 3,
+          "text": "Why did the Service Desk think that the network link was working?",
+          "options": [
+            "Because restarting one controller solved the problem.",
+            "Because the firewall rule had been updated.",
+            "Because the display controllers responded to ping.",
+            "Because the other screens in Terminal 1 were blank too."
+          ],
+          "answer": "C",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*The display controllers at the affected gates respond to ping, so the network link seems to be up* → «Los controladores responden al *ping*, así que **el enlace de red parece estar activo**». *Up* = activo; *down* = caído.",
+          "option_notes": [
+            "El texto dice que reiniciar un controlador **no** lo solucionó.",
+            "La regla precisamente **no** se había actualizado.",
+            "Correcta: *respond to ping, so the network link seems to be up*.",
+            "Las demás pantallas funcionaban con normalidad."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "comprension-lectora",
+            "ticket",
+            "comprension"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p2-s3-004",
+          "number": 4,
+          "text": "What was the **root cause** of the incident?",
+          "options": [
+            "One of the display controllers had a hardware fault.",
+            "The content server ran out of disk space during the night.",
+            "The network cables at gates B10 to B18 were unplugged.",
+            "A firewall rule was not updated after a VLAN change."
+          ],
+          "answer": "D",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*The display controllers had been moved to a new VLAN… but the firewall rule that allows them to reach the content server was not updated* → «Los controladores **se habían trasladado** a una nueva VLAN durante la ventana de mantenimiento, pero **no se actualizó la regla del cortafuegos** que les permite llegar al servidor de contenidos».",
+          "option_notes": [
+            "El texto no habla de una avería de hardware.",
+            "El texto no menciona el espacio en disco.",
+            "El *ping* funcionaba, así que el enlace físico estaba activo.",
+            "Correcta: es lo que explica la actualización 2."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "comprension-lectora",
+            "ticket",
+            "comprension"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p2-s3-005",
+          "number": 5,
+          "text": "*«A change request will be raised to make the rule permanent.»* means:",
+          "options": [
+            "Se ha aprobado una petición de cambio para eliminar la regla.",
+            "Se elevará la prioridad de la regla para que sea permanente.",
+            "Se abrirá una petición de cambio para que la regla sea permanente.",
+            "Se podría solicitar un cambio para que la regla sea temporal."
+          ],
+          "answer": "C",
+          "annulled": false,
+          "topic": null,
+          "explanation": "En ITIL, un cambio en producción se tramita con una ***change request*** (**petición de cambio**). *Will be raised* = **se abrirá, se registrará**. Traducción: «**Se abrirá una petición de cambio** para que la regla sea permanente».",
+          "option_notes": [
+            "Cambia el tiempo (*will be* es futuro) y la finalidad (hacerla permanente, no eliminarla).",
+            "*Raise* con *a change request* es «abrir o registrar», no «elevar».",
+            "Correcta: *will be raised* = se abrirá (pasiva de futuro); *change request* = petición de cambio.",
+            "*Will* es futuro seguro (no «podría») y el objetivo es que sea permanente."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "comprension-lectora",
+            "ticket",
+            "itil",
+            "traduccion"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        }
+      ],
+      "reserve": []
+    },
+    {
+      "id": "p2-s4",
+      "part": 2,
+      "kind": "case",
+      "title": "Texto 4 · Notas de versión de una herramienta de incidencias (no oficial)",
+      "block": null,
+      "statement": "*Texto de elaboración propia, no oficial. El producto es ficticio.*\n\n**Lea estas notas de versión de una herramienta de gestión de incidencias y conteste a las preguntas.**\n\n> **HelpTrack 6.3: release notes**\n>\n> **New features**\n>\n> - Tickets can now be merged when two users report the same issue.\n> - Agents can attach files of up to 50 MB (previously 10 MB).\n>\n> **Bug fixes**\n>\n> - Fixed an issue that caused e-mail notifications to be sent twice.\n> - The search bar no longer ignores accented characters.\n>\n> **Known issues**\n>\n> - Reports exported to PDF may display dates in the wrong time zone. As a workaround, export the report to CSV.\n>\n> **Deprecations and upgrade notes**\n>\n> - Support for Internet Explorer 11 has been removed.\n> - The legacy REST API (v1) is deprecated and will be disabled in version 7.0. Customers should migrate to API v2 as soon as possible.\n> - Before upgrading, make sure that your database server runs PostgreSQL 14 or later. Upgrading directly from versions earlier than 6.0 is not supported.",
+      "media": [],
+      "questions": [
+        {
+          "id": "opotai-ingles-tecnico-p2-s4-001",
+          "number": 1,
+          "text": "What is the best translation of *«Tickets can now be merged when two users report the same issue»*?",
+          "options": [
+            "Ahora las incidencias deben cerrarse cuando dos usuarios informan del mismo asunto.",
+            "Ahora se pueden fusionar las incidencias cuando dos usuarios notifican el mismo problema.",
+            "Las incidencias se podían fusionar cuando dos usuarios publicaban la misma revista.",
+            "Ahora se pueden migrar las incidencias cuando dos usuarios reportan la misma edición."
+          ],
+          "answer": "B",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Merge* = **fusionar, combinar**; *issue* = **problema, incidencia**; *report* = **notificar, comunicar**. Traducción: «**Ahora se pueden fusionar** las incidencias cuando dos usuarios notifican el mismo problema».",
+          "option_notes": [
+            "*Can* no es obligación y *merge* no es «cerrar».",
+            "Correcta: *can be merged* = se pueden fusionar; *report* = notificar; *issue* = problema.",
+            "Cambia el tiempo (*can now* es presente) y traduce *issue* como «número de una revista».",
+            "*Merge* no es «migrar» y *issue* aquí no es «edición»."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "comprension-lectora",
+            "notas-de-version",
+            "traduccion"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p2-s4-002",
+          "number": 2,
+          "text": "What was the problem with e-mail notifications before version 6.3?",
+          "options": [
+            "They were sent twice.",
+            "They were not sent at all.",
+            "They ignored accented characters.",
+            "They included attachments of more than 10 MB."
+          ],
+          "answer": "A",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Fixed an issue that caused e-mail notifications to be sent twice* → «Se ha corregido un fallo que **hacía que las notificaciones por correo se enviaran dos veces**». *Twice* = dos veces.",
+          "option_notes": [
+            "Correcta: *Fixed an issue that caused e-mail notifications to be sent twice*.",
+            "El fallo era el contrario: se enviaban dos veces.",
+            "Ese era el fallo de la barra de búsqueda.",
+            "El límite de 10 MB era de los adjuntos de los agentes."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "comprension-lectora",
+            "notas-de-version",
+            "comprension"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p2-s4-003",
+          "number": 3,
+          "text": "According to the «Known issues» section, what can users do if dates appear in the wrong time zone?",
+          "options": [
+            "Export the report to CSV instead of PDF.",
+            "Install a patch that fixes the time zone.",
+            "Change the time zone of the database server.",
+            "Upgrade to version 7.0."
+          ],
+          "answer": "A",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Known issues* = **problemas conocidos**; *As a workaround, export the report to CSV* → «**Como solución provisional**, exporte el informe a CSV». *May display* = puede mostrar.",
+          "option_notes": [
+            "Correcta: es el *workaround* que propone el texto.",
+            "El texto no ofrece ningún parche: es un problema conocido aún no corregido.",
+            "El texto no propone eso.",
+            "La versión 7.0 se cita para la API v1, no para este problema."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "comprension-lectora",
+            "notas-de-version",
+            "comprension"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p2-s4-004",
+          "number": 4,
+          "text": "*«The legacy REST API (v1) is **deprecated** and will be disabled in version 7.0.»* This means that API v1:",
+          "options": [
+            "has already been removed in version 6.3",
+            "has been improved and will be the default in version 7.0",
+            "still works in 6.3, but it will stop working in version 7.0",
+            "is only available to customers who use Internet Explorer 11"
+          ],
+          "answer": "C",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Legacy* = **heredado, antiguo**; *deprecated* = **obsoleto, desaconsejado** (sigue existiendo); *will be disabled* = **se desactivará**. Por eso los clientes *should migrate* (**deberían migrar**) a la v2 cuanto antes.",
+          "option_notes": [
+            "Si ya estuviera eliminada no diría *will be disabled* (futuro).",
+            "*Deprecated* indica lo contrario: desaconsejada y en retirada.",
+            "Correcta: *deprecated* = obsoleta pero aún disponible; *will be disabled* = se desactivará.",
+            "No hay relación entre la API v1 e Internet Explorer 11."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "comprension-lectora",
+            "notas-de-version",
+            "comprension"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p2-s4-005",
+          "number": 5,
+          "text": "Which of these installations can be upgraded directly to version 6.3, according to the notes?",
+          "options": [
+            "HelpTrack 5.9 with PostgreSQL 16.",
+            "HelpTrack 6.1 with PostgreSQL 15.",
+            "HelpTrack 6.2 with PostgreSQL 13.",
+            "HelpTrack 5.0 with PostgreSQL 12."
+          ],
+          "answer": "B",
+          "annulled": false,
+          "topic": null,
+          "explanation": "Dos condiciones: *PostgreSQL 14 **or later*** (14 o posterior) y no partir de *versions **earlier than** 6.0* (anteriores a la 6.0), porque esa actualización directa *is not supported* (**no está admitida**). Solo cumple ambas la 6.1 con PostgreSQL 15.",
+          "option_notes": [
+            "*Upgrading directly from versions earlier than 6.0 is not supported*: la 5.9 es anterior a la 6.0.",
+            "Correcta: parte de una versión 6.x (no anterior a la 6.0) y usa PostgreSQL 14 o posterior.",
+            "Exige *PostgreSQL 14 or later*; la 13 es anterior.",
+            "Incumple los dos requisitos."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "comprension-lectora",
+            "notas-de-version",
+            "comprension"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        }
+      ],
+      "reserve": []
+    },
+    {
+      "id": "p2-s5",
+      "part": 2,
+      "kind": "case",
+      "title": "Texto 5 · Política TIC de acceso remoto (no oficial)",
+      "block": null,
+      "statement": "*Texto de elaboración propia, no oficial. La organización es ficticia. Las palabras en mayúsculas siguen el sentido de la RFC 2119.*\n\n**Lea este extracto de la política de acceso remoto de una organización y conteste a las preguntas.**\n\n> **Remote Access Policy (extract)**\n>\n> **3.1** Remote access to internal systems SHALL be provided only through the corporate VPN. Multi-factor authentication is REQUIRED for every VPN connection.\n>\n> **3.2** Users MUST NOT share their credentials or allow other people, including family members, to use their corporate devices.\n>\n> **3.3** Corporate laptops SHOULD be connected to the VPN at least once a week so that security updates can be installed.\n>\n> **3.4** Users MAY use their own printers at home, provided that no confidential documents are printed.\n>\n> **3.5** Any loss or theft of a corporate device shall be reported to the Service Desk within 24 hours. Failure to comply with this policy may result in disciplinary action.",
+      "media": [],
+      "questions": [
+        {
+          "id": "opotai-ingles-tecnico-p2-s5-001",
+          "number": 1,
+          "text": "According to section 3.1, multi-factor authentication for VPN connections is:",
+          "options": [
+            "recommended",
+            "optional",
+            "forbidden",
+            "mandatory"
+          ],
+          "answer": "D",
+          "annulled": false,
+          "topic": null,
+          "explanation": "En la RFC 2119, *REQUIRED* = *MUST* = *SHALL*: **obligatorio**. Traducción: «La autenticación multifactor **es obligatoria** en toda conexión VPN».",
+          "option_notes": [
+            "Eso sería *SHOULD* o *RECOMMENDED*.",
+            "Eso sería *MAY* u *OPTIONAL*.",
+            "Eso sería *MUST NOT* o *SHALL NOT*.",
+            "Correcta: *REQUIRED* equivale a *MUST*: requisito absoluto."
+          ],
+          "references": [
+            "RFC 2119 y RFC 8174 (palabras clave de requisitos)"
+          ],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "comprension-lectora",
+            "politica",
+            "modales",
+            "comprension"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p2-s5-002",
+          "number": 2,
+          "text": "What is the best translation of section 3.2?",
+          "options": [
+            "Los usuarios no deben compartir sus credenciales ni permitir que otras personas, incluidos sus familiares, usen sus dispositivos corporativos.",
+            "Los usuarios no tienen por qué compartir sus credenciales ni permitir que otras personas, incluidos sus familiares, usen sus dispositivos corporativos.",
+            "Los usuarios no deberían compartir sus credenciales, salvo con sus familiares, que pueden usar sus dispositivos corporativos.",
+            "Los usuarios deben compartir sus credenciales solo con las personas autorizadas por sus familiares."
+          ],
+          "answer": "A",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*MUST NOT* = **no deben** (prohibido); *including family members* = **incluidos los familiares**. Traducción: «Los usuarios **no deben** compartir sus credenciales ni permitir que otras personas, **incluidos sus familiares**, usen sus dispositivos corporativos».",
+          "option_notes": [
+            "Correcta: *MUST NOT* = prohibición absoluta; *allow* = permitir.",
+            "«No tienen por qué» es *need not* / *don't have to*: no recoge la prohibición.",
+            "*MUST NOT* no es «no deberían» y *including family members* incluye a los familiares en la prohibición.",
+            "Invierte el sentido: compartir las credenciales está prohibido."
+          ],
+          "references": [
+            "RFC 2119 y RFC 8174 (palabras clave de requisitos)"
+          ],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "comprension-lectora",
+            "politica",
+            "modales",
+            "traduccion"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p2-s5-003",
+          "number": 3,
+          "text": "Why SHOULD corporate laptops connect to the VPN at least once a week?",
+          "options": [
+            "So that users can print confidential documents at home.",
+            "So that the Service Desk can check that they have not been stolen.",
+            "So that security updates can be installed.",
+            "So that users do not need multi-factor authentication."
+          ],
+          "answer": "C",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*So that* = **para que**. Traducción: «Los portátiles corporativos **deberían** conectarse a la VPN al menos una vez por semana **para que se puedan instalar las actualizaciones de seguridad**». *SHOULD* = recomendación fuerte.",
+          "option_notes": [
+            "Imprimir documentos confidenciales en casa no está permitido.",
+            "El texto no da esa razón.",
+            "Correcta: *so that security updates can be installed*.",
+            "La autenticación multifactor es obligatoria siempre."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "comprension-lectora",
+            "politica",
+            "comprension"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p2-s5-004",
+          "number": 4,
+          "text": "According to section 3.4, which statement is **true**?",
+          "options": [
+            "Users must buy their own printers to work from home.",
+            "Users may print any document at home if they use the VPN.",
+            "Users are not allowed to use printers at home.",
+            "They may print at home, except confidential documents."
+          ],
+          "answer": "D",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*MAY* = **pueden** (opcional); *provided that* = **siempre que**. Traducción: «Los usuarios **pueden** usar sus propias impresoras en casa, **siempre que** no impriman documentos confidenciales».",
+          "option_notes": [
+            "*MAY* no es una obligación.",
+            "La condición es no imprimir documentos confidenciales; la VPN no la cambia.",
+            "El texto lo permite (*MAY*).",
+            "Correcta: *MAY* = permitido, con la condición *provided that no confidential documents are printed*."
+          ],
+          "references": [
+            "RFC 2119 y RFC 8174 (palabras clave de requisitos)"
+          ],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "comprension-lectora",
+            "politica",
+            "condicionales",
+            "comprension"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        },
+        {
+          "id": "opotai-ingles-tecnico-p2-s5-005",
+          "number": 5,
+          "text": "*«Failure to comply with this policy may result in disciplinary action.»* means:",
+          "options": [
+            "Un fallo de esta política provocará siempre acciones disciplinarias.",
+            "El incumplimiento de esta política puede dar lugar a medidas disciplinarias.",
+            "El cumplimiento de esta política puede dar lugar a una recompensa.",
+            "Si la política falla, la organización tomará medidas técnicas."
+          ],
+          "answer": "B",
+          "annulled": false,
+          "topic": null,
+          "explanation": "*Failure to* + infinitivo = **el hecho de no** hacer algo: *failure to comply* = **incumplimiento**. *May result in* = **puede dar lugar a**. Traducción: «El incumplimiento de esta política **puede dar lugar a** medidas disciplinarias».",
+          "option_notes": [
+            "*Failure to comply* no es «un fallo de la política» y *may* no es «siempre».",
+            "Correcta: *failure to comply* = incumplimiento; *may result in* = puede dar lugar a.",
+            "Invierte el sentido: *failure to comply* es «no cumplir».",
+            "No habla de que falle la política ni de medidas técnicas."
+          ],
+          "references": [],
+          "tags": [
+            "ingles-tecnico",
+            "experimental",
+            "comprension-lectora",
+            "politica",
+            "traduccion"
+          ],
+          "media": [],
+          "outdated": false,
+          "outdated_note": null,
+          "needs_review": false
+        }
+      ],
+      "reserve": []
+    }
+  ]
+}

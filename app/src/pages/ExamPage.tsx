@@ -26,7 +26,7 @@ import type { Letter } from "@/api/types";
 import { cn } from "@/lib/cn";
 import { formatInt } from "@/lib/format";
 import { LETTERS } from "@/lib/exam/model";
-import { caseSections, currentEntry, currentList, sectionOfQuestion, showsOneCase, tabsOf, theorySections } from "@/lib/exam/navigation";
+import { caseSections, currentEntry, currentList, sectionOfQuestion, showsOneCase, tabName, tabsOf, theorySections } from "@/lib/exam/navigation";
 import { toProgress } from "@/lib/exam/reducer";
 import { summarize } from "@/lib/exam/summary";
 import { soundForFeedback, soundForResult, soundForSelection } from "@/lib/examSounds";
@@ -510,7 +510,7 @@ export default function ExamPage() {
               steps={tabs.map((t) => ({
                 id: t,
                 part: (t === "theory" ? theorySections(paper)[0]?.part : caseSections(paper)[0]?.part) ?? (t === "theory" ? 1 : 2),
-                name: t === "theory" ? "Cuestionario" : "Supuesto práctico",
+                name: tabName(paper, t),
                 answered: summary.perTab[t].answered,
                 total: summary.perTab[t].total,
                 hint: t === "case" && oneCase && !state.chosenCase ? `elige 1 de ${caseSections(paper).length}` : undefined,
@@ -583,7 +583,7 @@ export default function ExamPage() {
                 collapsed={statementCollapsed}
                 onExpand={() => setStatementCollapsed(false)}
                 wide={sectionHasFigures(section)}
-                left={<StatementPanel section={section} onCollapse={() => setStatementCollapsed(true)} />}
+                left={<StatementPanel section={section} technicalEnglish={paper.technical_english} onCollapse={() => setStatementCollapsed(true)} />}
                 right={questionArea}
               />
             ) : (

@@ -1,0 +1,86 @@
+<!-- opotai.diagrams: tools/sources/diagramas/I.7/calendario-ria.svg sha256=e8b6e0cba4d00305 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 395" width="900" height="395" role="img" aria-labelledby="t d">
+  <title id="t">Calendario del Reglamento europeo de IA tras el Ómnibus de 2026</title>
+  <desc id="d">Línea temporal: 1-8-2024, entrada en vigor del Reglamento 2024/1689; 2-2-2025, prohibiciones y alfabetización; 2-8-2025, modelos de uso general, gobernanza y sanciones; 27-7-2026, entra en vigor el Reglamento 2026/1744; 2-8-2026, aplicación general y transparencia; 2-12-2026, nuevas prohibiciones y fin del plazo de marcado del contenido sintético; 2-8-2027, sandbox nacional y modelos de uso general anteriores; 2-12-2027, alto riesgo del anexo III, antes previsto para el 2-8-2026; 2-8-2028, alto riesgo del anexo I, antes el 2-8-2027; 2-8-2030, plazo para los sistemas de autoridades públicas ya en el mercado. Una marca indica la fecha de revisión, 21-12-2026.</desc>
+  <defs>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="flr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e11d48"/></marker>
+  </defs>
+  <rect x="0" y="0" width="900" height="395" fill="#ffffff"/>
+  <g font-family="Inter, system-ui, sans-serif" fill="#1f2937">
+    <path d="M30 220 L880 220" stroke="#64748b" stroke-width="3"/>
+    <circle cx="96" cy="220" r="8" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
+    <path d="M96 211 L96 190" stroke="#059669" stroke-width="1.5"/>
+    <rect x="20" y="98" width="152" height="92" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+    <text x="96" y="130.55" font-size="14" font-weight="700" text-anchor="middle">1‑8‑2024</text>
+    <text x="96" y="148.55" font-size="13" text-anchor="middle" fill="#475569">Entrada en</text>
+    <text x="96" y="166.55" font-size="13" text-anchor="middle" fill="#475569">vigor del RIA</text>
+    <circle cx="175" cy="220" r="8" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
+    <path d="M175 229 L175 250" stroke="#059669" stroke-width="1.5"/>
+    <rect x="99" y="250" width="152" height="92" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+    <text x="175" y="273.55" font-size="14" font-weight="700" text-anchor="middle">2‑2‑2025</text>
+    <text x="175" y="291.55" font-size="13" text-anchor="middle" fill="#475569">Prohibiciones</text>
+    <text x="175" y="309.55" font-size="13" text-anchor="middle" fill="#475569">(art. 5) y</text>
+    <text x="175" y="327.55" font-size="13" text-anchor="middle" fill="#475569">alfabetización</text>
+    <circle cx="254" cy="220" r="8" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
+    <path d="M254 211 L254 190" stroke="#059669" stroke-width="1.5"/>
+    <rect x="178" y="98" width="152" height="92" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+    <text x="254" y="121.55" font-size="14" font-weight="700" text-anchor="middle">2‑8‑2025</text>
+    <text x="254" y="139.55" font-size="13" text-anchor="middle" fill="#475569">Uso general,</text>
+    <text x="254" y="157.55" font-size="13" text-anchor="middle" fill="#475569">gobernanza y</text>
+    <text x="254" y="175.55" font-size="13" text-anchor="middle" fill="#475569">sanciones</text>
+    <circle cx="333" cy="220" r="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/>
+    <path d="M333 229 L333 250" stroke="#7c3aed" stroke-width="1.5"/>
+    <rect x="257" y="250" width="152" height="92" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="333" y="273.55" font-size="14" font-weight="700" text-anchor="middle">27‑7‑2026</text>
+    <text x="333" y="291.55" font-size="13" text-anchor="middle" fill="#475569">Entra en vigor</text>
+    <text x="333" y="309.55" font-size="13" text-anchor="middle" fill="#475569">el Ómnibus</text>
+    <text x="333" y="327.55" font-size="13" text-anchor="middle" fill="#475569">2026/1744</text>
+    <circle cx="412" cy="220" r="8" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
+    <path d="M412 211 L412 190" stroke="#059669" stroke-width="1.5"/>
+    <rect x="336" y="98" width="152" height="92" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+    <text x="412" y="121.55" font-size="14" font-weight="700" text-anchor="middle">2‑8‑2026</text>
+    <text x="412" y="139.55" font-size="13" text-anchor="middle" fill="#475569">Aplicación</text>
+    <text x="412" y="157.55" font-size="13" text-anchor="middle" fill="#475569">general;</text>
+    <text x="412" y="175.55" font-size="13" text-anchor="middle" fill="#475569">transparencia</text>
+    <circle cx="491" cy="220" r="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/>
+    <path d="M491 229 L491 250" stroke="#7c3aed" stroke-width="1.5"/>
+    <rect x="415" y="250" width="152" height="92" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="491" y="273.55" font-size="14" font-weight="700" text-anchor="middle">2‑12‑2026</text>
+    <text x="491" y="291.55" font-size="13" text-anchor="middle" fill="#475569">Nuevas</text>
+    <text x="491" y="309.55" font-size="13" text-anchor="middle" fill="#475569">prohibiciones;</text>
+    <text x="491" y="327.55" font-size="13" text-anchor="middle" fill="#475569">marcado (50.2)</text>
+    <circle cx="570" cy="220" r="8" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+    <path d="M570 211 L570 190" stroke="#d97706" stroke-width="1.5"/>
+    <rect x="494" y="98" width="152" height="92" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="570" y="121.55" font-size="14" font-weight="700" text-anchor="middle">2‑8‑2027</text>
+    <text x="570" y="139.55" font-size="13" text-anchor="middle" fill="#475569">Sandbox</text>
+    <text x="570" y="157.55" font-size="13" text-anchor="middle" fill="#475569">nacional;</text>
+    <text x="570" y="175.55" font-size="13" text-anchor="middle" fill="#475569">modelos previos</text>
+    <circle cx="649" cy="220" r="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.5"/>
+    <path d="M649 229 L649 250" stroke="#e11d48" stroke-width="1.5"/>
+    <rect x="573" y="250" width="152" height="92" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+    <text x="649" y="273.55" font-size="14" font-weight="700" text-anchor="middle">2‑12‑2027</text>
+    <text x="649" y="291.55" font-size="13" text-anchor="middle" fill="#475569">Alto riesgo</text>
+    <text x="649" y="309.55" font-size="13" text-anchor="middle" fill="#475569">anexo III</text>
+    <text x="649" y="327.55" font-size="13" text-anchor="middle" fill="#475569">(antes 2‑8‑2026)</text>
+    <circle cx="728" cy="220" r="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.5"/>
+    <path d="M728 211 L728 190" stroke="#e11d48" stroke-width="1.5"/>
+    <rect x="652" y="98" width="152" height="92" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+    <text x="728" y="121.55" font-size="14" font-weight="700" text-anchor="middle">2‑8‑2028</text>
+    <text x="728" y="139.55" font-size="13" text-anchor="middle" fill="#475569">Alto riesgo</text>
+    <text x="728" y="157.55" font-size="13" text-anchor="middle" fill="#475569">anexo I</text>
+    <text x="728" y="175.55" font-size="13" text-anchor="middle" fill="#475569">(antes 2‑8‑2027)</text>
+    <circle cx="807" cy="220" r="8" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+    <path d="M807 229 L807 250" stroke="#d97706" stroke-width="1.5"/>
+    <rect x="731" y="250" width="152" height="92" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="807" y="273.55" font-size="14" font-weight="700" text-anchor="middle">2‑8‑2030</text>
+    <text x="807" y="291.55" font-size="13" text-anchor="middle" fill="#475569">Autoridades</text>
+    <text x="807" y="309.55" font-size="13" text-anchor="middle" fill="#475569">públicas: sistemas</text>
+    <text x="807" y="327.55" font-size="13" text-anchor="middle" fill="#475569">ya en el mercado</text>
+    <path d="M530.5 206 L530.5 234" stroke="#e11d48" stroke-width="3"/>
+    <text x="530.5" y="250" font-size="13" font-weight="700" text-anchor="middle" fill="#9f1239">hoy</text>
+    <text x="30" y="24" font-size="13" fill="#475569">Morado: cambios del Ómnibus · Rojo: alto riesgo aplazado · Verde: ya aplicable · Ámbar: otros plazos · Marca roja: hoy (21‑12‑2026)</text>
+    <text x="30" y="382" font-size="13" fill="#475569">Las fechas de alto riesgo de los manuales anteriores a julio de 2026 (2‑8‑2026 y 2‑8‑2027) ya no son válidas.</text>
+  </g>
+</svg>

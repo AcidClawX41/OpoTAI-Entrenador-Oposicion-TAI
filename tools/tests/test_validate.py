@@ -185,3 +185,110 @@ def test_optional_theory_blocks_sum_with_common_section(data_dir: Path):
     assert "p1-b3" not in text  # 2 comunes + 1 = 3
     assert "comunes + bloque IV: 4 preguntas; el esquema tai-li-2099 indica 3" in text
     assert "#p1:" not in text  # la sección común no se compara sola con el esquema
+
+
+def test_mixed_case_blocks_and_experimental_flag(data_dir: Path):
+    bank = make_bank()
+    bank["experimental"] = True  # un banco oficial no puede ser experimental
+    case = json.loads(json.dumps(bank["sections"][0]))
+    case.update({"id": "p2-s1", "part": 2, "kind": "case", "block": "IV", "blocks": ["II", "III"]})
+    case["statement"] = "Enunciado del supuesto."
+    for q in case["questions"] + case.get("reserve", []):
+        q["id"] = q["id"].replace("-p1-", "-p2-s1-")
+    bank["sections"].append(case)
+    _write(data_dir / "banks/oficiales/tai-li-2099.json", bank)
+    res = validate_data(data_dir)
+    text = "\n".join(res.errors)
+    assert "no puede ser experimental" in text
+    assert "bloque dominante IV no está en blocks" in text
+
+
+def _english_module(data_dir: Path, *, tag: str = "ingles-tecnico", topic: str | None = None) -> None:
+    """Módulo extra «ingles-tecnico» con un capítulo y su banco de práctica experimental."""
+    bank = make_bank("opotai-ingles-test", nq=3, nr=0)
+    bank.update(
+        kind="practice",
+        experimental=True,
+        access=None,
+        year=None,
+        convocatoria=None,
+        exam_date=None,
+        model=None,
+        duration_minutes=None,
+    )
+    bank["source"]["answer_key"] = "propia"
+    bank["source"]["documents"] = []
+    for q in bank["sections"][0]["questions"]:
+        q["tags"] = [tag, "experimental"]
+        q["topic"] = topic
+    _write(data_dir / "banks/practica/opotai-ingles-test.json", bank)
+    mdir = data_dir / "extra/ingles-tecnico"
+    mdir.mkdir(parents=True)
+    (mdir / "01-vocabulario.md").write_text("# Vocabulario\n\n*driver* = controlador.\n", encoding="utf-8")
+    _write(
+        mdir / "index.json",
+        {
+            "schema_version": 1,
+            "id": "ingles-tecnico",
+            "title": "Inglés técnico (no oficial)",
+            "description": "Teoría no oficial, fuera del temario TAI.",
+            "experimental": True,
+            "updated": "2026-12-21",
+            "practice_bank": "opotai-ingles-test",
+            "chapters": [
+                {
+                    "id": "vocabulario",
+                    "file": "01-vocabulario.md",
+                    "title": "Vocabulario",
+                    "summary": "Términos.",
+                    "reading_minutes": 1,
+                    "key_points": ["driver = controlador"],
+                    "sources": [{"title": "Fuente", "url": "https://example.org/"}],
+                    "words": 5,
+                }
+            ],
+        },
+    )
+
+
+def test_extra_module_passes(data_dir: Path):
+    _english_module(data_dir)
+    res = validate_data(data_dir)
+    assert res.errors == [], res.errors
+    assert res.checked["módulos de teoría extra"] == 1
+
+
+def test_extra_module_detects_broken_references(data_dir: Path):
+    _english_module(data_dir)
+    mdir = data_dir / "extra/ingles-tecnico"
+    index = json.loads((mdir / "index.json").read_text(encoding="utf-8"))
+    index["id"] = "otro-modulo"
+    index["practice_bank"] = "no-existe"
+    index["chapters"].append(dict(index["chapters"][0], file="02-falta.md"))
+    _write(mdir / "index.json", index)
+    (mdir / "03-huerfano.md").write_text("# Sin citar\n", encoding="utf-8")
+    res = validate_data(data_dir)
+    text = "\n".join(res.errors)
+    assert "no coincide con la carpeta" in text
+    assert "capítulo repetido: vocabulario" in text
+    assert "no existe extra/ingles-tecnico/02-falta.md" in text
+    assert "no existe el banco de práctica no-existe" in text
+    assert any("03-huerfano.md" in w for w in res.warnings)
+
+
+def test_extra_bank_questions_need_the_module_tag_and_no_topic(data_dir: Path):
+    _english_module(data_dir, tag="vocabulario", topic="I.1")
+    res = validate_data(data_dir)
+    text = "\n".join(res.errors)
+    assert "falta la etiqueta «ingles-tecnico»" in text
+    assert "no lleva tema del temario TAI" in text
+
+
+def test_extra_schema_rejects_unknown_fields(data_dir: Path):
+    _english_module(data_dir)
+    path = data_dir / "extra/ingles-tecnico/index.json"
+    index = json.loads(path.read_text(encoding="utf-8"))
+    index["chapters"][0]["topic"] = "I.1"
+    _write(path, index)
+    res = validate_data(data_dir)
+    assert any("extra.schema.json" in e for e in res.errors)

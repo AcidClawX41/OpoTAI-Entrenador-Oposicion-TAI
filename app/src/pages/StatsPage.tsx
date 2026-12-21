@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Eric Valls Gramunt
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { motion } from "motion/react";
 import { BarChart3, CalendarDays, CirclePlay, Clock, Eye, Gauge, Grid3x3, Inbox, LineChart, Target, Timer } from "lucide-react";
 import { api } from "@/api/client";
@@ -23,7 +23,15 @@ import { GradeChart } from "@/components/charts/GradeChart";
 import { ActivityCalendar } from "@/components/charts/ActivityCalendar";
 import { StackedBar, StackedLegend } from "@/components/results/BlockBreakdown";
 import { TopicHeatmap, TopicTable } from "@/components/stats/TopicPerformance";
+import { ExperimentalBadge } from "@/components/exam/ExperimentalBadge";
 import { AttemptHistory } from "@/components/stats/AttemptHistory";
+import type { ProfileStats } from "@/api/types";
+
+/** Lo que va aparte de los totales del temario (experimentales e inglés técnico). */
+function apartHint(s: ProfileStats): string {
+  const apart = [s.experimental ? "las experimentales" : null, s.technical_english ? "inglés técnico" : null].filter(Boolean);
+  return apart.length ? ` · sin ${apart.join(" ni ")}` : "";
+}
 
 const rise = (i: number) => ({
   initial: { opacity: 0, y: 10 },
@@ -112,7 +120,13 @@ export default function StatsPage() {
           icon={<Gauge />}
           hint={s.best_grade !== null ? `Mejor nota: ${formatGrade(s.best_grade)}` : "Simulacros y oficiales"}
         />
-        <Stat label="Precisión" value={formatPercent(s.accuracy)} icon={<Target />} tone="info" hint={`${plural(s.correct, "acierto")} · ${plural(s.wrong, "fallo")}`} />
+        <Stat
+          label="Precisión"
+          value={formatPercent(s.accuracy)}
+          icon={<Target />}
+          tone="info"
+          hint={`${plural(s.correct, "acierto")} · ${plural(s.wrong, "fallo")}${apartHint(s)}`}
+        />
         <Stat
           label="Preguntas"
           value={formatInt(s.distinct_questions_seen)}
@@ -156,7 +170,15 @@ export default function StatsPage() {
 
         <motion.div {...rise(2)}>
           <Card className="flex h-full flex-col">
-            <CardHeader title="Acierto por bloques" description="Todas tus respuestas" icon={<BarChart3 />} />
+            <CardHeader
+              title="Acierto por bloques"
+              description={
+                s.experimental || s.technical_english
+                  ? `Preguntas del temario TAI de exámenes oficiales y de práctica (${[s.experimental ? "sin las experimentales" : null, s.technical_english ? "sin inglés técnico" : null].filter(Boolean).join(" y ")})`
+                  : "Todas tus respuestas"
+              }
+              icon={<BarChart3 />}
+            />
             <ul className="flex-1 space-y-4 px-5 pb-2 pt-5">
               {s.by_block.map((b) => {
                 const title = b.block ? blockTitle(temario, b.block) : null;
@@ -185,6 +207,36 @@ export default function StatsPage() {
                   </li>
                 );
               })}
+              {s.experimental ? (
+                <li key="experimental" className="rounded-xl border border-dashed border-border px-3 py-2.5">
+                  <div className="mb-1.5 flex items-baseline justify-between gap-3">
+                    <p className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-[13px]">
+                      <ExperimentalBadge />
+                      <span className="text-fg-muted">aparte, no cuenta arriba</span>
+                    </p>
+                    <span className="shrink-0 text-xs tabular-nums text-fg-muted">
+                      <span className="font-semibold text-fg">{formatPercent(s.experimental.accuracy)}</span> · {formatInt(s.experimental.total)}
+                    </span>
+                  </div>
+                  <StackedBar stat={s.experimental} />
+                </li>
+              ) : null}
+              {s.technical_english ? (
+                <li key="ingles-tecnico" className="rounded-xl border border-dashed border-border px-3 py-2.5">
+                  <div className="mb-1.5 flex items-baseline justify-between gap-3">
+                    <p className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-[13px]">
+                      <Link to="/ingles" className="font-medium text-fg hover:text-accent-text">
+                        {s.technical_english.label}
+                      </Link>
+                      <span className="text-fg-muted">fuera del temario, no cuenta arriba</span>
+                    </p>
+                    <span className="shrink-0 text-xs tabular-nums text-fg-muted">
+                      <span className="font-semibold text-fg">{formatPercent(s.technical_english.accuracy)}</span> · {formatInt(s.technical_english.total)}
+                    </span>
+                  </div>
+                  <StackedBar stat={s.technical_english} />
+                </li>
+              ) : null}
             </ul>
             <div className="border-t border-border px-5 py-3.5">
               <StackedLegend />

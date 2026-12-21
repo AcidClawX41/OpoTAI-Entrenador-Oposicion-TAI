@@ -3,15 +3,17 @@
 import { lazy, Suspense, useEffect, useMemo } from "react";
 import { useLocation, useParams } from "react-router-dom";
 import { motion } from "motion/react";
-import { CalendarDays, CirclePlay, House, MapPin, Repeat, RotateCcw, Table2 } from "lucide-react";
+import { CalendarDays, CirclePlay, FlaskConical, House, MapPin, Repeat, RotateCcw, Table2 } from "lucide-react";
 import { api } from "@/api/client";
 import { formatDateTime, formatInt } from "@/lib/format";
 import { MODE_LABEL } from "@/lib/labels";
 import { practiceSpec } from "@/lib/specs";
+import { ENGLISH_PATH, reviewSpecFor } from "@/lib/english";
 import { formatDuration } from "@/lib/time";
 import { partName } from "@/lib/exam/structure";
 import { useApi } from "@/hooks/useApi";
 import { useExamLauncher } from "@/hooks/useExamLauncher";
+import { ExperimentalBadge } from "@/components/exam/ExperimentalBadge";
 import { useExam } from "@/store/exam";
 import { useSession } from "@/store/session";
 import { Badge } from "@/components/ui/Badge";
@@ -102,7 +104,14 @@ export default function ResultsPage() {
   const wrong = result.review.filter((i) => i.status === "wrong").length;
   const feedback = settings?.default_feedback ?? "immediate";
   const twoParts = result.grade.parts.length > 1;
-  const partNames = scheme ? Object.fromEntries(scheme.parts.map((p) => [p.part, partName(p.kind)])) : undefined;
+  const experimentalCount = result.review.filter((i) => i.experimental && i.status !== "not_counted").length;
+  const english = result.technical_english;
+  const partNames = Object.fromEntries(
+    (scheme?.parts ?? result.grade.parts.map((p) => ({ part: p.part, kind: p.part === 1 ? ("theory" as const) : ("case" as const) }))).map((p) => [
+      p.part,
+      partName(p.kind, english),
+    ]),
+  );
 
   return (
     <div className="@container">
@@ -110,6 +119,7 @@ export default function ResultsPage() {
         eyebrow={
           <div className="flex flex-wrap items-center gap-2 text-xs text-fg-muted">
             <Badge tone="accent">{MODE_LABEL[result.mode]}</Badge>
+            {experimentalCount > 0 ? <ExperimentalBadge what="Examen con preguntas" /> : null}
             <span className="inline-flex items-center gap-1.5">
               <CalendarDays className="size-3.5" aria-hidden />
               {formatDateTime(result.finished_at)}
@@ -137,7 +147,7 @@ export default function ResultsPage() {
                 variant="secondary"
                 loading={busy}
                 leftIcon={<RotateCcw className="size-4" />}
-                onClick={() => void launch({ type: "review", count: Math.min(30, Math.max(10, wrong)), feedback })}
+                onClick={() => void launch(reviewSpecFor(result, catalog?.banks ?? [], wrong, feedback))}
               >
                 Repasar mis fallos
               </Button>
@@ -147,7 +157,7 @@ export default function ResultsPage() {
                 Repetir este examen
               </Button>
             ) : null}
-            <ButtonLink to={full ? "/simulacro" : "/temas"} variant="primary" leftIcon={<CirclePlay className="size-4" />}>
+            <ButtonLink to={full ? "/simulacro" : english ? ENGLISH_PATH : "/temas"} variant="primary" leftIcon={<CirclePlay className="size-4" />}>
               {full ? "Nuevo simulacro" : "Seguir practicando"}
             </ButtonLink>
           </>
@@ -155,6 +165,15 @@ export default function ResultsPage() {
       />
 
       <div className="space-y-5">
+        {experimentalCount > 0 ? (
+          <p className="flex items-start gap-2 rounded-xl border border-border bg-surface-2/60 px-4 py-2.5 text-[13px] leading-5 text-fg-muted">
+            <FlaskConical className="mt-0.5 size-4 shrink-0 text-fg-subtle" aria-hidden />
+            <span>
+              {formatInt(experimentalCount)} de las preguntas corregidas son <strong className="font-semibold text-fg">experimentales (no
+              oficiales)</strong>: van marcadas en la revisión y no cuentan en tus estadísticas de acierto en preguntas oficiales.
+            </span>
+          </p>
+        ) : null}
         <motion.div {...rise(0)}>
           <GradeSummary
             grade={result.grade}
@@ -162,6 +181,7 @@ export default function ResultsPage() {
             verdictStyle={full ? "exam" : "practice"}
             elapsedSeconds={result.elapsed_seconds}
             durationMinutes={result.duration_minutes}
+            technicalEnglish={english}
           />
         </motion.div>
 
@@ -171,12 +191,14 @@ export default function ResultsPage() {
               title={twoParts ? "Puntuación de cada parte" : "Desglose de la puntuación"}
               description={
                 twoParts
-                  ? "El supuesto práctico es la 2.ª parte de este mismo examen: cada parte tiene su puntuación, su escala y su mínimo, y la nota final las combina."
+                  ? english
+                    ? "Los textos de comprensión son la 2.ª parte de esta misma práctica: cada parte tiene su puntuación, su escala y su mínimo, y la nota final las combina."
+                    : "El supuesto práctico es la 2.ª parte de este mismo examen: cada parte tiene su puntuación, su escala y su mínimo, y la nota final las combina."
                   : "Cómo se llega a tu puntuación directa"
               }
               icon={<Table2 />}
             />
-            <PartsTable grade={result.grade} scheme={scheme} className="mt-4" />
+            <PartsTable grade={result.grade} scheme={scheme} technicalEnglish={english} className="mt-4" />
           </Card>
         </motion.div>
 

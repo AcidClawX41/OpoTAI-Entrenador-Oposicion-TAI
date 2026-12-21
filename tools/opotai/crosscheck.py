@@ -13,7 +13,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .answer_key import AnswerKey, compile_markers, read_answer_key
+from .answer_key import AnswerKey, load_answer_key
 from .booklet import BookletConfig, ParsedBooklet, parse_booklet
 from .textutil import normalize_for_match, plain_text
 
@@ -41,9 +41,7 @@ def run_crosscheck(cfg: dict, bank: dict, raw_dir: Path) -> CrossReport:
     for bdict in cc["booklets"]:
         bc = BookletConfig.from_dict(bdict)
         parsed.append(parse_booklet(bc, kinds, raw_dir / bc.file))
-    key: AnswerKey = read_answer_key(
-        raw_dir / cc["answer_key"]["file"], compile_markers(cc["answer_key"]["markers"])
-    )
+    key: AnswerKey = load_answer_key(raw_dir / cc["answer_key"]["file"], cc["answer_key"])
     # Erratas de maquetación propias del modelo B (documentadas en la config): se normalizan
     # antes de comparar. Cada sustitución debe aplicarse al menos una vez.
     for rule in cc.get("b_replace", []):

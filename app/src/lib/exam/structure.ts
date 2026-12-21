@@ -60,8 +60,13 @@ export interface StructureOverrides {
   durationMinutes?: number | null;
 }
 
-export function partName(kind: SectionKind): string {
-  return kind === "case" ? "Supuesto práctico" : "Cuestionario";
+/** Nombre de la 2.ª parte cuando el examen es solo de inglés técnico (`technical_english`). */
+export const ENGLISH_TEXTS_PART = "Textos de comprensión";
+
+/** «Cuestionario» o «Supuesto práctico» («Textos de comprensión» en inglés técnico). */
+export function partName(kind: SectionKind, technicalEnglish = false): string {
+  if (kind !== "case") return "Cuestionario";
+  return technicalEnglish ? ENGLISH_TEXTS_PART : "Supuesto práctico";
 }
 
 export function structureFromScheme(scheme: ScoringScheme, o: StructureOverrides = {}): ExamStructureInfo {

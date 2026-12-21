@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Eric Valls Gramunt
 /**
  * SOLO EN DESARROLLO (`pnpm dev`): pide al servidor de Vite los datos reales del
- * repositorio (bancos de `data/banks/oficiales`, `data/meta/*` y `data/teoria`)
+ * repositorio (bancos de `data/banks/oficiales`, `data/meta/*`, `data/teoria` y `data/extra`)
  * para que el modo demo sea realista. El plugin `opotai-dev-data` de
  * `vite.config.ts` solo existe en el servidor de desarrollo: el build de
  * producción no contiene ningún `import` de esos ficheros.
@@ -49,9 +49,99 @@ export interface DevTheory {
   content: string;
 }
 
+/** Capítulo de un módulo de teoría extra (`data/extra/<módulo>/index.json` + Markdown). */
+export interface DevExtraChapter {
+  id: string;
+  title: string;
+  summary: string;
+  reading_minutes: number | null;
+  key_points: string[];
+  sources: { title: string; url: string }[];
+  words: number | null;
+  content: string;
+}
+
+/** Módulo de teoría extra, fuera del temario TAI (p. ej. inglés técnico). */
+export interface DevExtra {
+  id: string;
+  title: string;
+  description: string;
+  experimental: boolean;
+  updated: string | null;
+  practice_bank: string | null;
+  chapters: DevExtraChapter[];
+}
+
+/** Índice y Markdown de un módulo extra tal y como los sirve el plugin de Vite. */
+interface RawExtra {
+  index?: Json | null;
+  contents?: Record<string, string>;
+}
+
+/** Convierte un módulo extra crudo (índice + Markdown por fichero); null si no es válido. */
+export function toDevExtra(raw: RawExtra): DevExtra | null {
+  const index = raw.index;
+  if (!index || typeof index.id !== "string" || !Array.isArray(index.chapters)) return null;
+  const chapters = (index.chapters as Json[])
+    .map((c): DevExtraChapter | null => {
+      const content = typeof c.file === "string" ? raw.contents?.[c.file] : undefined;
+      if (typeof c.id !== "string" || !content) return null;
+      return {
+        id: c.id,
+        title: String(c.title ?? c.id),
+        summary: String(c.summary ?? ""),
+        reading_minutes: typeof c.reading_minutes === "number" ? c.reading_minutes : null,
+        key_points: Array.isArray(c.key_points) ? (c.key_points as string[]) : [],
+        sources: Array.isArray(c.sources) ? (c.sources as { title: string; url: string }[]) : [],
+        words: typeof c.words === "number" ? c.words : null,
+        content,
+      };
+    })
+    .filter((c): c is DevExtraChapter => c !== null);
+  return {
+    id: index.id,
+    title: String(index.title ?? index.id),
+    description: String(index.description ?? ""),
+    experimental: Boolean(index.experimental),
+    updated: (index.updated as string | null) ?? null,
+    practice_bank: typeof index.practice_bank === "string" ? index.practice_bank : null,
+    chapters,
+  };
+}
+
+/** Cambio de un tema respecto al programa anterior (`temario.json` → `previous.changes`). */
+export interface DevTopicChange {
+  topic: string;
+  kind: "nuevo" | "ampliado" | "redaccion" | string;
+}
+
+/** Corte publicado por partes y último puesto con plaza (`convocatorias.json` → `cutoff`). */
+export interface DevCutoff {
+  per_part: { part: number; direct: number | null; max_direct: number | null }[];
+  last_rank: number | null;
+  last_grade: number | null;
+}
+
+/** Entrada de `meta/prioridad-temas.json` (opcional, estimación no oficial). */
+export interface DevPriority {
+  topic: string;
+  official_questions?: { total?: number; recent_2023_2025?: number };
+  expected_questions_2027?: { exercise?: number };
+  probability_2027?: { level?: string; value?: number };
+  change_2026?: string | null;
+  study_priority?: number;
+  justification?: string | null;
+}
+
 export interface DevData {
   banks: BankFile[];
   temario: Temario | null;
+  /** Temas nuevos, ampliados o con otra redacción respecto al programa anterior. */
+  temario_changes: DevTopicChange[];
+  /** Cortes por partes y último con plaza de cada convocatoria que los publica. */
+  cutoffs: Record<string, DevCutoff>;
+  /** Plazas de acceso general por convocatoria (en libre, las del cupo desiertas no se acumulan). */
+  general_plazas: Record<string, number>;
   schemes: ScoringScheme[];
   default_scheme: string | null;
   convocatorias: ConvocatoriaSummary[];
@@ -65,6 +155,10 @@ export interface DevData {
   tiers: TierInfo[];
   localities: LocalityInfo[];
   theory: DevTheory[];
+  /** Módulos de teoría extra, fuera del temario TAI (opcional: vacío si no hay). */
+  extras?: DevExtra[];
+  /** Prioridad de estudio por tema (vacío si no existe el fichero). */
+  priorities: DevPriority[];
   /** Texto del fichero LICENSE del repositorio. */
   license: string | null;
 }
@@ -77,7 +171,7 @@ function looksLikeBank(value: unknown): value is BankFile {
   return typeof v.id === "string" && Array.isArray(v.sections) && typeof v.title === "string";
 }
 
-function toTemario(raw: unknown): Temario | null {
+export function toTemario(raw: unknown): Temario | null {
   if (!raw || typeof raw !== "object") return null;
   const r = raw as { convocatoria?: string; source?: { title?: string; url?: string }; blocks?: Temario["blocks"] };
   if (!Array.isArray(r.blocks)) return null;
@@ -92,7 +186,7 @@ function toTemario(raw: unknown): Temario | null {
   };
 }
 
-function toConvocatoria(raw: Json): ConvocatoriaSummary {
+export function toConvocatoria(raw: Json): ConvocatoriaSummary {
   const plazas = raw.plazas as { total?: number } | null;
   const cutoff = raw.cutoff as { direct?: number | null; max_direct?: number | null; basis?: ConvocatoriaSummary["cutoff_basis"] } | null;
   return {
@@ -147,14 +241,25 @@ export async function loadDevData(): Promise<DevData | null> {
     const json = (await res.json()) as {
       banks?: unknown[];
       temario?: unknown;
+      prioridad?: { topics?: DevPriority[] } | null;
       scoring?: { schemes?: ScoringScheme[]; default_scheme?: string } | null;
       convocatorias?: { convocatorias?: Json[]; target_convocatoria?: string; updated?: string } | null;
       localidades?: { tiers?: TierInfo[]; localities?: Omit<LocalityInfo, "share_of_plazas">[] } | null;
       destinos?: Record<string, Json>;
       teoria?: { index?: { topics?: Json[] } | null; contents?: Record<string, string> } | null;
+      extra?: RawExtra[] | null;
       license?: string | null;
     };
     const rawConvs = json.convocatorias?.convocatorias ?? [];
+    const cutoffs: Record<string, DevCutoff> = {};
+    const generalPlazas: Record<string, number> = {};
+    for (const c of rawConvs) {
+      const general = (c.plazas as { general?: number | null } | null)?.general;
+      if (typeof general === "number" && general > 0) generalPlazas[String(c.id)] = general;
+      const cut = c.cutoff as Partial<DevCutoff> | null;
+      if (cut) cutoffs[String(c.id)] = { per_part: cut.per_part ?? [], last_rank: cut.last_rank ?? null, last_grade: cut.last_grade ?? null };
+    }
+    const prev = (json.temario as { previous?: { changes?: DevTopicChange[] } } | null)?.previous;
     const grades: Record<string, number[]> = {};
     const destinations: Record<string, DevDestinations> = {};
     const assignments: Record<string, DevAssignment[]> = {};
@@ -189,6 +294,9 @@ export async function loadDevData(): Promise<DevData | null> {
     return {
       banks: (json.banks ?? []).filter(looksLikeBank),
       temario: toTemario(json.temario),
+      temario_changes: Array.isArray(prev?.changes) ? prev.changes.filter((c) => typeof c.topic === "string") : [],
+      cutoffs,
+      general_plazas: generalPlazas,
       schemes: (json.scoring?.schemes ?? []).filter((s) => s && typeof s.id === "string"),
       default_scheme: json.scoring?.default_scheme ?? null,
       convocatorias: rawConvs.map(toConvocatoria),
@@ -200,6 +308,8 @@ export async function loadDevData(): Promise<DevData | null> {
       tiers: json.localidades?.tiers ?? [],
       localities: (json.localidades?.localities ?? []).map((l) => ({ ...l, tier: l.tier as TierId, share_of_plazas: null })),
       theory,
+      extras: (json.extra ?? []).map(toDevExtra).filter((x): x is DevExtra => x !== null),
+      priorities: Array.isArray(json.prioridad?.topics) ? json.prioridad.topics.filter((p) => typeof p.topic === "string") : [],
       license: typeof json.license === "string" ? json.license : null,
     };
   } catch {

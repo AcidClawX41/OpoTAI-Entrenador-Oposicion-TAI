@@ -49,6 +49,8 @@ export interface ScoreInput {
   requires_case_choice: boolean;
   use_reserves: boolean;
   cutoff_override_ratio: number | null;
+  /** Corte estimado (ratio) por unidad sin corte oficial (p. ej. 2026 con los reales de 2025). */
+  estimated_ratios?: (number | null)[];
 }
 
 export interface ScoreOutput {
@@ -108,6 +110,7 @@ export function unitCutoff(
   unit: GradingUnit,
   maxDirect: number,
   overrideRatio: number | null,
+  estimatedRatio: number | null = null,
 ): UnitCutoff {
   const floor = unit.min_direct_ratio * maxDirect;
   let cutoff: number;
@@ -119,6 +122,9 @@ export function unitCutoff(
     const official = officialMaxDirect(scheme, unit);
     cutoff = official > 0 ? (unit.cutoff_direct * maxDirect) / official : unit.cutoff_direct;
     source = "official";
+  } else if (estimatedRatio !== null) {
+    cutoff = estimatedRatio * maxDirect;
+    source = "estimated";
   } else {
     cutoff = floor;
     source = "floor";
@@ -140,17 +146,18 @@ export function gradeUnits(
   scheme: ScoringScheme,
   parts: PartScore[],
   overrideRatio: number | null,
+  estimatedRatios: (number | null)[] = [],
 ): { units: UnitGrade[]; total: number; max: number; passed: boolean; notes: string[] } {
   const units: UnitGrade[] = [];
   const notes: string[] = [];
   const multi = scheme.grading.units.length > 1;
   let eliminatedBy: number[] | null = null;
-  for (const unit of scheme.grading.units) {
+  for (const [ui, unit] of scheme.grading.units.entries()) {
     const present = parts.filter((p) => unit.parts.includes(p.part));
     if (present.length === 0) continue;
     const direct = present.reduce((s, p) => s + p.direct, 0);
     const maxDirect = present.reduce((s, p) => s + p.max_direct, 0);
-    const { cutoff, source } = unitCutoff(scheme, unit, maxDirect, overrideRatio);
+    const { cutoff, source } = unitCutoff(scheme, unit, maxDirect, overrideRatio, estimatedRatios[ui] ?? null);
     let grade = transformGrade(direct, cutoff, maxDirect, unit.pass_grade, unit.max_grade);
     let passed = maxDirect > 0 && direct + EPS >= cutoff;
     let ungraded = false;
@@ -314,7 +321,7 @@ export function scoreExam(input: ScoreInput): ScoreOutput {
   }
 
   // 4) Unidades de calificación.
-  const graded = gradeUnits(scheme, parts, input.cutoff_override_ratio);
+  const graded = gradeUnits(scheme, parts, input.cutoff_override_ratio, input.estimated_ratios ?? []);
 
   return {
     grade: {

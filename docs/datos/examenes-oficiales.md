@@ -26,8 +26,8 @@ La tabla se genera con `uv run python -m opotai.report --update-doc` (no editar 
 <!-- tabla-bancos:inicio -->
 | Banco | Convocatoria | Acceso | Examen | Preguntas por sección (+reserva) | Anuladas | Plantilla | Figuras | Documentos oficiales |
 |---|---|---|---|---|---|---|---|---|
-| `tai-li-2025` | `li-2025` | Libre | 23/05/2026 | p1 80+5<br>p2-s1 20+5<br>p2-s2 20+5 | 0 | provisional | 1 | [cuadernillo](https://sede.inap.gob.es/sites/sede/files/public/2026-05/Cuestionario%20TAI-L-ModeloA.pdf) · [plantilla prov.](https://sede.inap.gob.es/sites/sede/files/public/2026-05/Plantilla%20respuestas%20TAI-L-A_act.pdf) |
-| `tai-li-2025-ext` | `li-2025` | Libre | 24/07/2026 | p1 80+5<br>p2-s1 20+5<br>p2-s2 20+5 | 0 | provisional | 0 | [cuadernillo](https://sede.inap.gob.es/sites/sede/files/public/2026-07/cuestionario_TAI-L_ext_9QVS9NM8ER_154AB89SD658.pdf) · [plantilla prov.](https://sede.inap.gob.es/sites/sede/files/public/2026-07/Plantilla_respuestas_prov_TAI-L_ext_2Y6UHS3CF2_154AB89SD658.pdf) |
+| `tai-li-2025` | `li-2025` | Libre | 23/05/2026 | p1 80+5<br>p2-s1 20+5<br>p2-s2 20+5 | 2 | definitiva | 1 | [cuadernillo](https://sede.inap.gob.es/sites/sede/files/public/2026-05/Cuestionario%20TAI-L-ModeloA.pdf) · [plantilla def.](https://sede.inap.gob.es/sites/sede/files/public/2026-10/PlantillarespuestasDefTAI-L-A_G4WN8WY1M8_154AB89SD658.pdf) · [plantilla prov.](https://sede.inap.gob.es/sites/sede/files/public/2026-05/Plantilla%20respuestas%20TAI-L-A_act.pdf) |
+| `tai-li-2025-ext` | `li-2025` | Libre | 24/07/2026 | p1 80+5<br>p2-s1 20+5<br>p2-s2 20+5 | 0 | definitiva | 0 | [cuadernillo](https://sede.inap.gob.es/sites/sede/files/public/2026-07/cuestionario_TAI-L_ext_9QVS9NM8ER_154AB89SD658.pdf) · [plantilla def.](https://sede.inap.gob.es/sites/sede/files/public/2026-10/PlantillarespuestasDefTAI-L-EXTRAORDINARIO_1E0IFRJ3RK_154AB89SD658.pdf) · [plantilla prov.](https://sede.inap.gob.es/sites/sede/files/public/2026-07/Plantilla_respuestas_prov_TAI-L_ext_2Y6UHS3CF2_154AB89SD658.pdf) |
 | `tai-pi-2025` | `pi-2025` | Promoción interna | 23/05/2026 | p1 50+5<br>p2-s1 12+3<br>p2-s2 12+3 | 1 | definitiva | 1 | [cuadernillo](https://sede.inap.gob.es/sites/sede/files/public/2026-05/Cuestionario%20TAI-P-ModeloA.pdf) · [plantilla def.](https://sede.inap.gob.es/sites/sede/files/public/2026-09/Plantilla%20respuestas%20Def%20TAI-P-A.pdf) · [plantilla prov.](https://sede.inap.gob.es/sites/sede/files/public/2026-05/Plantilla%20respuestas%20TAI-P-ModeloA.pdf) |
 | `tai-li-2024` | `li-2024` | Libre | 14/12/2024 | p1 80+5<br>p2-s1 20+5<br>p2-s2 20+5 | 4 | definitiva | 1 | [cuadernillo](https://www.inap.es/documents/59312/2364268/Cuestionario_TAI_LI_2024_A_M8L91VL1CL_154AB89SD658.pdf/43a5d8c6-3f74-dbca-8452-c00408125ff8) · [plantilla def.](https://www.inap.es/documents/59312/2364268/Plantilla+Cuestionario_TAI_LI_2024_A_definitiva.pdf/927bb295-6199-2a83-20e1-8cf970aa177e) · [plantilla prov.](https://www.inap.es/documents/59312/2364268/Plantilla_Respuestas_PROV_TAI_LI_2024_A_6J5MFQ8OEN_154AB89SD658.pdf/542eb6eb-73d7-4612-06bf-ce245160fd5c) |
 | `tai-pi-2024` | `pi-2024` | Promoción interna | 14/12/2024 | p1 50+5<br>p2-s1 12+3<br>p2-s2 12+3 | 0 | definitiva | 1 | [cuadernillo](https://www.inap.es/documents/59312/2364118/Cuestionario_TAI_PI_2024_A_3GZ5F829JV_154AB89SD658.pdf/1b2e81f9-779b-c97a-580e-0dd1da24ad18) · [plantilla def.](https://www.inap.es/documents/59312/2364118/Plantilla+Cuestionario_TAI_PI_2024_A_definitiva.pdf/31d14516-c3c6-9852-7d7c-94345641fb3e) · [plantilla prov.](https://www.inap.es/documents/59312/2364118/Plantilla_Respuestas_PROV_TAI_PI_2024_A_OIGFE7ZBA4_154AB89SD658.pdf/3ca3a976-2c9f-8975-395d-f3c9ca1ce1d0) |
@@ -149,13 +149,19 @@ cuestionario, formato y metadatos de escaneo; las plantillas son las del INAP co
 
 ## Incidencias por examen
 
-- **`tai-li-2025`** — respuestas de la **plantilla provisional** (versión «actualizada» del
-  INAP): a 11/10/2026 no se ha publicado la definitiva (`source.answer_key: "provisional"`);
-  regenerar cuando se publique. El supuesto II intercala dos textos de contexto entre preguntas
-  (antes de la 4 y de la 14), que se añaden al final del `statement` marcados con
-  *«Texto que precede a la pregunta N»*. Muchas preguntas de código (Java, SQL, HTML/XML).
+- **`tai-li-2025`** — respuestas de la **plantilla definitiva** (29/10/2026). Las tres
+  definitivas de TAI-L 2025 (A, B y extraordinario) son **escaneos sin capa de texto**: sus letras
+  se transcriben a mano en la configuración (`transcription`, con `-` para ANULADA) y la
+  canalización comprueba que el PDF de verdad no tiene texto y las coteja con la provisional, que
+  se lee del PDF (`compare_only`). Cambios: se **anulan la p1-020** (B-17; la provisional daba C;
+  cita el RD 209/2003, derogado en 2009) y la **reserva 2 del supuesto I** (provisional C). Por la
+  regla del anexo V, la reserva 1 de la primera parte (B) sustituye a la anulada. El supuesto II
+  intercala dos textos de contexto entre preguntas (antes de la 4 y de la 14), que se añaden al
+  final del `statement` marcados con *«Texto que precede a la pregunta N»*. Muchas preguntas de
+  código (Java, SQL, HTML/XML).
 - **`tai-li-2025-ext`** — llamamiento extraordinario (24/07/2026) con cuadernillo propio y
-  **plantilla provisional**. Un único modelo, por lo que no hay verificación cruzada A/B.
+  **plantilla definitiva** (escaneada y transcrita, como la de `tai-li-2025`), **idéntica a la
+  provisional**: ninguna anulada. Un único modelo, por lo que no hay verificación cruzada A/B.
 - **`tai-pi-2025`** — plantilla definitiva: la p1-007 cambia de A a D («MODIFICADA») y se anula
   la reserva 1 del supuesto I.
 - **`tai-li-2024`** — 4 anuladas (p1-022, p1-051, p1-070, p2-s2-015). El cuadernillo A imprime un

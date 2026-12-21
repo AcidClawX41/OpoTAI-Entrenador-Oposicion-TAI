@@ -11,15 +11,16 @@
   "scoring_scheme": "tai-li-2025",
   "source": {
     "publisher": "INAP · Comisión Permanente de Selección",
-    "answer_key": "provisional",
-    "retrieved": "2026-10-11",
-    "notes": "Convocatoria: Resolución de 18 de diciembre de 2025 de la Secretaría de Estado de Función Pública (BOE 22/12/2025). Transcripción del cuadernillo modelo A con la plantilla PROVISIONAL modelo A (versión «actualizada» publicada por el INAP); a 11/10/2026 no se ha publicado la plantilla definitiva: las respuestas pueden cambiar y deben revisarse cuando se publique. El bloque de cada supuesto se asigna por su contenido (bloque III: desarrollo de sistemas; bloque IV: sistemas y comunicaciones), de acuerdo con las normas de la convocatoria (se ofrecen dos supuestos, uno de cada bloque). Verificado contra el modelo B con su plantilla provisional.",
+    "answer_key": "definitiva",
+    "retrieved": "2026-12-21",
+    "notes": "Convocatoria: Resolución de 18 de diciembre de 2025 de la Secretaría de Estado de Función Pública (BOE 22/12/2025). Transcripción del cuadernillo modelo A con la plantilla DEFINITIVA modelo A (publicada el 29/10/2026). Las plantillas definitivas son escaneos sin capa de texto: sus letras están transcritas a mano en la configuración («transcription») y se cotejan con la plantilla provisional, que sí tiene texto; solo cambian dos entradas, ambas anuladas. Por la regla del anexo V (las reservas se valoran «por su orden»), la reserva 1 de la primera parte sustituye a la pregunta anulada. El bloque de cada supuesto se asigna por su contenido (bloque III: desarrollo de sistemas; bloque IV: sistemas y comunicaciones), de acuerdo con las normas de la convocatoria (se ofrecen dos supuestos, uno de cada bloque). Verificado contra el modelo B con su plantilla definitiva (B-17 = A-20).",
     "documents": [
       "cuadernillo-A.pdf",
+      "plantilla-definitiva-A.pdf",
       "plantilla-provisional-A.pdf",
       "criterios.pdf",
       "cuadernillo-B.pdf",
-      "plantilla-provisional-B.pdf"
+      "plantilla-definitiva-B.pdf"
     ]
   },
   "sections": [
@@ -129,6 +130,24 @@
   },
   "answer_keys": [
     {
+      "file": "plantilla-definitiva-A.pdf",
+      "status": "definitiva",
+      "transcription": {
+        "p1": {
+          "questions": "CCCADBDBAD BDBCBCBCA- CAADCDBABC CADACCBADA DACDBCCCDA CADBBDBAAB BBDACAAACB BCBBDCABBC",
+          "reserve": "BCACD"
+        },
+        "p2-s1": {
+          "questions": "BBCABACCBB BCAADBCADA",
+          "reserve": "B-ABD"
+        },
+        "p2-s2": {
+          "questions": "DCCACAABDA BBDCBDDACC",
+          "reserve": "DBDCC"
+        }
+      }
+    },
+    {
       "file": "plantilla-provisional-A.pdf",
       "status": "provisional",
       "markers": [
@@ -148,7 +167,8 @@
           "pattern": "(?i)^(preguntas de )?reserva$",
           "reserve": true
         }
-      ]
+      ],
+      "compare_only": true
     }
   ],
   "crosscheck": {
@@ -181,25 +201,21 @@
       }
     ],
     "answer_key": {
-      "file": "plantilla-provisional-B.pdf",
-      "markers": [
-        {
-          "pattern": "(?i)^primera parte$",
-          "section": "p1"
+      "file": "plantilla-definitiva-B.pdf",
+      "transcription": {
+        "p1": {
+          "questions": "CCACBDABDB DCBDCB-ACB ACDAABDCCB ACCCADDABD ADCACBDCCC ADABBABDBB ACBDBCAAAB CACBBBCDBA",
+          "reserve": "BCACD"
         },
-        {
-          "pattern": "(?i)^supuesto i$",
-          "section": "p2-s1"
+        "p2-s1": {
+          "questions": "CBBBAACBCC BBDAAACBAD",
+          "reserve": "B-ABD"
         },
-        {
-          "pattern": "(?i)^supuesto ii$",
-          "section": "p2-s2"
-        },
-        {
-          "pattern": "(?i)^(preguntas de )?reserva$",
-          "reserve": true
+        "p2-s2": {
+          "questions": "CCDACDABAB ADBCBDDCCA",
+          "reserve": "DBDCC"
         }
-      ]
+      }
     }
   }
 }

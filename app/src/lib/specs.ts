@@ -8,6 +8,7 @@ export function withFeedback(spec: ExamSpec, feedback: FeedbackMode): ExamSpec {
   switch (spec.type) {
     case "official":
     case "simulacro":
+    case "simulacro_2027":
     case "numbered":
     case "random":
     case "practice":

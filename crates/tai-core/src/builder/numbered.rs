@@ -3,15 +3,16 @@
 //! «Simulacro OpoTAI n.º N» (N = 1…30): composición fija y determinista para cada N.
 //!
 //! - Formato completo del esquema por defecto (p. ej. 80 preguntas + 2 supuestos a elegir).
-//! - Preguntas no anuladas, sin repetir, preferentemente **oficiales** y no desactualizadas:
-//!   en cada bloque se usan primero las oficiales vigentes, después las de práctica vigentes y
-//!   por último las desactualizadas.
+//! - Preguntas no anuladas y sin repetir, **solo de exámenes oficiales** (nunca de bancos de
+//!   práctica ni experimentales, para que el numerado mida lo mismo que el examen real): en cada
+//!   bloque se usan primero las vigentes y por último las desactualizadas.
 //! - Estratificación por bloque igual que en los simulacros.
 //! - Cada lista se baraja **una vez** con una semilla fija y el simulacro N toma una ventana
 //!   cíclica que empieza en `(N − 1) · cuota`: los números consecutivos no comparten preguntas
 //!   mientras el banco tenga suficientes y entre los 30 se recorre todo el banco.
-//! - Supuestos: uno del bloque III y otro del IV con la misma rotación, así que números
-//!   consecutivos tienen supuestos distintos si hay al menos dos de cada bloque.
+//! - Supuestos oficiales: uno por cada combinación de bloques del esquema (hasta 2025, uno del
+//!   bloque III y otro del IV; si faltan mixtos, uno del bloque dominante) con la misma rotación,
+//!   así que números consecutivos tienen supuestos distintos si hay al menos dos de cada bloque.
 //! - El orden de presentación dentro del simulacro usa una semilla derivada de N.
 //!
 //! La composición solo cambia si cambian los bancos de preguntas.
@@ -20,7 +21,9 @@ use std::collections::BTreeMap;
 
 use rand::Rng;
 
-use super::simulacro::{block_shares, case_questions, quotas, retain_fitting_cases};
+use super::simulacro::{
+    block_shares, case_questions, dominant_block, quotas, retain_fitting_cases,
+};
 use super::{
     BuildContext, Candidate, block_rank, candidates, case_section_id, case_title, rng_from,
 };
@@ -62,15 +65,9 @@ fn cyclic_window<T: Copy>(list: &[T], start: usize, count: usize) -> Vec<T> {
     (0..count).map(|i| list[(start + i) % list.len()]).collect()
 }
 
-/// Nivel de preferencia: 0 oficial vigente, 1 práctica vigente, 2 desactualizada.
+/// Nivel de preferencia: 0 vigente, 2 desactualizada (el 1 era la práctica, que ya no entra).
 fn tier(c: &Candidate<'_>) -> u8 {
-    if c.r.question.outdated {
-        2
-    } else if c.r.bank.kind == BankKind::Official {
-        0
-    } else {
-        1
-    }
+    if c.r.question.outdated { 2 } else { 0 }
 }
 
 /// Elige `quota` preguntas de un cubo recorriendo los niveles de preferencia.
@@ -95,6 +92,7 @@ fn take_from_bucket<'a>(bucket: &[Candidate<'a>], quota: usize, number: u32) -> 
 
 fn select_cases<'a>(
     ctx: &BuildContext<'a>,
+    sets: &[Vec<BlockId>],
     offered: usize,
     size: u32,
     number: u32,
@@ -105,11 +103,10 @@ fn select_cases<'a>(
         if r.section.kind != SectionKind::Case || r.is_reserve || r.loc.index != 0 {
             continue;
         }
-        if case_questions(r.section).is_empty() {
+        if !r.bank.is_official() || case_questions(r.section).is_empty() {
             continue;
         }
-        let level = u8::from(r.bank.kind != BankKind::Official);
-        cases.push((r, level, rng.next_u64()));
+        cases.push((r, 0, rng.next_u64()));
     }
     retain_fitting_cases(&mut cases, offered, size, |(r, _, _)| r.section);
     cases.sort_by_key(|(_, level, key)| (*level, *key));
@@ -118,15 +115,25 @@ fn select_cases<'a>(
     let same = |a: &QuestionRef<'_>, b: &QuestionRef<'_>| {
         a.bank.id == b.bank.id && a.section.id == b.section.id
     };
-    for block in [BlockId::III, BlockId::IV] {
+    for set in sets {
         if chosen.len() >= offered {
             break;
         }
-        let list: Vec<QuestionRef<'a>> = cases
+        let free = |r: &QuestionRef<'_>| !chosen.iter().any(|c| same(c, r));
+        let mut list: Vec<QuestionRef<'a>> = cases
             .iter()
-            .filter(|(r, _, _)| r.section.block == Some(block))
             .map(|(r, _, _)| *r)
+            .filter(|r| free(r) && r.section.covers_exactly(set))
             .collect();
+        if list.is_empty() {
+            if let Some(block) = dominant_block(set) {
+                list = cases
+                    .iter()
+                    .map(|(r, _, _)| *r)
+                    .filter(|r| free(r) && r.section.block == Some(block))
+                    .collect();
+            }
+        }
         if let Some(r) = cyclic_window(&list, n, 1).first() {
             chosen.push(*r);
         }
@@ -160,10 +167,9 @@ pub(super) fn build(
 
     // Candidatas en orden estable con claves de una permutación fija.
     let mut rng = rng_from(mix_seed(base_seed(), 1, 0));
-    let refs = ctx
-        .catalog
-        .all_questions()
-        .filter(|r| r.section.kind == SectionKind::Theory && r.question.is_gradable());
+    let refs = ctx.catalog.all_questions().filter(|r| {
+        r.bank.is_official() && r.section.kind == SectionKind::Theory && r.question.is_gradable()
+    });
     let mut pool = candidates(refs, &mut rng);
     if pool.is_empty() {
         return Err(CoreError::invalid(
@@ -233,7 +239,13 @@ pub(super) fn build(
     let mut requires_case_choice = false;
     if let Some(part) = scheme.case_part() {
         let offered = part.cases_offered.unwrap_or(2).max(1) as usize;
-        let chosen = select_cases(ctx, offered, part.questions, number);
+        let chosen = select_cases(
+            ctx,
+            &part.case_block_sets(),
+            offered,
+            part.questions,
+            number,
+        );
         for r in &chosen {
             sections.push(StoredSection {
                 id: case_section_id(&r.bank.id, &r.section.id),

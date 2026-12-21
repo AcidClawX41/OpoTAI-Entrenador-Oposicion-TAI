@@ -337,5 +337,7 @@ export function simulateDestinationsMock(
         : "Modo demo: reparto sintético de ejemplo. La app de escritorio usa los datos reales del BOE.",
     ],
     data_quality: calls.length ? "partial" : "synthetic",
+    // Misma valoración que la predicción (como el núcleo).
+    outlook: prediction.outlook,
   };
 }

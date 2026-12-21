@@ -9,6 +9,8 @@
  * completo del núcleo en Rust.
  */
 import type {
+  PlazaLevel,
+  PlazaOutlook,
   CityProbability,
   ConvocatoriaSummary,
   LocalityInfo,
@@ -47,6 +49,10 @@ export interface PredictionContext {
   dataQuality: Prediction["data_quality"];
   /** Añade el aviso de que los datos son de ejemplo. */
   syntheticNote: boolean;
+  /** Último aspirante con plaza de la referencia (2025: puesto 844 con 52,38). */
+  lastPlace?: { convocatoria: string; year: number; rank: number; grade: number } | null;
+  /** Plazas por las que compite el aspirante (en libre, las de acceso general) si se conocen. */
+  competingPlazas?: number | null;
   samples?: number;
 }
 
@@ -113,7 +119,7 @@ export function predict(performance: PartPerformance[], ctx: PredictionContext):
   const maxDirect = parts.reduce((s, p) => s + p.max, 0);
   const floorRatio = Math.max(...units.map((u) => u.unit.min_direct_ratio), 0.3);
 
-  const plazas = ctx.target.plazas_total ?? ctx.reference.plazas_total ?? 1000;
+  const plazas = ctx.competingPlazas ?? ctx.target.plazas_total ?? ctx.reference.plazas_total ?? 1000;
   const refAptos = ctx.referenceRatios.length;
   const refPresentados = ctx.reference.presentados ?? Math.round(refAptos / 0.3);
   const targetPresentados = ctx.target.presentados ?? refPresentados;
@@ -283,6 +289,72 @@ export function predict(performance: PartPerformance[], ctx: PredictionContext):
     reasoning,
     assumptions,
     data_quality: ctx.dataQuality,
+    outlook: outlookFor({
+      pPass,
+      pPlaza,
+      rank: { p10, p50, p90 },
+      plazas,
+      general: ctx.competingPlazas !== null && ctx.competingPlazas !== undefined && ctx.competingPlazas < (ctx.target.plazas_total ?? Infinity),
+      targetYear: ctx.target.year,
+      observedGrade: ctx.observedGrade,
+      lastPlace: ctx.lastPlace ?? null,
+      destinationsYear: destinations ? ctx.reference.year : null,
+      cities: destinations ? topCities.map((l) => [l.name, pPlaza > 0 ? Math.min(1, (cityHits.get(l.name) ?? 0) / K / pPlaza) : 0]) : [],
+    }),
+  };
+}
+
+/** Umbrales de la valoración de la plaza (como `prediction::text::outlook` del núcleo). */
+export const OUTLOOK_PROBABLE = 0.7;
+export const OUTLOOK_DOUBTFUL = 0.3;
+
+const dec2 = (n: number) => formatNumber(n, 2, 2);
+
+/** «Con tu nota: plaza probable / dudosa / improbable» con los mismos textos que el núcleo. */
+export function outlookFor(o: {
+  pPass: number;
+  pPlaza: number;
+  rank: { p10: number; p50: number; p90: number };
+  plazas: number | null;
+  general: boolean;
+  targetYear: number;
+  observedGrade: number;
+  lastPlace: { convocatoria: string; year: number; rank: number; grade: number } | null;
+  destinationsYear: number | null;
+  cities: [string, number][];
+}): PlazaOutlook | null {
+  if (o.plazas === null) return null;
+  const p = o.pPlaza;
+  const [level, word]: [PlazaLevel, string] =
+    p >= OUTLOOK_PROBABLE ? ["probable", "probable"] : p >= OUTLOOK_DOUBTFUL ? ["dudosa", "dudosa"] : ["improbable", "improbable"];
+  let rankText = `Puesto estimado: ~${formatInt(o.rank.p50)} (entre ${formatInt(o.rank.p10)} y ${formatInt(o.rank.p90)} en el 80 % de los escenarios) para ${formatInt(o.plazas)} plazas${o.general ? " de acceso general" : ""} de la convocatoria ${o.targetYear}: plaza en el ${formatPercent(p)} de los escenarios.`;
+  if (o.pPass < 0.5) rankText += ` Superas todos los cortes solo en el ${formatPercent(o.pPass)} de los escenarios.`;
+  const lp = o.lastPlace;
+  const diff = lp ? o.observedGrade - lp.grade : 0;
+  const likely = o.cities.filter(([, prob]) => prob >= 0.5).slice(0, 5).map(([name]) => name);
+  const join = (xs: string[]) => (xs.length <= 1 ? (xs[0] ?? "") : `${xs.slice(0, -1).join(", ")} y ${xs[xs.length - 1]}`);
+  let destinationsText: string | null = null;
+  if (p > 0.05 && o.destinationsYear !== null) {
+    const where = likely.length
+      ? `con ese puesto podrías elegir destino en ${join(likely)}`
+      : "con ese puesto quedarían pocas plazas donde elegir: probablemente solo en las ciudades con más plazas";
+    const warning =
+      lp && lp.year !== o.destinationsYear
+        ? ` (destinos adjudicados en ${o.destinationsYear}; los de ${lp.year} aún no se han publicado)`
+        : ` (destinos adjudicados en ${o.destinationsYear})`;
+    destinationsText = `Si obtienes plaza, ${where}${warning}.`;
+  }
+  return {
+    level,
+    headline: `Con tu nota: plaza ${word}`,
+    rank_text: rankText,
+    reference_convocatoria: lp?.convocatoria ?? null,
+    reference_last_rank: lp?.rank ?? null,
+    reference_last_grade: lp?.grade ?? null,
+    reference_text: lp
+      ? `Referencia ${lp.year}: el último aspirante con plaza (puesto ${formatInt(lp.rank)}) sacó ${dec2(lp.grade)} sobre 100; tu nota: ${dec2(o.observedGrade)} (${diff >= 0 ? "+" : "−"}${dec2(Math.abs(diff))}).`
+      : null,
+    destinations_text: destinationsText,
   };
 }
 

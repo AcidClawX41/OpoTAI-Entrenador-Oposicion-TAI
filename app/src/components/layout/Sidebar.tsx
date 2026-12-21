@@ -10,6 +10,7 @@ import {
   Dices,
   House,
   Landmark,
+  Languages,
   Layers,
   PanelLeftClose,
   PanelLeftOpen,
@@ -101,6 +102,8 @@ export function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle:
   const main: NavItem[] = [
     { to: "/inicio", label: "Inicio", icon: <House /> },
     { to: "/teoria", label: "Teoría", icon: <BookOpen /> },
+    // Fuera del temario TAI (Aena / ENAIRE, no oficial).
+    { to: "/ingles", label: "Inglés técnico", icon: <Languages /> },
   ];
   const train: NavItem[] = [
     { to: "/simulacro", label: "Simulacro", icon: <Timer /> },

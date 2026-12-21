@@ -77,7 +77,7 @@ export function PartStepper({ steps, value, onChange, className }: PartStepperPr
               <span
                 className={cn(
                   "grid size-7 shrink-0 place-items-center rounded-full text-[12.5px] font-bold tabular-nums transition-colors",
-                  complete ? "bg-success text-white" : active ? "bg-accent text-accent-fg" : "bg-surface-3 text-fg-muted group-hover:text-fg",
+                  complete ? "bg-success-text text-bg" : active ? "bg-accent text-accent-fg" : "bg-surface-3 text-fg-muted group-hover:text-fg",
                 )}
                 aria-hidden
               >

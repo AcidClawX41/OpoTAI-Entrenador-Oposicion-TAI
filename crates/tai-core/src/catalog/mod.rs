@@ -6,11 +6,13 @@
 //! **mapa en memoria** ruta → bytes (`Catalog::from_files`, para los datos embebidos en el
 //! binario). Las rutas son relativas a `data/` con separador `/`:
 //! `banks/oficiales/tai-li-2024.json`, `banks/assets/tai-li-2024/q12.png`,
-//! `meta/scoring.json`, `meta/destinos/li-2024.json`, `teoria/index.json`, `teoria/IV.7.md`…
+//! `meta/scoring.json`, `meta/destinos/li-2024.json`, `teoria/index.json`, `teoria/IV.7.md`,
+//! `extra/ingles-tecnico/index.json`, `extra/ingles-tecnico/01-vocabulario.md`…
 //!
 //! La carga nunca falla por datos defectuosos: los ficheros que no se pueden leer se omiten
 //! y el problema queda en el [`ValidationReport`]. Si faltan ficheros de `data/meta`, se usan
-//! los valores por defecto de [`crate::defaults`]; si falta `data/teoria`, no hay teoría.
+//! los valores por defecto de [`crate::defaults`]; si falta `data/teoria`, no hay teoría, y si
+//! falta `data/extra`, no hay módulos extra.
 
 mod media;
 mod validate;
@@ -25,9 +27,9 @@ use serde::de::DeserializeOwned;
 use crate::defaults;
 use crate::error::{CoreError, CoreResult};
 use crate::model::{
-    Bank, BankKind, BlockId, Convocatoria, ConvocatoriasFile, DestinosFile, LocalidadesFile,
-    Question, ScoringFile, ScoringScheme, Section, TemarioFile, TheoryEntry, TheoryIndexFile,
-    TierDef,
+    Bank, BankKind, BlockId, Convocatoria, ConvocatoriasFile, DestinosFile, ExtraChapterEntry,
+    ExtraIndexFile, LocalidadesFile, Question, ScoringFile, ScoringScheme, Section, TemarioFile,
+    TheoryEntry, TheoryIndexFile, TierDef, TopicPriorityEntry, TopicPriorityFile,
 };
 
 pub use media::{mime_for, strip_images};
@@ -59,6 +61,21 @@ impl QuestionRef<'_> {
     }
 }
 
+/// Módulo de teoría extra (fuera del temario TAI) con el Markdown de sus capítulos.
+#[derive(Debug, Clone)]
+pub struct ExtraContent {
+    pub index: ExtraIndexFile,
+    /// Capítulos del índice con fichero, en el orden del índice.
+    pub chapters: Vec<(ExtraChapterEntry, String)>,
+}
+
+impl ExtraContent {
+    /// Capítulo por id.
+    pub fn chapter(&self, id: &str) -> Option<&(ExtraChapterEntry, String)> {
+        self.chapters.iter().find(|(e, _)| e.id == id)
+    }
+}
+
 /// Qué ficheros de `data/meta` se han cargado (el resto usa valores por defecto).
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct MetaPresence {
@@ -85,6 +102,10 @@ pub struct Catalog {
     /// Entradas del índice de teoría con su Markdown disponible (orden del temario).
     theory: Vec<(TheoryEntry, String)>,
     theory_updated: Option<String>,
+    /// Prioridad de estudio por tema (`meta/prioridad-temas.json`, opcional).
+    priorities: Vec<TopicPriorityEntry>,
+    /// Módulos de teoría extra (`extra/<módulo>/…`), por id.
+    extras: Vec<ExtraContent>,
     presence: MetaPresence,
     report: ValidationReport,
     /// Data URI ya codificados (compartidos entre clones).
@@ -132,7 +153,7 @@ impl Catalog {
             )));
         }
         let mut files: Vec<(String, Cow<'static, [u8]>)> = Vec::new();
-        for sub in ["banks", "meta", "teoria"] {
+        for sub in ["banks", "meta", "teoria", "extra"] {
             let dir = root.join(sub);
             if dir.is_dir() {
                 collect_dir(&dir, sub, &mut files)?;
@@ -164,7 +185,11 @@ impl Catalog {
         let mut localidades = None;
         let mut destinos = Vec::new();
         let mut theory_index: Option<TheoryIndexFile> = None;
+        let mut priorities: Option<TopicPriorityFile> = None;
         let mut theory_files: HashMap<String, String> = HashMap::new();
+        // `extra/<módulo>/index.json` y `extra/<módulo>/<fichero>.md`, por módulo.
+        let mut extra_indexes: BTreeMap<String, ExtraIndexFile> = BTreeMap::new();
+        let mut extra_files: HashMap<(String, String), String> = HashMap::new();
 
         for (path, bytes) in sorted {
             let file_name = path.rsplit('/').next().unwrap_or_default();
@@ -185,6 +210,10 @@ impl Catalog {
                     "convocatorias.json" => convocatorias = parse_json(&path, &bytes, &mut report),
                     "temario.json" => temario = parse_json(&path, &bytes, &mut report),
                     "localidades.json" => localidades = parse_json(&path, &bytes, &mut report),
+                    // Opcional: si falta o no se puede leer, la teoría sale sin prioridad.
+                    "prioridad-temas.json" => {
+                        priorities = parse_json(&path, &bytes, &mut report);
+                    }
                     _ if rel.starts_with("destinos/") && rel.ends_with(".json") => {
                         if let Some(d) = parse_json::<DestinosFile>(&path, &bytes, &mut report) {
                             destinos.push((rel.to_string(), d));
@@ -210,10 +239,32 @@ impl Catalog {
                         ),
                     }
                 }
+            } else if let Some(rel) = path.strip_prefix("extra/") {
+                let Some((module, file)) = rel.split_once('/') else {
+                    continue;
+                };
+                if file == "index.json" {
+                    if let Some(index) = parse_json(&path, &bytes, &mut report) {
+                        extra_indexes.insert(module.to_string(), index);
+                    }
+                } else if file.ends_with(".md") && !file.contains('/') {
+                    match String::from_utf8(bytes.into_owned()) {
+                        Ok(text) => {
+                            extra_files.insert((module.to_string(), file.to_string()), text);
+                        }
+                        Err(_) => report.push(
+                            Severity::Error,
+                            IssueKind::Parse,
+                            &path,
+                            "el fichero de teoría extra no está en UTF-8",
+                        ),
+                    }
+                }
             }
         }
         let theory_updated = theory_index.as_ref().and_then(|t| t.updated.clone());
         let theory = collect_theory(theory_index, theory_files, &mut report);
+        let extras = collect_extras(extra_indexes, extra_files, &mut report);
 
         let presence = MetaPresence {
             scoring: scoring.is_some(),
@@ -261,6 +312,8 @@ impl Catalog {
             theory_assets,
             theory,
             theory_updated,
+            priorities: priorities.map(|p| p.topics).unwrap_or_default(),
+            extras,
             presence,
             report,
             media_cache: Arc::default(),
@@ -571,9 +624,36 @@ impl Catalog {
         self.theory.iter().find(|(e, _)| e.topic == topic)
     }
 
+    /// Módulos de teoría extra (fuera del temario TAI), por id.
+    pub fn extras(&self) -> &[ExtraContent] {
+        &self.extras
+    }
+
+    /// Módulo de teoría extra por id (p. ej. `"ingles-tecnico"`).
+    pub fn extra(&self, id: &str) -> Option<&ExtraContent> {
+        self.extras.iter().find(|m| m.index.id == id)
+    }
+
     /// Fecha de actualización del índice de teoría.
     pub fn theory_updated(&self) -> Option<&str> {
         self.theory_updated.as_deref()
+    }
+
+    /// Prioridad de estudio de un tema y fracción (0–1) de las preguntas oficiales de 2023-2025 que
+    /// fueron de ese tema (`None` sin `meta/prioridad-temas.json`).
+    pub fn topic_priority(&self, topic: &str) -> Option<(&TopicPriorityEntry, f64)> {
+        let entry = self.priorities.iter().find(|p| p.topic == topic)?;
+        let recent: u32 = self
+            .priorities
+            .iter()
+            .map(|p| p.official_questions.recent_2023_2025)
+            .sum();
+        let share = if recent > 0 {
+            f64::from(entry.official_questions.recent_2023_2025) / f64::from(recent)
+        } else {
+            0.0
+        };
+        Some((entry, share))
     }
 
     /// Número de preguntas (titulares y reservas) clasificadas en un tema.
@@ -656,6 +736,55 @@ fn collect_theory(
             .unwrap_or(u32::MAX);
         (block, number)
     });
+    out
+}
+
+/// Une el índice de cada módulo extra con sus capítulos (descarta los capítulos sin fichero o
+/// repetidos y los índices cuyo `id` no coincide con la carpeta).
+fn collect_extras(
+    indexes: BTreeMap<String, ExtraIndexFile>,
+    mut files: HashMap<(String, String), String>,
+    report: &mut ValidationReport,
+) -> Vec<ExtraContent> {
+    let mut out = Vec::new();
+    for (module, mut index) in indexes {
+        let where_ = format!("extra/{module}/index.json");
+        if index.id != module {
+            report.push(
+                Severity::Error,
+                IssueKind::Integrity,
+                &where_,
+                format!(
+                    "el id del módulo «{}» no coincide con su carpeta «{module}»",
+                    index.id
+                ),
+            );
+            continue;
+        }
+        let mut chapters: Vec<(ExtraChapterEntry, String)> = Vec::new();
+        for entry in std::mem::take(&mut index.chapters) {
+            if chapters.iter().any(|(e, _)| e.id == entry.id) {
+                report.push(
+                    Severity::Error,
+                    IssueKind::Integrity,
+                    &where_,
+                    format!("capítulo repetido «{}»", entry.id),
+                );
+                continue;
+            }
+            match files.remove(&(module.clone(), entry.file.clone())) {
+                Some(content) => chapters.push((entry, content)),
+                None => report.push(
+                    Severity::Warning,
+                    IssueKind::Reference,
+                    &format!("extra/{module}/{}", entry.file),
+                    "el índice cita un capítulo que no existe",
+                ),
+            }
+        }
+        index.chapters = chapters.iter().map(|(e, _)| e.clone()).collect();
+        out.push(ExtraContent { index, chapters });
+    }
     out
 }
 

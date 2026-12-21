@@ -1,6 +1,6 @@
-# III.9 · Repositorios, generación de código y documentación, metodologías, pruebas y control de versiones
+# III.9 · Repositorios, generación de código y documentación, metodologías clásicas y ágiles, integración continua, pruebas y control de versiones
 
-Este tema recoge las herramientas y métodos con los que se **organiza el trabajo de desarrollo**: los **repositorios** (su estructura y actualización), la **generación de código y documentación**, las **metodologías de desarrollo** (Métrica v3, ciclos de vida clásicos y métodos ágiles como Scrum), las **pruebas** del software, los **programas de control de versiones** (Git, Subversion) y las **plataformas de desarrollo colaborativo** (GitHub, GitLab) con su integración continua. En el examen se pregunta en el cuestionario (definiciones de Métrica, Scrum, Manifiesto Ágil, comandos y conceptos de Git) y en todos los supuestos del bloque III (comandos de Git, herramientas de pruebas y de calidad, ficheros de configuración).
+Este tema recoge las herramientas y métodos con los que se **organiza el trabajo de desarrollo**: los **repositorios** (su estructura y actualización), la **generación de código y documentación**, las **metodologías de desarrollo** (Métrica v3, ciclos de vida clásicos y métodos ágiles como Scrum), las **pruebas** del software, los **programas de control de versiones** (Git, Subversion) y las **plataformas de desarrollo colaborativo** (GitHub, GitLab) con su integración continua. El programa de 2026 detalla las metodologías («**enfoques clásicos y ágiles**») y añade los «**modelos de integración continua: herramientas y aplicaciones**». En el examen se pregunta en el cuestionario (definiciones de Métrica, Scrum, Manifiesto Ágil, comandos y conceptos de Git) y en todos los supuestos del bloque III (comandos de Git, herramientas de pruebas y de calidad, ficheros de configuración).
 
 ## Repositorios: estructura y actualización
 
@@ -209,6 +209,25 @@ Prácticas habituales (no obligatorias en la Guía): **historias de usuario** (�
 | **TDD** (desarrollo guiado por pruebas) | Ciclo **rojo → verde → refactorizar**: primero la prueba que falla, luego el código mínimo, después mejorar |
 | **BDD** (desarrollo guiado por comportamiento) | Escenarios en lenguaje natural con **Gherkin** (*Given-When-Then*, «Dado-Cuando-Entonces») automatizados con **Cucumber** |
 
+### Enfoques clásicos frente a ágiles
+
+El programa de 2026 habla de «Metodologías de desarrollo de aplicaciones: **enfoques clásicos y ágiles**». La diferencia de fondo es cómo se trata la incertidumbre:
+
+| Aspecto | **Clásico** (predictivo, «en cascada»: Métrica v3, cascada, V) | **Ágil** (adaptativo, iterativo: Scrum, XP, Kanban) |
+|---|---|---|
+| Planificación | **Completa al principio**; se sigue el plan | **Continua**: se replanifica en cada iteración |
+| Requisitos | Se **cierran y se firman** antes de diseñar; el cambio es una excepción con un procedimiento formal | Se **descubren** sobre la marcha; el cambio es bienvenido incluso tarde |
+| Qué es fijo | El **alcance**; el plazo y el coste se estiman a partir de él | El **plazo y el coste** (iteraciones y equipo fijos); el alcance varía |
+| Entregas | **Una entrega final** tras pasar por todas las fases | **Incrementos frecuentes** de *software* que funciona (semanas) |
+| Documentación | **Exhaustiva**: es un producto de cada fase | La **necesaria**; se valora más el *software* que funciona |
+| Cliente | Participa al principio (requisitos) y al final (aceptación) | Colabora **continuamente** (Product Owner) |
+| Pruebas | Fase propia hacia el final (en V, planificadas desde el principio) | **Continuas** y automatizadas en cada iteración (TDD, CI) |
+| Medida del progreso | Fases e hitos cumplidos, documentos aprobados | **Software funcionando** |
+| Riesgo | Los errores de requisitos se descubren tarde y son caros | Se detectan pronto, en cada demostración |
+| Encaja mejor en | Requisitos estables y bien conocidos, contratos cerrados, entornos muy regulados o críticos | Requisitos inciertos o cambiantes, productos digitales que evolucionan |
+
+En la práctica abundan los **modelos híbridos**: planificación y contratación clásicas con desarrollo en *sprints* (a veces llamado *water‑scrum‑fall*), o Métrica v3 adaptada a ciclos iterativos. Métrica v3 no impone el ciclo en cascada: admite desarrollos iterativos e incrementales.
+
 **Matriz RACI** (gestión de proyectos; pregunta de 2026): asigna para cada tarea quién es ***Responsible*** (la ejecuta), ***Accountable*** (rinde cuentas y aprueba; uno solo por tarea), ***Consulted*** (se le consulta) e ***Informed*** (se le informa). Otras técnicas de gestión de Métrica: **PERT**, **Gantt**, **WBS** (estructura de descomposición del trabajo) y estimación por **puntos función** (Albrecht, Mark II).
 
 ## Pruebas
@@ -389,6 +408,30 @@ Otras utilidades: **`.gitignore`**, *hooks* (`pre-commit`, `pre-push`), submódu
 - **Entrega continua** (*continuous delivery*): el *software* está siempre listo para desplegarse; el paso a producción es una decisión manual. **Despliegue continuo** (*continuous deployment*): cada cambio que supera las pruebas se despliega automáticamente.
 - **Canalización** (***pipeline***): etapas automatizadas (compilar, probar, analizar calidad y seguridad, empaquetar, desplegar en preproducción y producción).
 
+![Canalización de CI/CD: el desarrollador hace commit en el repositorio, lo que dispara la compilación, las pruebas unitarias y el análisis de calidad y seguridad, y se genera un artefacto versionado en el registro; esa es la integración continua. Después se despliega en un entorno de pruebas o preproducción con pruebas de aceptación; si el paso a producción requiere aprobación manual es entrega continua, y si es automático, despliegue continuo. Si una etapa falla, la build se rompe y se avisa al equipo para corregirla enseguida](diagramas/III.9-cicd.svg)
+
+*Figura: la integración continua acaba en un artefacto probado; la entrega continua lo deja listo para producción y el despliegue continuo lo publica sin intervención.*
+
+**Prácticas de la integración continua** (Martin Fowler, artículo «Continuous Integration», 2000, revisado en 2006):
+
+- un **único repositorio** con todo lo necesario para construir;
+- **compilación automatizada** y **autoverificada** (la *build* ejecuta las pruebas);
+- todos **integran en la rama principal al menos una vez al día**, y cada integración se compila en una máquina de integración;
+- una *build* **rota** se **arregla de inmediato** (es la prioridad del equipo);
+- la *build* debe ser **rápida** (unos diez minutos) y las pruebas, en un **entorno parecido al de producción**;
+- cualquiera puede obtener el último ejecutable y **ver el estado** de la *build*;
+- el **despliegue** también se **automatiza**.
+
+**Modelos de ramas e integración**:
+
+| Modelo | Idea | Encaja con |
+|---|---|---|
+| ***Trunk‑based development*** | Todos integran en la rama principal (*trunk* o `main`) con ramas muy cortas (horas o un día); lo no terminado se oculta con **conmutadores de funcionalidad** (*feature flags*) | CI y despliegue continuo |
+| **GitHub Flow** | Una rama por cambio, *pull request* con revisión y CI, fusión en `main` y despliegue | Equipos pequeños, web |
+| **GitFlow** (Vincent Driessen, 2010) | Ramas `main` y `develop` permanentes, más ramas `feature/`, `release/` y `hotfix/` | Versiones planificadas; más lento para la CI |
+
+**Estrategias de despliegue**: **azul‑verde** (*blue‑green*: dos entornos idénticos y se cambia el tráfico de uno a otro), **canario** (*canary*: la versión nueva llega primero a una pequeña parte de los usuarios), **progresivo** (*rolling*: se sustituyen las instancias poco a poco) y **vuelta atrás** (*rollback*) automática si algo falla. Las métricas **DORA** miden el rendimiento de la entrega: **frecuencia de despliegue**, **tiempo de entrega de los cambios**, **tasa de fallos de los cambios** y **tiempo de recuperación**.
+
 | Herramienta | Configuración |
 |---|---|
 | **Jenkins** | Servidor de automatización de código abierto; ***pipelines*** definidos en un **`Jenkinsfile`** (supuesto de 2023) |
@@ -396,6 +439,9 @@ Otras utilidades: **`.gitignore`**, *hooks* (`pre-commit`, `pre-push`), submódu
 | **GitLab CI/CD** | Fichero **`.gitlab-ci.yml`** en la raíz y ejecutores (*runners*) |
 | Azure Pipelines | `azure-pipelines.yml` |
 | Argo CD, Flux | Despliegue **GitOps** en Kubernetes |
+| Otras | CircleCI, Travis CI, TeamCity (JetBrains), Bamboo (Atlassian), Tekton |
+
+Herramientas que se integran en la canalización: **SonarQube** (calidad y deuda técnica del código, «quality gates»), **Nexus** y **Artifactory** (repositorios de artefactos), **Harbor** (registro de contenedores), **Docker** (empaquetado, tema IV.3), **Terraform** y **Ansible** (infraestructura como código) y **OWASP Dependency‑Check** o Trivy (vulnerabilidades de dependencias e imágenes). **Jenkins** nació en 2011 como bifurcación de **Hudson** (Sun) y define sus *pipelines* en **Groovy**, en sintaxis **declarativa** o *scripted*.
 
 ```yaml
 # .github/workflows/ci.yml
@@ -444,6 +490,10 @@ Patrón: en el cuestionario, definiciones literales de Métrica v3 y del Manifie
 
 ## Trampas habituales
 
+- **Clásico frente a ágil**: en el clásico se fija el **alcance** y se estiman plazo y coste; en el ágil se fijan **plazo y coste** (iteraciones y equipo) y varía el alcance. Ágil **no** significa «sin documentación» ni «sin planificación».
+- **Entrega continua** ≠ **despliegue continuo**: en la entrega el paso a producción es **manual**; en el despliegue, **automático**. La **integración continua** acaba en un artefacto compilado y probado.
+- **Integración continua** exige integrar en la rama principal **al menos a diario** con *build* y pruebas automáticas; una *build* rota se arregla **antes** que cualquier otra cosa. Las ramas largas de GitFlow la dificultan; el *trunk‑based development* la favorece.
+- **Despliegue canario**: la versión nueva llega primero a pocos usuarios; **azul‑verde**: dos entornos completos y se conmuta el tráfico.
 - **`git fetch`** descarga y actualiza las ramas remotas **sin integrar**; **`git pull`** descarga **e integra**; **`git push`** sube.
 - **Staged** = preparado para el próximo *commit* (no «subido al servidor» ni «con conflictos»).
 - **`git commit`** guarda en el repositorio **local**; para compartirlo hace falta `push`.
@@ -463,6 +513,8 @@ Patrón: en el cuestionario, definiciones literales de Métrica v3 y del Manifie
 
 ## Repaso rápido
 
+- Clásico (predictivo: planificación completa, requisitos cerrados, entrega final) frente a ágil (adaptativo: iteraciones, cambio bienvenido, incrementos frecuentes); modelos híbridos.
+- CI (Fowler): repositorio único, *build* automática y autoverificada, integración diaria en la rama principal, arreglar la *build* rota de inmediato; *trunk‑based*, GitHub Flow y GitFlow; azul‑verde, canario y progresivo; métricas DORA.
 - Repositorio = archivos + historial completo; tipos: código, artefactos (Nexus, Artifactory), contenedores, paquetes, CASE, CTT.
 - Ley 40/2015: consultar el directorio general de aplicaciones antes de desarrollar y reutilizar si existe solución (art. 157); directorios actualizados (art. 158).
 - CASE: Upper (análisis), Lower (código), I-CASE (integradas); MDA: CIM → PIM → PSM → código.
@@ -493,6 +545,7 @@ Patrón: en el cuestionario, definiciones literales de Métrica v3 y del Manifie
 - GitHub Docs, sintaxis de los *workflows* de GitHub Actions: https://docs.github.com/es/actions/reference/workflows-and-actions/workflow-syntax
 - GitLab Docs, `.gitlab-ci.yml`: https://docs.gitlab.com/ci/yaml/
 - Jenkins, *Pipeline*: https://www.jenkins.io/doc/book/pipeline/
+- Martin Fowler, *Continuous Integration*: https://martinfowler.com/articles/continuousIntegration.html
 - JUnit, guía de usuario: https://docs.junit.org/current/user-guide/
 - NUnit, documentación: https://docs.nunit.org/
 - Semantic Versioning 2.0.0: https://semver.org/lang/es/

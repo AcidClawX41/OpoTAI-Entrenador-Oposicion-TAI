@@ -7,7 +7,7 @@
 //! `crates/tai-core`.
 //!
 //! - Datos **embebidos** en el binario con `include_dir!` (`data/banks`, `data/meta`,
-//!   `data/teoria`).
+//!   `data/teoria`, `data/extra`).
 //! - Progreso del usuario en `app_data_dir()/opotai.sqlite3`.
 //! - Los comandos son `async` y ejecutan el motor en un hilo de bloqueo, así que nunca
 //!   bloquean el hilo principal ni la interfaz.
@@ -20,9 +20,9 @@ use std::sync::{Arc, Mutex, PoisonError};
 use include_dir::{Dir, DirEntry, include_dir};
 use tai_core::api::{
     ActiveAttempt, AnswerFeedback, AppInfo, AttemptResult, AttemptSummary, CalculatorResult,
-    CatalogInfo, DestinationSimulation, ExamPaper, ExamSpec, Letter, LocalityInfo,
-    ManualGradeInput, Profile, ProfileStats, ProgressPayload, RandomDraw, ReviewSummary, Settings,
-    TheorySummary, TheoryTopic,
+    CatalogInfo, DestinationSimulation, ExamPaper, ExamSpec, ExtraChapter, ExtraModule, Letter,
+    LocalityInfo, ManualGradeInput, Profile, ProfileStats, ProgressPayload, RandomDraw,
+    ReviewSummary, Settings, TheorySummary, TheoryTopic,
 };
 use tai_core::{ApiError, Catalog, CoreResult, Database, Engine, EngineOptions};
 use tauri::{Manager, State};
@@ -33,6 +33,8 @@ static BANKS: Dir<'static> = include_dir!("$CARGO_MANIFEST_DIR/../../data/banks"
 static META: Dir<'static> = include_dir!("$CARGO_MANIFEST_DIR/../../data/meta");
 /// Teoría por tema.
 static TEORIA: Dir<'static> = include_dir!("$CARGO_MANIFEST_DIR/../../data/teoria");
+/// Teoría extra, fuera del temario TAI (p. ej. inglés técnico).
+static EXTRA: Dir<'static> = include_dir!("$CARGO_MANIFEST_DIR/../../data/extra");
 
 /// Recorre un directorio embebido y añade sus ficheros con rutas relativas a `data/`.
 fn collect(dir: &'static Dir<'static>, prefix: &str, out: &mut Vec<(String, Cow<'static, [u8]>)>) {
@@ -53,6 +55,7 @@ fn embedded_files() -> Vec<(String, Cow<'static, [u8]>)> {
     collect(&BANKS, "banks", &mut files);
     collect(&META, "meta", &mut files);
     collect(&TEORIA, "teoria", &mut files);
+    collect(&EXTRA, "extra", &mut files);
     files
 }
 
@@ -106,6 +109,26 @@ async fn get_theory_index(state: State<'_, AppState>) -> Result<Vec<TheorySummar
 #[tauri::command(rename_all = "snake_case")]
 async fn get_theory(state: State<'_, AppState>, topic_id: String) -> Result<TheoryTopic, ApiError> {
     with_engine(&state, move |e| e.get_theory(&topic_id)).await
+}
+
+#[tauri::command(rename_all = "snake_case")]
+async fn get_extra_index(
+    state: State<'_, AppState>,
+    module_id: String,
+) -> Result<ExtraModule, ApiError> {
+    with_engine(&state, move |e| e.get_extra_index(&module_id)).await
+}
+
+#[tauri::command(rename_all = "snake_case")]
+async fn get_extra_chapter(
+    state: State<'_, AppState>,
+    module_id: String,
+    chapter_id: String,
+) -> Result<ExtraChapter, ApiError> {
+    with_engine(&state, move |e| {
+        e.get_extra_chapter(&module_id, &chapter_id)
+    })
+    .await
 }
 
 // ───────────────────────────── Perfiles y ajustes ─────────────────────────────
@@ -386,6 +409,8 @@ pub fn run() {
             list_localities,
             get_theory_index,
             get_theory,
+            get_extra_index,
+            get_extra_chapter,
             list_profiles,
             create_profile,
             update_profile,
@@ -433,5 +458,19 @@ mod tests {
         let catalog = Catalog::from_files(files);
         assert_eq!(catalog.report().parse_errors().count(), 0);
         assert!(!catalog.default_scheme().parts.is_empty());
+    }
+
+    #[test]
+    fn embedded_extra_theory_loads_when_present() {
+        let catalog = Catalog::from_files(embedded_files());
+        if let Some(extra) = catalog.extra("ingles-tecnico") {
+            assert!(!extra.chapters.is_empty());
+            assert!(
+                extra
+                    .chapters
+                    .iter()
+                    .all(|(_, content)| !content.trim().is_empty())
+            );
+        }
     }
 }

@@ -2,13 +2,16 @@
 // Copyright (C) 2026 Eric Valls Gramunt
 //! Simulacro con el formato de un esquema oficial.
 //!
-//! 1.ª parte: preguntas no anuladas de las secciones `theory` de todos los bancos,
+//! Solo preguntas de **exámenes oficiales** (los bancos de práctica y experimentales no entran).
+//!
+//! 1.ª parte: preguntas no anuladas de las secciones `theory` de los bancos oficiales,
 //! estratificadas por bloque según el reparto de la 1.ª parte del examen oficial más reciente
 //! con temas asignados (si no hay temas, muestreo uniforme). Se evitan duplicados, se priorizan
 //! las no vistas (`prefer_unseen`) y se evitan las desfasadas salvo que falten.
 //!
-//! 2.ª parte: `cases_offered` supuestos (uno del bloque III y otro del IV si existen,
-//! preferentemente no vistos) con sus preguntas; las anuladas se sustituyen por reservas en
+//! 2.ª parte: `cases_offered` supuestos, uno por cada combinación de bloques de `case_blocks`
+//! (hasta 2025, uno del bloque III y otro del IV; en el formato 2026 no hay supuestos oficiales
+//! mixtos y se usa uno oficial del bloque dominante), preferentemente no vistos, con sus preguntas; las anuladas se sustituyen por reservas en
 //! orden para mantener el número de preguntas, como haría el tribunal.
 
 use std::collections::BTreeMap;
@@ -22,7 +25,7 @@ use super::{
 use crate::api::{ExamMode, FeedbackMode};
 use crate::catalog::{Catalog, QuestionRef};
 use crate::error::{CoreError, CoreResult};
-use crate::model::{Access, BankKind, BlockId, Section, SectionKind};
+use crate::model::{Access, Bank, BankKind, BlockId, Section, SectionKind};
 use crate::paper::{PAPER_FORMAT_VERSION, StoredPaper, StoredQuestion, StoredSection};
 
 /// Opciones del simulacro.
@@ -181,17 +184,43 @@ pub(super) fn retain_fitting_cases<T>(
     }
 }
 
-fn select_cases<'a>(
+/// Supuestos elegidos para la 2.ª parte y si alguno sustituye a una combinación de bloques que
+/// no había (p. ej. un supuesto oficial del bloque III en lugar de uno de «II + III»).
+pub(super) struct ChosenCases<'a> {
+    pub cases: Vec<QuestionRef<'a>>,
+    pub substituted: bool,
+}
+
+/// Bloque que sustituye a una combinación sin supuestos: el último distinto del II (el que
+/// distingue los dos supuestos del formato 2026) o el último de la lista.
+pub(super) fn dominant_block(set: &[BlockId]) -> Option<BlockId> {
+    set.iter()
+        .rev()
+        .find(|b| **b != BlockId::II)
+        .or(set.last())
+        .copied()
+}
+
+/// Elige `offered` supuestos: uno por cada combinación de `sets` (la sección debe cubrir
+/// exactamente esos bloques; si no hay ninguno, uno de su bloque dominante) y, si faltan, los
+/// siguientes por prioridad. `allow` decide qué bancos entran. Preferencia: menos vistos (si
+/// `prefer_unseen`), oficiales antes que experimentales y azar.
+pub(super) fn select_cases_for_sets<'a>(
     ctx: &BuildContext<'a>,
+    sets: &[Vec<BlockId>],
     offered: usize,
     size: u32,
     prefer_unseen: bool,
     rng: &mut rand_chacha::ChaCha8Rng,
-) -> Vec<QuestionRef<'a>> {
+    allow: &dyn Fn(&Bank) -> bool,
+) -> ChosenCases<'a> {
     // Representante de cada supuesto: su primera pregunta (para banco y sección).
-    let mut cases: Vec<(QuestionRef<'a>, f64, u64)> = Vec::new();
+    let mut cases: Vec<(QuestionRef<'a>, f64, bool, u64)> = Vec::new();
     for r in ctx.catalog.all_questions() {
         if r.section.kind != SectionKind::Case || r.is_reserve || r.loc.index != 0 {
+            continue;
+        }
+        if !allow(r.bank) {
             continue;
         }
         let questions = case_questions(r.section);
@@ -200,37 +229,82 @@ fn select_cases<'a>(
         }
         let seen =
             questions.iter().filter(|q| ctx.seen(&q.id)).count() as f64 / questions.len() as f64;
-        cases.push((r, if prefer_unseen { seen } else { 0.0 }, rng.next_u64()));
+        cases.push((
+            r,
+            if prefer_unseen { seen } else { 0.0 },
+            !r.bank.is_official(),
+            rng.next_u64(),
+        ));
     }
-    retain_fitting_cases(&mut cases, offered, size, |(r, _, _)| r.section);
-    cases.sort_by(|a, b| a.1.total_cmp(&b.1).then(a.2.cmp(&b.2)));
+    retain_fitting_cases(&mut cases, offered, size, |(r, _, _, _)| r.section);
+    cases.sort_by(|a, b| a.1.total_cmp(&b.1).then(a.2.cmp(&b.2)).then(a.3.cmp(&b.3)));
+    let same = |a: &QuestionRef<'_>, b: &QuestionRef<'_>| {
+        a.bank.id == b.bank.id && a.section.id == b.section.id
+    };
     let mut chosen: Vec<QuestionRef<'a>> = Vec::new();
-    for block in [BlockId::III, BlockId::IV] {
+    let mut substituted = false;
+    for set in sets {
         if chosen.len() >= offered {
             break;
         }
-        if let Some((r, _, _)) = cases.iter().find(|(r, _, _)| {
-            r.section.block == Some(block)
-                && !chosen
-                    .iter()
-                    .any(|c| c.bank.id == r.bank.id && c.section.id == r.section.id)
-        }) {
-            chosen.push(*r);
-        }
-    }
-    for (r, _, _) in &cases {
-        if chosen.len() >= offered {
-            break;
-        }
-        if !chosen
+        let free = |r: &QuestionRef<'_>| !chosen.iter().any(|c| same(c, r));
+        let exact = cases
             .iter()
-            .any(|c| c.bank.id == r.bank.id && c.section.id == r.section.id)
-        {
+            .map(|(r, _, _, _)| *r)
+            .find(|r| free(r) && r.section.covers_exactly(set));
+        let pick = exact.or_else(|| {
+            let block = dominant_block(set)?;
+            let alt = cases
+                .iter()
+                .map(|(r, _, _, _)| *r)
+                .find(|r| free(r) && r.section.block == Some(block));
+            substituted |= alt.is_some();
+            alt
+        });
+        if let Some(r) = pick {
+            chosen.push(r);
+        }
+    }
+    for (r, _, _, _) in &cases {
+        if chosen.len() >= offered {
+            break;
+        }
+        if !chosen.iter().any(|c| same(c, r)) {
             chosen.push(*r);
         }
     }
-    chosen.sort_by_key(|r| block_rank(r.section.block));
+    ChosenCases {
+        cases: chosen,
+        substituted,
+    }
+}
+
+/// Secciones de supuesto del examen generado para los supuestos elegidos.
+pub(super) fn case_sections(
+    part: &crate::model::ScoringPart,
+    chosen: &[QuestionRef<'_>],
+) -> Vec<StoredSection> {
     chosen
+        .iter()
+        .map(|r| StoredSection {
+            id: case_section_id(&r.bank.id, &r.section.id),
+            part: part.part,
+            kind: SectionKind::Case,
+            title: case_title(r),
+            block: r.section.block,
+            source_bank: Some(r.bank.id.clone()),
+            source_section: Some(r.section.id.clone()),
+            questions: case_questions(r.section)
+                .iter()
+                .enumerate()
+                .map(|(i, q)| StoredQuestion {
+                    id: q.id.clone(),
+                    display_number: (i + 1).to_string(),
+                    is_reserve: false,
+                })
+                .collect(),
+        })
+        .collect()
 }
 
 /// Genera el simulacro.
@@ -256,10 +330,11 @@ pub(super) fn build(
     }
     let mut rng = rng_from(opts.seed);
 
-    let refs = ctx
-        .catalog
-        .all_questions()
-        .filter(|r| r.section.kind == SectionKind::Theory && r.question.is_gradable());
+    // Formato oficial: solo preguntas de exámenes oficiales (nunca de bancos de práctica ni
+    // experimentales).
+    let refs = ctx.catalog.all_questions().filter(|r| {
+        r.bank.is_official() && r.section.kind == SectionKind::Theory && r.question.is_gradable()
+    });
     let pool = candidates(refs, &mut rng);
     if pool.is_empty() {
         return Err(CoreError::invalid(
@@ -296,33 +371,23 @@ pub(super) fn build(
     let case_part = scheme.case_part().cloned();
     let mut cases_to_choose = 0;
     let mut requires_case_choice = false;
+    let mut substituted_cases = false;
     if let (true, Some(part)) = (opts.include_case, case_part.as_ref()) {
         let offered = part.cases_offered.unwrap_or(2).max(1) as usize;
-        let chosen = select_cases(ctx, offered, part.questions, opts.prefer_unseen, &mut rng);
-        for r in &chosen {
-            let questions = case_questions(r.section);
-            sections.push(StoredSection {
-                id: case_section_id(&r.bank.id, &r.section.id),
-                part: part.part,
-                kind: SectionKind::Case,
-                title: case_title(r),
-                block: r.section.block,
-                source_bank: Some(r.bank.id.clone()),
-                source_section: Some(r.section.id.clone()),
-                questions: questions
-                    .iter()
-                    .enumerate()
-                    .map(|(i, q)| StoredQuestion {
-                        id: q.id.clone(),
-                        display_number: (i + 1).to_string(),
-                        is_reserve: false,
-                    })
-                    .collect(),
-            });
-        }
-        if !chosen.is_empty() {
+        let chosen = select_cases_for_sets(
+            ctx,
+            &part.case_block_sets(),
+            offered,
+            part.questions,
+            opts.prefer_unseen,
+            &mut rng,
+            &Bank::is_official,
+        );
+        substituted_cases = chosen.substituted;
+        sections.extend(case_sections(part, &chosen.cases));
+        if !chosen.cases.is_empty() {
             cases_to_choose = part.cases_to_choose.unwrap_or(1).max(1);
-            requires_case_choice = chosen.len() as u32 > cases_to_choose;
+            requires_case_choice = chosen.cases.len() as u32 > cases_to_choose;
         }
     }
     let has_cases = sections.iter().any(|s| s.kind == SectionKind::Case);
@@ -357,6 +422,12 @@ pub(super) fn build(
         } else {
             "supuesto práctico".to_string()
         });
+        if substituted_cases {
+            subtitle.push(
+                "supuestos oficiales de un solo bloque (aún no hay supuestos oficiales mixtos)"
+                    .to_string(),
+            );
+        }
     } else if opts.include_case {
         subtitle.push("sin supuestos disponibles".to_string());
     } else {

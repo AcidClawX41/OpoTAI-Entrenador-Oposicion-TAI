@@ -5,7 +5,7 @@ import { CircleCheck, Flag, LogOut, Send, TriangleAlert, Trash2 } from "lucide-r
 import type { ExamPaper } from "@/api/types";
 import { formatInt, plural } from "@/lib/format";
 import type { ExamSummary } from "@/lib/exam/summary";
-import { tabsOf } from "@/lib/exam/navigation";
+import { tabName, tabsOf } from "@/lib/exam/navigation";
 import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
 
@@ -66,7 +66,7 @@ export function SubmitDialog({ open, onClose, onConfirm, onGo, paper, summary, s
                 <span className="grid size-5 place-items-center rounded-full bg-accent text-[11px] font-bold text-accent-fg" aria-hidden>
                   {i + 1}
                 </span>
-                Parte {i + 1} · {tab === "theory" ? "Cuestionario" : "Supuesto práctico"}
+                Parte {i + 1} · {tabName(paper, tab)}
               </span>
               <span className="tabular-nums text-fg-muted">
                 {tab === "case" && summary.caseChoicePending

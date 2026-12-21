@@ -115,13 +115,13 @@
   --app-accent-hover: color-mix(in oklab, var(--app-accent) 86%, black);
 
   --app-success: #059669;
-  --app-success-text: #047857;
+  --app-success-text: #065f46;
   --app-success-soft: color-mix(in oklab, #059669 10%, transparent);
   --app-danger: #e11d48;
   --app-danger-text: #be123c;
   --app-danger-soft: color-mix(in oklab, #e11d48 9%, transparent);
   --app-warning: #d97706;
-  --app-warning-text: #a16207;
+  --app-warning-text: #854d0e;
   --app-warning-soft: color-mix(in oklab, #f59e0b 13%, transparent);
   --app-info: #0284c7;
   --app-info-text: #0369a1;

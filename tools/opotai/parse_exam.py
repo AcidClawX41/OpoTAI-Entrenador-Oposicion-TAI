@@ -27,12 +27,11 @@ de autor se emite un aviso, y si desaparece una pregunta con contenido de autor 
 from __future__ import annotations
 
 import argparse
-import re
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .answer_key import AnswerKey, Entry, compile_markers, read_answer_key
+from .answer_key import AnswerKey, key_from_letters, load_answer_key
 from .bankio import (
     AUTHOR_DEFAULTS,
     AUTHOR_FIELDS,
@@ -121,17 +120,10 @@ def _new_question(id_: str, pq: ParsedQuestion) -> dict:
 
 def own_answer_key(cfg: dict) -> AnswerKey:
     """``own_answer_key``: {"p2-s1": {"questions": "ABCD…", "reserve": "ABC"}, …} (espacios ignorados)."""
-    key = AnswerKey()
-    for sid, parts in cfg["own_answer_key"].items():
-        key.sections[sid] = {"questions": {}, "reserve": {}}
-        key.order.append(sid)
-        for name in ("questions", "reserve"):
-            letters = re.sub(r"\s+", "", parts.get(name, ""))
-            for i, ch in enumerate(letters, 1):
-                if ch not in "ABCD":
-                    raise BuildError(f"own_answer_key {sid}/{name} #{i}: {ch!r} no es A-D")
-                key.sections[sid][name][i] = Entry(number=i, answer=ch, raw=ch)
-    return key
+    try:
+        return key_from_letters(cfg["own_answer_key"])
+    except ValueError as exc:
+        raise BuildError(f"own_answer_key {exc}") from exc
 
 
 def build_bank(
@@ -187,13 +179,8 @@ def build_bank(
     primary: tuple[dict, AnswerKey] | None = None
     compare_by_status: dict[str, tuple[dict, AnswerKey]] = {}
     for kd in cfg["answer_keys"]:
-        key = read_answer_key(
-            raw_path(kd["file"]),
-            compile_markers(kd["markers"]),
-            column_gap=kd.get("column_gap", 60.0),
-            segment_gap=kd.get("segment_gap", 25.0),
-        )
         try:
+            key = load_answer_key(raw_path(kd["file"]), kd)
             if kd.get("compare_only"):
                 if kd["status"] in compare_by_status:
                     compare_by_status[kd["status"]][1].merge(key, kd["file"])

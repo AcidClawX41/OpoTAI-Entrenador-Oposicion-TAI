@@ -21,6 +21,12 @@
         "sha256": "b8beaef6ea09b54b6fc60b892d2d3c1f98cd4003124021677f7e69f26863434f"
       },
       {
+        "kind": "plantilla_definitiva",
+        "title": "Plantilla definitiva de respuestas · llamamiento extraordinario (escaneada; transcrita a mano)",
+        "url": "https://sede.inap.gob.es/sites/sede/files/public/2026-10/PlantillarespuestasDefTAI-L-EXTRAORDINARIO_1E0IFRJ3RK_154AB89SD658.pdf",
+        "sha256": "a04bf1f2990e8b85215f6d7a56898f2f02d1a031688cf06e47bed0de9003c8b7"
+      },
+      {
         "kind": "plantilla_provisional",
         "title": "Plantilla provisional de respuestas · llamamiento extraordinario",
         "url": "https://sede.inap.gob.es/sites/sede/files/public/2026-07/Plantilla_respuestas_prov_TAI-L_ext_2Y6UHS3CF2_154AB89SD658.pdf",
@@ -33,9 +39,9 @@
         "sha256": "3b23a8d91fe666a4fc9f07838986a3c609e1b7ba6253c0763fbe5b554fce9e4a"
       }
     ],
-    "answer_key": "provisional",
-    "retrieved": "2026-10-11",
-    "notes": "Llamamiento extraordinario del ejercicio único (Resolución publicada el 15/07/2026, corregida el 22/07/2026) para aspirantes que no pudieron realizar el ejercicio del 23/05/2026 por causas previstas en las bases. Convocatoria: Resolución de 18 de diciembre de 2025 (BOE 22/12/2025). Respuestas según la plantilla PROVISIONAL (27/07/2026); a 11/10/2026 no se ha publicado la definitiva. El bloque de cada supuesto se asigna por su contenido (bloque III: desarrollo de sistemas; bloque IV: sistemas y comunicaciones), de acuerdo con las normas de la convocatoria (se ofrecen dos supuestos, uno de cada bloque). Ninguna pregunta anulada en la plantilla provisional."
+    "answer_key": "definitiva",
+    "retrieved": "2026-12-21",
+    "notes": "Llamamiento extraordinario del ejercicio único (Resolución publicada el 15/07/2026, corregida el 22/07/2026) para aspirantes que no pudieron realizar el ejercicio del 23/05/2026 por causas previstas en las bases. Convocatoria: Resolución de 18 de diciembre de 2025 (BOE 22/12/2025). Respuestas según la plantilla DEFINITIVA (publicada el 29/10/2026), idéntica a la provisional de 27/07/2026. La definitiva es un escaneo sin capa de texto: sus letras están transcritas a mano en la configuración («transcription») y se cotejan con la provisional. El bloque de cada supuesto se asigna por su contenido (bloque III: desarrollo de sistemas; bloque IV: sistemas y comunicaciones), de acuerdo con las normas de la convocatoria (se ofrecen dos supuestos, uno de cada bloque). Ninguna pregunta anulada en la plantilla definitiva. Sin cambios respecto a la plantilla provisional."
   },
   "sections": [
     {

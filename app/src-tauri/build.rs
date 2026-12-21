@@ -4,7 +4,12 @@ use std::path::Path;
 use std::process::Command;
 
 /// Carpetas de `data/` que se embeben en el binario con `include_dir!`.
-const EMBEDDED: [&str; 3] = ["../../data/banks", "../../data/meta", "../../data/teoria"];
+const EMBEDDED: [&str; 4] = [
+    "../../data/banks",
+    "../../data/meta",
+    "../../data/teoria",
+    "../../data/extra",
+];
 
 /// Commit corto de compilación: `OPOTAI_GIT_COMMIT` si viene definida (CI) o
 /// `git rev-parse --short HEAD`. Sin git disponible no se define (la app muestra «sin commit»).
@@ -51,13 +56,13 @@ fn watch_git_head() {
 fn main() {
     for dir in EMBEDDED {
         // `include_dir!` exige que la carpeta exista; en un clon sin datos (p. ej. sin teoría
-        // todavía) se crea vacía y la aplicación arranca igual con el catálogo vacío.
+        // o sin módulos extra todavía) se crea vacía y la aplicación arranca igual.
         if !Path::new(dir).exists() {
             if let Err(err) = std::fs::create_dir_all(dir) {
                 println!("cargo:warning=no se puede crear {dir}: {err}");
             }
         }
-        // Recompila si cambian los datos embebidos (bancos, metadatos y teoría).
+        // Recompila si cambian los datos embebidos (bancos, metadatos, teoría y extra).
         println!("cargo:rerun-if-changed={dir}");
     }
 

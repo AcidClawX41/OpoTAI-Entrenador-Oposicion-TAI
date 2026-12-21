@@ -653,6 +653,36 @@ Atajos para el examen:
 - **Formación**: programas del **CCN y del INAP** (DA 1.ª).
 - **Análisis de riesgos**: el RD exige una «metodología reconocida internacionalmente» (art. 14), sin imponer una concreta.
 
+### Guías CCN‑STIC de la serie 800
+
+El programa de 2026 cita expresamente las «**Guías CCN‑STIC 800**». Las guías **CCN‑STIC** (*Seguridad de las Tecnologías de la Información y las Comunicaciones*) son documentos del **Centro Criptológico Nacional** (CCN, adscrito al Centro Nacional de Inteligencia) que publica el **CCN‑CERT**. Las de **acceso público** se descargan gratis en su portal. El RD 311/2022 (DA 2.ª) dice que el CCN «elaborará y difundirá las correspondientes guías de seguridad […] (guías CCN‑STIC), **particularmente de la serie 800**, que se incorporarán al **conjunto documental utilizado para la realización de las auditorías** de seguridad».
+
+- **Naturaleza**: son **recomendaciones y guías de buenas prácticas**, **no** normas obligatorias. Lo obligatorio son el RD 311/2022 y sus **instrucciones técnicas de seguridad** (ITS). Pero los auditores las usan como **criterio** para verificar el cumplimiento, y algunas desarrollan una ITS.
+- **Series**: se agrupan por centenas. La **400** reúne guías generales; la **500** y la **600**, guías de configuración segura (*bastionado*) de productos y entornos, como la CCN‑STIC‑612 que citó el examen de 2016; y la **800** es la del **Esquema Nacional de Seguridad**: explica cómo implantar, auditar y certificar el ENS.
+
+**Principales guías de la serie 800** (títulos de las ediciones vigentes en 2025–2026):
+
+| Guía | Título | Para qué sirve |
+|---|---|---|
+| **801** | Responsabilidades y funciones en el ENS | Roles (responsable de la información, del servicio, de la seguridad y del sistema), comité de seguridad y modelos de gobernanza |
+| **802** | Auditoría en el ENS | Auditoría de cumplimiento frente a auditoría técnica, equipo auditor, fases e imparcialidad |
+| **803** | Valoración de sistemas en el ENS | Cómo valorar las dimensiones C, I, T, A y D y categorizar el sistema; servicios **finalistas** e **instrumentales** |
+| **804** | Medidas de implantación del ENS | Cómo aplicar cada medida del anexo II |
+| **805** | Política de seguridad de la información | Contenido, aprobación y publicación de la política; relación con la protección de datos y la IA |
+| **806** | Plan de adecuación | Pasos para adecuarse al ENS |
+| **808** | Verificación del cumplimiento en el ENS | Lista de comprobación de las medidas para el auditor |
+| **809** | Declaración y certificación de conformidad con el ENS y distintivos de cumplimiento | Declaración (BÁSICA) frente a certificación (MEDIA y ALTA) y sus distintivos |
+| **823** | Servicios en la nube (título exacto no contrastado) | Requisitos para usar o prestar servicios *cloud* conformes con el ENS (tema IV.3) |
+| **836** | Seguridad en redes privadas virtuales | VPN (preguntada en PI 2023) |
+
+En junio de 2025 el CCN actualizó la 801, la 802, la 803, la 805 y la 808 para adaptarlas al RD 311/2022.
+
+Hay más guías en la serie, por ejemplo sobre la **gestión de ciberincidentes** (817), el **informe del estado de la seguridad** (824) o la relación entre el ENS y la certificación **ISO/IEC 27001** (825). Sus títulos exactos no se han podido contrastar con el portal del CCN‑CERT al revisar este tema, así que conviene comprobarlos antes de memorizarlos.
+
+**Perfiles de cumplimiento específicos** (PCE, art. 30 del RD 311/2022): conjunto de medidas de seguridad idóneas para una categoría concreta en **determinadas entidades o sectores** (por ejemplo, las entidades locales), por el principio de proporcionalidad. Los **valida y publica el CCN**, que también se ocupa de los esquemas de acreditación de entidades que implantan configuraciones seguras.
+
+> **Trampa**: la serie 800 de las CCN‑STIC (ENS) no tiene nada que ver con la serie **SP 800** del **NIST** estadounidense, aunque los números coincidan.
+
 ## 4. Esquema Nacional de Interoperabilidad
 
 ### Concepto, norma y ámbito
@@ -1069,6 +1099,7 @@ Lo más rentable es memorizar la **tabla de medidas del anexo II con su dimensi�
 
 ## Trampas habituales
 
+- **Guías CCN‑STIC 800**: las elabora el **CCN** y son **recomendaciones**, no normas obligatorias (lo obligatorio son el RD 311/2022 y las ITS); se usan en las auditorías. 801 = responsabilidades y funciones; 802 = auditoría; 803 = valoración de sistemas; 808 = verificación del cumplimiento; 809 = declaración y certificación de conformidad; 836 = VPN.
 - **Conformidad ENS**:
   - **BÁSICA** → **autoevaluación** → **Declaración** de Conformidad;
   - **MEDIA o ALTA** → **auditoría** → **Certificación**.
@@ -1120,6 +1151,7 @@ Lo más rentable es memorizar la **tabla de medidas del anexo II con su dimensi�
 
 ## Repaso rápido
 
+- Guías CCN‑STIC 800 (ENS): las elabora y difunde el CCN (DA 2.ª RD 311/2022) y forman parte del conjunto documental de las auditorías; 801 roles, 802 auditoría, 803 valoración, 804 medidas, 805 política, 806 plan de adecuación, 808 verificación, 809 conformidad.
 - Ley 11/2007 de acceso electrónico: derogada por la LPAC. Hoy rigen las Leyes 39 y 40/2015, en vigor el 2‑10‑2016; registro, archivo y PAGe surten efectos el 2‑4‑2021.
 - RD 203/2021: Reglamento de actuación electrónica, en vigor el 2‑4‑2021. Deroga el RD 1671/2009 y fija seis principios, entre ellos la **personalización y proactividad**.
 - Art. 14 LPAC: las personas físicas eligen y cambian en todo momento. Están obligadas las personas jurídicas, las entidades sin personalidad, los profesionales colegiados, los representantes de obligados y los empleados públicos.
@@ -1141,6 +1173,8 @@ Lo más rentable es memorizar la **tabla de medidas del anexo II con su dimensi�
 
 ## Fuentes
 
+- [CCN: actualización de cinco guías CCN‑STIC de la serie 800 (17‑6‑2025)](https://www.ccn.cni.es/es/actualidad-ccn/1282-actualizacion-de-cinco-guias-ccn-stic-de-la-serie-800-conforme-al-real-decreto-311-2022-y-a-los-nuevos-retos-de-la-ciberseguridad)
+- [CCN‑CERT: guías CCN‑STIC de la serie 800 (ENS)](https://www.ccn-cert.cni.es/es/series-ccn-stic/800-guia-esquema-nacional-de-seguridad.html)
 - [Ley 39/2015, del Procedimiento Administrativo Común de las Administraciones Públicas (BOE)](https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565)
 - [Ley 40/2015, de Régimen Jurídico del Sector Público (BOE)](https://www.boe.es/buscar/act.php?id=BOE-A-2015-10566)
 - [Real Decreto 203/2021, Reglamento de actuación y funcionamiento del sector público por medios electrónicos (BOE)](https://www.boe.es/buscar/act.php?id=BOE-A-2021-5032)

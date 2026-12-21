@@ -7,7 +7,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::common::{Access, Link, SectionKind};
+use super::common::{Access, BlockId, Link, SectionKind};
 
 fn one() -> u32 {
     1
@@ -32,9 +32,32 @@ pub struct ScoringPart {
     pub cases_offered: Option<u32>,
     #[serde(default)]
     pub cases_to_choose: Option<u32>,
+    /// Bloques del programa que cubre cada supuesto ofrecido, en el orden en que se ofrecen
+    /// (p. ej. `[["II", "III"], ["II", "IV"]]` en la convocatoria 2026). Vacío = sin precisar,
+    /// que equivale a un supuesto del bloque III y otro del IV (convocatorias hasta 2025).
+    #[serde(default)]
+    pub case_blocks: Vec<Vec<BlockId>>,
 }
 
 impl ScoringPart {
+    /// Bloques de cada supuesto ofrecido: los declarados en `case_blocks` o, si no hay, un
+    /// supuesto del bloque III y otro del IV. Vacío si la parte no es un supuesto.
+    pub fn case_block_sets(&self) -> Vec<Vec<BlockId>> {
+        if self.kind != SectionKind::Case {
+            return Vec::new();
+        }
+        if self.case_blocks.is_empty() {
+            vec![vec![BlockId::III], vec![BlockId::IV]]
+        } else {
+            self.case_blocks.clone()
+        }
+    }
+
+    /// ¿Algún supuesto combina varios bloques (p. ej. II + III)?
+    pub fn has_mixed_cases(&self) -> bool {
+        self.case_blocks.iter().any(|b| b.len() > 1)
+    }
+
     /// Puntos que resta cada error.
     pub fn penalty_per_error(&self) -> f64 {
         match self.penalty_divisor {
@@ -172,5 +195,52 @@ impl ScoringFile {
     /// Esquema por id.
     pub fn scheme(&self, id: &str) -> Option<&ScoringScheme> {
         self.schemes.iter().find(|s| s.id == id)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn case_part(case_blocks: Vec<Vec<BlockId>>) -> ScoringPart {
+        ScoringPart {
+            part: 2,
+            title: String::new(),
+            kind: SectionKind::Case,
+            questions: 20,
+            reserve: 5,
+            value: 1.0,
+            penalty_divisor: Some(3.0),
+            cases_offered: Some(2),
+            cases_to_choose: Some(1),
+            case_blocks,
+        }
+    }
+
+    #[test]
+    fn case_blocks_default_to_one_case_per_block_iii_and_iv() {
+        let p = case_part(Vec::new());
+        assert_eq!(
+            p.case_block_sets(),
+            vec![vec![BlockId::III], vec![BlockId::IV]]
+        );
+        assert!(!p.has_mixed_cases());
+    }
+
+    #[test]
+    fn case_blocks_2026_combine_block_ii() {
+        let json = r#"{"part": 2, "kind": "case", "questions": 20, "value": 1.0,
+            "cases_offered": 2, "cases_to_choose": 1, "case_blocks": [["II", "III"], ["II", "IV"]]}"#;
+        let p: ScoringPart = serde_json::from_str(json).expect("parte");
+        assert_eq!(
+            p.case_block_sets(),
+            vec![
+                vec![BlockId::II, BlockId::III],
+                vec![BlockId::II, BlockId::IV]
+            ]
+        );
+        assert!(p.has_mixed_cases());
+        let back = serde_json::to_value(&p).expect("json");
+        assert_eq!(back["case_blocks"][1][1], "IV");
     }
 }

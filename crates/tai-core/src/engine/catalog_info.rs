@@ -35,6 +35,7 @@ fn bank_summary(catalog: &crate::catalog::Catalog, bank: &Bank) -> BankSummary {
                 kind: s.kind,
                 title: s.title.clone(),
                 block: s.block,
+                blocks: s.case_blocks(),
                 question_count: s.questions.len() as u32,
                 reserve_count: s.reserve.len() as u32,
                 statement: s
@@ -48,6 +49,8 @@ fn bank_summary(catalog: &crate::catalog::Catalog, bank: &Bank) -> BankSummary {
     BankSummary {
         id: bank.id.clone(),
         kind: bank.kind,
+        experimental: bank.experimental,
+        technical_english: bank.is_technical_english(),
         title: bank.title.clone(),
         description: bank.description.clone(),
         access: bank.access,

@@ -43,17 +43,50 @@ HEADERS = [
 ]
 
 
+def has_text(pdf: Path) -> bool:
+    import pymupdf
+
+    with pymupdf.open(pdf) as doc:
+        return any(page.get_text("text").strip() for page in doc)
+
+
 def plantilla_paths(bank_id: str, model: str | None) -> tuple[list[Path], str] | None:
-    """Plantillas definitivas del modelo del banco (todas sus partes); si no hay, provisionales."""
+    """Plantillas definitivas del modelo del banco (todas sus partes); si no hay, provisionales.
+
+    Una definitiva escaneada (sin capa de texto) no se puede leer: se usa la provisional y las
+    anulaciones de la definitiva se toman de su transcripción en la configuración del examen.
+    """
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    scanned = False
     for kind in ("plantilla_definitiva", "plantilla_provisional"):
         docs = [d for d in manifest["documents"] if d["bank_id"] == bank_id and d["kind"] == kind]
         if model:
             docs = [d for d in docs if (d.get("model") or model) == model] or docs
         files = [RAW / bank_id / d["file"] for d in docs if (RAW / bank_id / d["file"]).is_file()]
+        if files and kind == "plantilla_definitiva" and not all(has_text(f) for f in files):
+            scanned = True
+            continue
         if files:
-            return files, kind.split("_")[1]
+            label = kind.split("_")[1]
+            return files, (f"{label} (la definitiva es un escaneo)" if scanned else label)
     return None
+
+
+def transcribed_annulled(bank_id: str) -> set[str]:
+    """Ids anulados («-») en la transcripción de la plantilla definitiva escaneada."""
+    cfg_path = ROOT / "tools" / "opotai" / "exam_configs" / f"{bank_id}.json"
+    if not cfg_path.is_file():
+        return set()
+    cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+    out = set()
+    for kd in cfg.get("answer_keys", []):
+        for sid, parts in (kd.get("transcription") or {}).items():
+            for name in ("questions", "reserve"):
+                letters = re.sub(r"\s+", "", parts.get(name, ""))
+                for i, ch in enumerate(letters, 1):
+                    if ch == "-":
+                        out.add(f"{bank_id}-{sid}-r{i}" if name == "reserve" else f"{bank_id}-{sid}-{i:03d}")
+    return out
 
 
 def column_bounds(xs: list[int], gap: int = 60) -> list[tuple[int, int]]:
@@ -144,7 +177,10 @@ def lookup(keys: list[dict[str, dict[int, str]]], label: str, kind: str) -> dict
     return next((k[label] for k in ordered if label in k), {})
 
 
-def compare(bank: dict, keys: list[dict[str, dict[int, str]]]) -> list[str]:
+def compare(
+    bank: dict, keys: list[dict[str, dict[int, str]]], annulled_later: set[str] = frozenset()
+) -> list[str]:
+    """Diferencias con la plantilla. ``annulled_later``: anuladas en una definitiva escaneada."""
     diffs = []
     labels = section_labels(bank, keys)
     for sec in bank["sections"]:
@@ -157,6 +193,8 @@ def compare(bank: dict, keys: list[dict[str, dict[int, str]]]) -> list[str]:
                 got = "X" if q.get("annulled") else (q.get("answer") or "?")
                 if exp is None:
                     diffs.append(f"{q['id']}: no aparece en la plantilla")
+                elif q["id"] in annulled_later and q.get("annulled"):
+                    continue
                 elif exp != got and not (exp == "X" and q.get("annulled")):
                     diffs.append(f"{q['id']}: banco={got} plantilla={exp}")
     return diffs
@@ -176,8 +214,11 @@ def main() -> int:
         pdfs, kind = found
         keys = [parse_plantilla(pdf) for pdf in pdfs]
         n = sum(len(v) for key in keys for v in key.values())
-        diffs = compare(bank, keys)
+        later = transcribed_annulled(bank["id"]) if "escaneo" in kind else set()
+        diffs = compare(bank, keys, later)
         status = "✅ coincide" if not diffs else f"❌ {len(diffs)} diferencias"
+        if later and not diffs:
+            status += f" (salvo {len(later)} anuladas en la definitiva transcrita)"
         names = " + ".join(p.name for p in pdfs)
         rows.append(f"| `{bank['id']}` | {names} · {kind} ({n} respuestas leídas) | {status} |")
         if diffs:

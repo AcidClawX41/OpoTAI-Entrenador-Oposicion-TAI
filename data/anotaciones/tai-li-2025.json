@@ -402,7 +402,7 @@
   },
   {
     "id": "tai-li-2025-p1-020",
-    "explanation": "El precepto citado es en realidad el **art. 18 del RD 772/1999**, que **añadió el RD 209/2003** (art. 3.1); el RD 209/2003 no tiene art. 18. Regulaba el cómputo de plazos de los registros telemáticos: a) solo son inhábiles los días declarados para todo el territorio nacional, más los del ámbito territorial cuando el órgano tenga competencia delimitada a una comunidad autónoma, provincia o municipio; b) lo recibido en día inhábil se entiende presentado en la primera hora del primer día hábil siguiente; y c) «los registros telemáticos **no realizarán ni anotarán salidas** de escritos y comunicaciones en días inhábiles». Por eso **C** es la incorrecta. Ojo: la pregunta (examen de 2026) cita una norma que **ya no estaba vigente**: el RD 1671/2009 derogó ese artículo en 2009. Hoy la regla está en el **art. 31.2 de la Ley 39/2015**.",
+    "explanation": "El precepto citado es en realidad el **art. 18 del RD 772/1999**, que **añadió el RD 209/2003** (art. 3.1); el RD 209/2003 no tiene art. 18. Regulaba el cómputo de plazos de los registros telemáticos: a) solo son inhábiles los días declarados para todo el territorio nacional, más los del ámbito territorial cuando el órgano tenga competencia delimitada a una comunidad autónoma, provincia o municipio; b) lo recibido en día inhábil se entiende presentado en la primera hora del primer día hábil siguiente; y c) «los registros telemáticos **no realizarán ni anotarán salidas** de escritos y comunicaciones en días inhábiles». Por eso la plantilla provisional daba **C** como incorrecta. Ojo: la pregunta (examen de 2026) cita una norma que **ya no estaba vigente**: el RD 1671/2009 derogó ese artículo en 2009. Hoy la regla está en el **art. 31.2 de la Ley 39/2015**. **Anulada en la plantilla definitiva** (29/10/2026; es la B-17 del modelo B): la CPS no da el motivo, aunque lo más probable es la norma derogada. En su lugar puntúa la **reserva 1** de la primera parte.",
     "option_notes": [
       "Es correcta: así lo dispone el art. 18 del RD 772/1999.",
       "Es correcta: así lo dispone el art. 18 del RD 772/1999 (y hoy el art. 31.2 de la Ley 39/2015).",
@@ -2223,7 +2223,7 @@
   },
   {
     "id": "tai-li-2025-p2-s1-r2",
-    "explanation": "Tomcat notifica los eventos del ciclo de vida de sus componentes (*Server*, *Service*, *Engine*…) a las clases que implementan **`LifecycleListener`**. Registrada con `<Listener className=\"…\"/>` dentro de **`<Server>`** en `server.xml`, recibe el evento **`after_stop`** cuando **Catalina se ha detenido por completo**, aún dentro de la JVM. **Aviso**: esta misma pregunta se **anuló** en la plantilla definitiva de promoción interna 2025 (la provisional daba C), así que podría anularse también aquí; un posible defecto es que la opción C escribe `<server>` en minúsculas, y XML distingue mayúsculas.",
+    "explanation": "Tomcat notifica los eventos del ciclo de vida de sus componentes (*Server*, *Service*, *Engine*…) a las clases que implementan **`LifecycleListener`**. Registrada con `<Listener className=\"…\"/>` dentro de **`<Server>`** en `server.xml`, recibe el evento **`after_stop`** cuando **Catalina se ha detenido por completo**, aún dentro de la JVM. **Anulada en la plantilla definitiva** (29/10/2026), igual que esta misma pregunta en la de promoción interna 2025 (en ambas la provisional daba C). La CPS no da el motivo; un posible defecto es que la opción C escribe `<server>` en minúsculas, y XML distingue mayúsculas.",
     "option_notes": [
       "Un shutdown hook pertenece a la JVM: los hooks se ejecutan en paralelo y sin orden garantizado, así que no aseguran que Catalina ya se haya detenido.",
       "@PreDestroy se invoca al destruir un componente de la aplicación (al parar su contexto), antes de que Catalina termine de detenerse.",
@@ -2241,7 +2241,7 @@
     ],
     "outdated": false,
     "outdated_note": null,
-    "needs_review": true
+    "needs_review": false
   },
   {
     "id": "tai-li-2025-p2-s1-r3",

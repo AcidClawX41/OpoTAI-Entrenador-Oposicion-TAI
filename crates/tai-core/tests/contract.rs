@@ -314,7 +314,7 @@ fn dto_keys_match_types_ts() {
     );
     assert_eq!(
         model.exam_spec.len(),
-        7,
+        8,
         "variantes de ExamSpec: {:?}",
         model.exam_spec.keys()
     );
@@ -340,6 +340,48 @@ fn dto_keys_match_types_ts() {
         checker.check("TheorySummary", &t);
     }
     checker.check("TheoryTopic", &engine.get_theory("IV.1").expect("teoría"));
+    // Teoría extra (fuera del temario) y estadística de inglés técnico, con su propio catálogo.
+    {
+        let (mut english, _) = engine_with(tai_core::Catalog::from_files(files_with_english()));
+        checker.check(
+            "ExtraModule",
+            &english
+                .get_extra_index("ingles-tecnico")
+                .expect("índice extra"),
+        );
+        checker.check(
+            "ExtraChapter",
+            &english
+                .get_extra_chapter("ingles-tecnico", "vocabulario")
+                .expect("capítulo extra"),
+        );
+        let p = english
+            .create_profile("Inglés", "#7c3aed", None)
+            .expect("perfil")
+            .id;
+        let paper = english
+            .start_exam(
+                &p,
+                ExamSpec::Practice {
+                    blocks: vec![],
+                    topics: vec![],
+                    bank_ids: vec![ENGLISH_BANK.into()],
+                    include_cases: true,
+                    source: QuestionSource::All,
+                    count: 5,
+                    feedback: FeedbackMode::End,
+                    duration_minutes: None,
+                    seed: Some(1),
+                },
+            )
+            .expect("práctica de inglés");
+        english
+            .submit_exam(&progress_with(&paper, None, |_, _| Some(Letter::A)))
+            .expect("entrega");
+        let stats = english.get_stats(&p).expect("estadísticas");
+        assert!(stats.technical_english.is_some());
+        checker.check("ProfileStats", &stats);
+    }
 
     // Examen oficial con corrección inmediata (imágenes, reservas, supuestos).
     let spec = ExamSpec::Official {
@@ -465,6 +507,12 @@ fn dto_keys_match_types_ts() {
             feedback: FeedbackMode::End,
             freestyle: false,
         },
+        ExamSpec::Simulacro2027 {
+            feedback: FeedbackMode::End,
+            timed: true,
+            prefer_unseen: true,
+            seed: Some(2027),
+        },
         ExamSpec::Numbered {
             number: 3,
             feedback: FeedbackMode::Immediate,
@@ -511,6 +559,8 @@ fn dto_keys_match_types_ts() {
         "ProfileStats",
         "ExamSpec",
         "CatalogInfo",
+        "ExtraModule",
+        "ExtraChapter",
     ] {
         assert!(
             checker.covered.contains(required),
@@ -559,6 +609,18 @@ fn enum_strings_match_types_ts() {
         "\"invalid_input\""
     );
     assert_eq!(json(&tai_core::api::TierId::GranCiudad), "\"gran_ciudad\"");
+    assert_eq!(json(&tai_core::api::PlazaLevel::Dudosa), "\"dudosa\"");
+    let spec: ExamSpec =
+        serde_json::from_str(r#"{"type":"simulacro_2027","feedback":"end"}"#).expect("spec 2027");
+    assert_eq!(
+        spec,
+        ExamSpec::Simulacro2027 {
+            feedback: FeedbackMode::End,
+            timed: true,
+            prefer_unseen: true,
+            seed: None,
+        }
+    );
     // Una unión `ExamSpec` se lee igual que la envía la interfaz (con `type`).
     let spec: ExamSpec =
         serde_json::from_str(r#"{"type":"numbered","number":7,"feedback":"immediate"}"#)

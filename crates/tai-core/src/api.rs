@@ -145,6 +145,10 @@ pub struct SectionSummary {
     pub kind: SectionKind,
     pub title: String,
     pub block: Option<BlockId>,
+    /// Bloques que combina un supuesto (p. ej. `["II", "III"]`); `[block]` si es de uno solo y
+    /// vacío si no se conoce.
+    #[serde(default)]
+    pub blocks: Vec<BlockId>,
     pub question_count: u32,
     pub reserve_count: u32,
     /// Enunciado del supuesto en Markdown, con las figuras sustituidas por un rótulo
@@ -157,6 +161,14 @@ pub struct SectionSummary {
 pub struct BankSummary {
     pub id: String,
     pub kind: BankKind,
+    /// Banco experimental y no oficial (elaboración propia): la interfaz lo marca con
+    /// «Experimental · no oficial».
+    #[serde(default)]
+    pub experimental: bool,
+    /// Banco del módulo «Inglés técnico» (fuera del temario TAI): no entra en la práctica
+    /// general, los simulacros ni las estadísticas por bloque y tema.
+    #[serde(default)]
+    pub technical_english: bool,
     pub title: String,
     pub description: Option<String>,
     pub access: Option<Access>,
@@ -347,6 +359,23 @@ pub enum ExamSpec {
         #[serde(default)]
         freestyle: bool,
     },
+    /// «Simulacro 2027 · experimental (no oficial)»: formato de la convocatoria 2026
+    /// (`tai-li-2026`). 1.ª parte con el reparto por bloques de los últimos exámenes oficiales
+    /// ajustado al programa vigente, una parte reservada a preguntas experimentales de los temas
+    /// nuevos o ampliados (y unas pocas «probables» de temas clásicos) y el resto oficiales; 2.ª
+    /// parte con un supuesto de cada combinación de `case_blocks` (II + III y II + IV).
+    #[serde(rename = "simulacro_2027")]
+    Simulacro2027 {
+        #[serde(default)]
+        feedback: FeedbackMode,
+        /// `true` (por defecto): cronómetro con la duración oficial; `false`: sin límite.
+        #[serde(default = "default_true")]
+        timed: bool,
+        #[serde(default = "default_true")]
+        prefer_unseen: bool,
+        #[serde(default)]
+        seed: Option<u64>,
+    },
     /// «Simulacro OpoTAI n.º N»: composición fija y determinista.
     Numbered {
         number: u32,
@@ -409,9 +438,10 @@ impl ExamSpec {
     pub fn mode(&self) -> ExamMode {
         match self {
             ExamSpec::Official { .. } => ExamMode::Official,
-            ExamSpec::Simulacro { .. } | ExamSpec::Numbered { .. } | ExamSpec::Random { .. } => {
-                ExamMode::Simulacro
-            }
+            ExamSpec::Simulacro { .. }
+            | ExamSpec::Simulacro2027 { .. }
+            | ExamSpec::Numbered { .. }
+            | ExamSpec::Random { .. } => ExamMode::Simulacro,
             ExamSpec::Practice { .. } => ExamMode::Practice,
             ExamSpec::Review { .. } => ExamMode::Review,
             ExamSpec::Case { .. } => ExamMode::Case,
@@ -423,6 +453,7 @@ impl ExamSpec {
         match self {
             ExamSpec::Official { feedback, .. }
             | ExamSpec::Simulacro { feedback, .. }
+            | ExamSpec::Simulacro2027 { feedback, .. }
             | ExamSpec::Numbered { feedback, .. }
             | ExamSpec::Random { feedback, .. }
             | ExamSpec::Practice { feedback, .. }
@@ -454,6 +485,9 @@ pub struct PaperQuestion {
     pub block: Option<BlockId>,
     pub media: Vec<Media>,
     pub source_label: String,
+    /// Procede de un banco experimental (no oficial).
+    #[serde(default)]
+    pub experimental: bool,
 }
 
 /// `PaperSection`.
@@ -464,6 +498,12 @@ pub struct PaperSection {
     pub kind: SectionKind,
     pub title: String,
     pub block: Option<BlockId>,
+    /// Bloques que combina el supuesto (ver `SectionSummary.blocks`).
+    #[serde(default)]
+    pub blocks: Vec<BlockId>,
+    /// Supuesto de un banco experimental (no oficial).
+    #[serde(default)]
+    pub experimental: bool,
     pub statement: Option<String>,
     pub media: Vec<Media>,
     pub questions: Vec<PaperQuestion>,
@@ -487,6 +527,9 @@ pub struct ExamPaper {
     pub total_questions: u32,
     /// Procede del sorteo del simulacro sorpresa.
     pub drawn: bool,
+    /// Solo preguntas de inglés técnico: la 2.ª parte son «Textos de comprensión».
+    #[serde(default)]
+    pub technical_english: bool,
 }
 
 /// Tipo de examen sorteado (`RandomDraw.kind`).
@@ -611,6 +654,9 @@ pub struct ReviewItem {
     pub source_label: String,
     pub outdated: bool,
     pub outdated_note: Option<String>,
+    /// Procede de un banco experimental (no oficial).
+    #[serde(default)]
+    pub experimental: bool,
 }
 
 /// `PartScore`.
@@ -725,6 +771,36 @@ pub enum DataQuality {
     Synthetic,
 }
 
+/// Valoración en lenguaje claro de la plaza (`PlazaOutlook.level`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum PlazaLevel {
+    /// Plaza en al menos el 70 % de los escenarios.
+    Probable,
+    /// Entre el 30 % y el 70 %.
+    Dudosa,
+    /// Menos del 30 %.
+    Improbable,
+}
+
+/// «Con tu nota: plaza probable / dudosa / improbable», con el puesto estimado frente a las
+/// plazas, la nota del último con plaza de la convocatoria de referencia y dónde podrías elegir.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct PlazaOutlook {
+    pub level: PlazaLevel,
+    /// «Con tu nota: plaza probable».
+    pub headline: String,
+    /// Puesto estimado frente a las plazas por las que compites.
+    pub rank_text: String,
+    /// Convocatoria de referencia (p. ej. `li-2025`) y su último puesto con plaza y su nota.
+    pub reference_convocatoria: Option<String>,
+    pub reference_last_rank: Option<u32>,
+    pub reference_last_grade: Option<f64>,
+    pub reference_text: Option<String>,
+    /// Dónde podrías elegir destino si obtienes plaza (con el año de los destinos usados).
+    pub destinations_text: Option<String>,
+}
+
 /// `Prediction`.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Prediction {
@@ -748,6 +824,9 @@ pub struct Prediction {
     pub reasoning: Vec<String>,
     pub assumptions: Vec<String>,
     pub data_quality: DataQuality,
+    /// Valoración de la plaza en lenguaje claro (`None` si no se conocen las plazas).
+    #[serde(default)]
+    pub outlook: Option<PlazaOutlook>,
 }
 
 /// Enunciado de un supuesto práctico de un intento (para revisar el resultado más tarde).
@@ -782,6 +861,9 @@ pub struct AttemptResult {
     /// Enunciados de los supuestos del intento (el elegido o, si no había que elegir, todos).
     #[serde(default)]
     pub cases: Vec<CaseStatement>,
+    /// Solo preguntas de inglés técnico: la 2.ª parte son «Textos de comprensión».
+    #[serde(default)]
+    pub technical_english: bool,
 }
 
 /// Estado visible de un intento (`AttemptSummary.status`).
@@ -856,6 +938,14 @@ pub struct ProfileStats {
     pub weakest_topics: Vec<BlockStat>,
     pub review_due: u32,
     pub readiness: Option<Prediction>,
+    /// Acierto en preguntas de bancos experimentales (no oficiales), que no cuentan en `correct`,
+    /// `wrong`, `blank`, `accuracy`, `by_block`, `by_topic` ni `weakest_topics`. `None` si no hay.
+    #[serde(default)]
+    pub experimental: Option<BlockStat>,
+    /// Acierto en las preguntas del módulo «Inglés técnico» (fuera del temario TAI), que no cuentan
+    /// en los totales, en `by_block`, `by_topic` ni en `experimental`. `None` si no hay.
+    #[serde(default)]
+    pub technical_english: Option<BlockStat>,
 }
 
 /// Elemento de `ReviewSummary.by_block`.
@@ -878,8 +968,29 @@ pub struct ReviewSummary {
 
 // ───────────────────────────── Teoría ─────────────────────────────
 
+/// Prioridad de estudio de un tema (estimación no oficial de `meta/prioridad-temas.json`).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct TopicPriority {
+    /// 1 (baja) a 5 (máxima).
+    pub study_priority: u32,
+    /// Preguntas esperadas por examen (ejercicio completo).
+    pub expected_questions: f64,
+    /// Preguntas oficiales del tema en los exámenes de 2023 a 2025.
+    pub recent_questions: u32,
+    /// Fracción (0–1) de las preguntas oficiales de 2023-2025 que fueron de este tema.
+    pub recent_share: f64,
+    /// Probabilidad (0–1) de que salga al menos una pregunta en 2027 y su nivel (alta/media/baja).
+    pub probability: f64,
+    pub probability_level: String,
+    /// `"nuevo"` o `"ampliado"` en el programa de 2026.
+    pub change: Option<String>,
+    /// «Cae ~3,7 preguntas por examen (4,1 % en 2023-2025)».
+    pub frequency_text: String,
+    pub justification: Option<String>,
+}
+
 /// `TheorySummary`.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct TheorySummary {
     pub topic: String,
     pub block: BlockId,
@@ -889,10 +1000,13 @@ pub struct TheorySummary {
     pub key_points: Vec<String>,
     pub question_count: u32,
     pub updated: Option<String>,
+    /// Prioridad de estudio (`null` sin `meta/prioridad-temas.json`).
+    #[serde(default)]
+    pub priority: Option<TopicPriority>,
 }
 
 /// `TheoryTopic` (= `TheorySummary` + contenido y fuentes).
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct TheoryTopic {
     pub topic: String,
     pub block: BlockId,
@@ -902,8 +1016,60 @@ pub struct TheoryTopic {
     pub key_points: Vec<String>,
     pub question_count: u32,
     pub updated: Option<String>,
+    #[serde(default)]
+    pub priority: Option<TopicPriority>,
     pub content: String,
     pub sources: Vec<Link>,
+}
+
+// ───────────────────────────── Teoría extra ─────────────────────────────
+
+/// `ExtraChapterSummary`: capítulo de un módulo de teoría extra (fuera del temario TAI).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ExtraChapterSummary {
+    pub module: String,
+    pub id: String,
+    pub title: String,
+    pub summary: String,
+    pub reading_minutes: u32,
+    pub key_points: Vec<String>,
+    pub words: u32,
+}
+
+/// `ExtraModule`: índice de un módulo de teoría extra (`get_extra_index`).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ExtraModule {
+    pub id: String,
+    pub title: String,
+    /// Descripción en Markdown.
+    pub description: String,
+    /// Contenido de elaboración propia y no oficial («Experimental · no oficial»).
+    pub experimental: bool,
+    pub updated: Option<String>,
+    /// Banco de práctica del módulo si está instalado.
+    pub practice_bank: Option<String>,
+    /// Preguntas corregibles del banco de práctica (incluidas las de los textos).
+    pub question_count: u32,
+    pub chapters: Vec<ExtraChapterSummary>,
+}
+
+/// `ExtraChapter` (= `ExtraChapterSummary` + contenido, fuentes y capítulos vecinos).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ExtraChapter {
+    pub module: String,
+    pub id: String,
+    pub title: String,
+    pub summary: String,
+    pub reading_minutes: u32,
+    pub key_points: Vec<String>,
+    pub words: u32,
+    pub content: String,
+    pub sources: Vec<Link>,
+    /// Número de capítulo (1…N) y total de capítulos del módulo.
+    pub number: u32,
+    pub total: u32,
+    pub previous: Option<String>,
+    pub next: Option<String>,
 }
 
 // ───────────────────────────── Calculadora ─────────────────────────────
@@ -1047,4 +1213,8 @@ pub struct DestinationSimulation {
     pub neighbour_window: u32,
     pub assumptions: Vec<String>,
     pub data_quality: DataQuality,
+    /// La misma valoración de la plaza que `Prediction.outlook` (mismas muestras), con los
+    /// destinos de la proyección.
+    #[serde(default)]
+    pub outlook: Option<PlazaOutlook>,
 }

@@ -33,8 +33,8 @@ function readJson(path: string): unknown {
 
 /**
  * Solo en `pnpm dev` (modo demo en navegador): expone los bancos reales de
- * `data/banks/oficiales/*.json`, los metadatos de `data/meta` y la teoría (con
- * sus diagramas de `data/teoria/diagramas`) para que el
+ * `data/banks/oficiales/*.json`, los metadatos de `data/meta`, la teoría (con
+ * sus diagramas de `data/teoria/diagramas`) y la teoría extra de `data/extra` para que el
  * backend simulado los use si existen. No interviene en `vite build`, así que
  * el build de producción nunca empaqueta esos JSON.
  */
@@ -46,14 +46,17 @@ function opotaiDevData(): Plugin {
       server.middlewares.use("/__opotai/dev-data", (req, res) => {
         const path = decodeURIComponent((req.url ?? "/").split("?")[0] ?? "/");
         if (path === "/index.json") {
-          const dir = join(DATA_DIR, "banks", "oficiales");
-          const banks = existsSync(dir)
-            ? readdirSync(dir)
-                .filter((f) => f.endsWith(".json"))
-                .sort()
-                .map((f) => readJson(join(dir, f)))
-                .filter(Boolean)
-            : [];
+          // Oficiales y de práctica (incluidos los experimentales, no oficiales).
+          const banks = ["oficiales", "practica"].flatMap((sub) => {
+            const dir = join(DATA_DIR, "banks", sub);
+            return existsSync(dir)
+              ? readdirSync(dir)
+                  .filter((f) => f.endsWith(".json"))
+                  .sort()
+                  .map((f) => readJson(join(dir, f)))
+                  .filter(Boolean)
+              : [];
+          });
           const convocatorias = readJson(join(DATA_DIR, "meta", "convocatorias.json")) as {
             convocatorias?: { destinations_dataset?: string | null }[];
           } | null;
@@ -75,14 +78,37 @@ function opotaiDevData(): Plugin {
               // tema sin fichero todavía
             }
           }
+          // Teoría extra, fuera del temario TAI: `data/extra/<módulo>/index.json` + capítulos.
+          const extraDir = join(DATA_DIR, "extra");
+          const extra = existsSync(extraDir)
+            ? readdirSync(extraDir)
+                .filter((m) => /^[\w.-]+$/.test(m) && existsSync(join(extraDir, m, "index.json")))
+                .sort()
+                .map((m) => {
+                  const index = readJson(join(extraDir, m, "index.json")) as { chapters?: { file?: string }[] } | null;
+                  const contents: Record<string, string> = {};
+                  for (const c of index?.chapters ?? []) {
+                    if (!c.file || !/^[\w.-]+\.md$/.test(c.file)) continue;
+                    try {
+                      contents[c.file] = readFileSync(join(extraDir, m, c.file), "utf8");
+                    } catch {
+                      // capítulo sin fichero todavía
+                    }
+                  }
+                  return { index, contents };
+                })
+            : [];
           const payload = {
             banks,
             temario: readJson(join(DATA_DIR, "meta", "temario.json")),
+            // Opcional: prioridad de estudio por tema (estimación no oficial).
+            prioridad: existsSync(join(DATA_DIR, "meta", "prioridad-temas.json")) ? readJson(join(DATA_DIR, "meta", "prioridad-temas.json")) : null,
             scoring: readJson(join(DATA_DIR, "meta", "scoring.json")),
             convocatorias,
             localidades: readJson(join(DATA_DIR, "meta", "localidades.json")),
             destinos,
             teoria: teoriaIndex ? { index: teoriaIndex, contents } : null,
+            extra,
             license: (() => {
               try {
                 return readFileSync(join(DATA_DIR, "..", "LICENSE"), "utf8");

@@ -76,8 +76,8 @@ export function OptionList({ questionId, options, choice, onSelect, feedback = n
                   "mt-px grid size-8 shrink-0 place-items-center rounded-full border text-[13px] font-bold transition-colors",
                   state === "idle" && "border-border-strong bg-surface-2 text-fg-muted group-hover:text-fg",
                   state === "selected" && "border-accent bg-accent text-accent-fg",
-                  state === "correct" && "border-success bg-success text-white",
-                  state === "wrong" && "border-danger bg-danger text-white",
+                  state === "correct" && "border-success-text bg-success-text text-bg",
+                  state === "wrong" && "border-danger-text bg-danger-text text-bg",
                 )}
               >
                 {pending === letter ? (

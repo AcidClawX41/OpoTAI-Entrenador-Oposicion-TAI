@@ -31,7 +31,7 @@
 │                                                    │        ├─ stats · srs         │   │
 │                                                    │        └─ storage (SQLite)    │   │
 │                                                    └──────────────────────────────┘   │
-│           datos embebidos: data/banks/**, data/meta/**  ·  progreso: SQLite local    │
+│  datos embebidos: data/banks, data/meta, data/teoria, data/extra · progreso: SQLite  │
 └──────────────────────────────────────────────────────────────────────────────────────┘
 
 Pipeline de datos (Python, fuera de la app):
@@ -61,7 +61,9 @@ Pipeline de datos (Python, fuera de la app):
 ├── data/
 │   ├── schema/             # JSON Schema de todos los formatos
 │   ├── banks/              # bancos de preguntas (oficiales y de práctica) + imágenes
-│   └── meta/               # puntuación, convocatorias, temario, localidades, destinos
+│   ├── meta/               # puntuación, convocatorias, temario, localidades, destinos
+│   ├── teoria/             # teoría por tema del temario (Markdown + diagramas)
+│   └── extra/              # teoría fuera del temario TAI (inglés técnico, no oficial)
 ├── tools/                  # pipeline Python (uv): descarga, extracción, validación, investigación
 ├── docs/                   # arquitectura, contratos, investigación, datos
 └── .github/workflows/      # CI (tests) y release (instaladores multiplataforma)

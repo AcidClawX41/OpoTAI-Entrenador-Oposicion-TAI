@@ -26,6 +26,8 @@ interface GradeSummaryProps {
   durationMinutes?: number | null;
   /** Versión más baja para la calculadora. */
   compact?: boolean;
+  /** Solo inglés técnico: la 2.ª parte son «Textos de comprensión». */
+  technicalEnglish?: boolean;
   className?: string;
 }
 
@@ -59,7 +61,7 @@ function VerdictPill({ passed, style, size = "md" }: { passed: boolean; style: "
       className={cn(
         "inline-flex items-center gap-1.5 rounded-full font-bold tracking-wide",
         size === "md" ? "h-8 px-3.5 text-sm" : "h-6.5 px-2.5 text-xs",
-        passed ? "bg-success text-white shadow-[0_6px_20px_-6px_var(--app-success)]" : "bg-danger-soft text-danger-text ring-1 ring-danger/30",
+        passed ? "bg-success-text text-bg shadow-[0_6px_20px_-6px_var(--app-success)]" : "bg-danger-soft text-danger-text ring-1 ring-danger/30",
       )}
     >
       {passed ? <CircleCheck className="size-4" aria-hidden /> : <CircleX className="size-4" aria-hidden />}
@@ -184,7 +186,7 @@ function CountTile({ label, value, icon, tone }: { label: string; value: number;
   );
 }
 
-export function GradeSummary({ grade, scheme, verdictStyle = "exam", elapsedSeconds = null, durationMinutes = null, compact = false, className }: GradeSummaryProps) {
+export function GradeSummary({ grade, scheme, verdictStyle = "exam", elapsedSeconds = null, durationMinutes = null, compact = false, technicalEnglish = false, className }: GradeSummaryProps) {
   const units = grade.units;
   const single = units.length <= 1;
   const t = totals(grade);
@@ -193,7 +195,7 @@ export function GradeSummary({ grade, scheme, verdictStyle = "exam", elapsedSeco
   const unitName = (u: UnitGrade): string | null => {
     if (u.parts.length !== 1) return null;
     const kind = scheme?.parts.find((p) => p.part === u.parts[0])?.kind;
-    return kind ? partName(kind) : null;
+    return kind ? partName(kind, technicalEnglish) : null;
   };
   return (
     <div className={cn("@container relative overflow-hidden rounded-2xl border border-border bg-surface shadow-card", className)}>
